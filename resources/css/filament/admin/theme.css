@@ -107,6 +107,11 @@ html.fi {
 /* ------------------------------------------------------------------ */
 
 .fi-topbar-ctn {
+    /* Filament memberi overflow-x: clip pada topbar. Floating UI memakai
+       topbar itu sebagai batas, sehingga menu pengguna dibalik ke atas dan
+       terpotong. Biarkan overflow terlihat; isi topbar tetap flex dan tidak
+       melebar keluar layar. */
+    overflow: visible;
     border-bottom: 1px solid var(--mr-line);
     background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(14px);
@@ -185,6 +190,25 @@ html.fi {
 .fi-global-search-field .fi-input-wrp:focus-within {
     background: #fff;
     box-shadow: 0 0 0 2px var(--mr-navy);
+}
+
+/* Di ponsel, kolom pencarian harus boleh menyusut. Tanpa ini min-width 15rem
+   mendorong avatar keluar topbar dan memunculkan geser horizontal. */
+@media (max-width: 639.98px) {
+    .fi-topbar-end,
+    .fi-global-search-ctn,
+    .fi-global-search,
+    .fi-global-search-field {
+        min-width: 0;
+    }
+
+    .fi-topbar-end {
+        flex: 1;
+    }
+
+    .fi-global-search-field .fi-input-wrp {
+        min-width: 0;
+    }
 }
 
 /* ------------------------------------------------------------------ */

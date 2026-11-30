@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Service;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -136,6 +137,25 @@ class PagesTest extends TestCase
 
         foreach ($sees as $needle) {
             $this->assertStringContainsString($needle, $content);
+        }
+    }
+
+    public function test_each_service_card_is_one_link_without_nested_links(): void
+    {
+        $content = $this->get('/layanan')->getContent();
+
+        $dom = new \DOMDocument;
+        libxml_use_internal_errors(true);
+        $dom->loadHTML($content);
+        libxml_clear_errors();
+
+        $xpath = new \DOMXPath($dom);
+        $cards = $xpath->query('//ul[contains(concat(" ", normalize-space(@class), " "), " border-t-2 ")]/li/a[starts-with(@aria-label, "Lihat detail ")]');
+
+        $this->assertCount(Service::active()->count(), $cards);
+
+        foreach ($cards as $card) {
+            $this->assertSame(0, $xpath->query('.//a', $card)->length, 'Kartu layanan tidak boleh punya tautan bersarang.');
         }
     }
 
