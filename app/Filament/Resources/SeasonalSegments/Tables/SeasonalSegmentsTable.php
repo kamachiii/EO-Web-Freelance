@@ -28,18 +28,23 @@ class SeasonalSegmentsTable
                     ->searchable(['name', 'label'])
                     ->sortable(),
                 TextColumn::make('period')
-                    ->label('Rentang tanggal')
+                    ->label('Periode')
                     ->state(fn (SeasonalSegment $record): string => $record->periodLabel())
                     ->icon(Heroicon::OutlinedCalendarDays)
                     ->color(fn (SeasonalSegment $record): string => $record->dateRangeLabel() ? 'gray' : 'warning')
-                    ->sortable(),
+                    ->sortable(['starts_at']),
                 TextColumn::make('status_label')
                     ->label('Status')
                     ->state(fn (SeasonalSegment $record): string => $record->statusLabel())
                     ->badge()
                     ->color(fn (SeasonalSegment $record): string => $record->statusColor()),
                 ToggleColumn::make('is_active')
-                    ->label('Aktif'),
+                    ->label('Aktif')
+                    ->afterStateUpdated(function (SeasonalSegment $record, bool $state): void {
+                        if ($state) {
+                            SeasonalConflict::notify($record);
+                        }
+                    }),
                 TextColumn::make('sort_order')
                     ->label('Urutan')
                     ->numeric()

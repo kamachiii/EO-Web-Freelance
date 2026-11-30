@@ -72,15 +72,33 @@ class SeasonalCalendar extends Page
             ->get();
 
         $days = [];
+        $labeledThisWeek = [];
 
         for ($date = $gridStart; $date->lte($gridEnd); $date = $date->addDay()) {
+            if ($date->isMonday()) {
+                $labeledThisWeek = [];
+            }
+
+            $daySegments = $segments
+                ->filter(fn (SeasonalSegment $segment): bool => $this->coversDay($segment, $date))
+                ->map(function (SeasonalSegment $segment) use (&$labeledThisWeek): array {
+                    // Label panjang hanya sekali per minggu; hari lain memakai
+                    // penanda tipis supaya kalender tidak penuh teks berulang.
+                    $showLabel = ! isset($labeledThisWeek[$segment->getKey()]);
+                    $labeledThisWeek[$segment->getKey()] = true;
+
+                    return [
+                        'segment' => $segment,
+                        'show_label' => $showLabel,
+                    ];
+                })
+                ->values();
+
             $days[] = [
                 'date' => $date,
                 'in_month' => $date->month === $monthStart->month,
                 'is_today' => $date->isToday(),
-                'segments' => $segments
-                    ->filter(fn (SeasonalSegment $segment): bool => $this->coversDay($segment, $date))
-                    ->values(),
+                'segments' => $daySegments,
             ];
         }
 

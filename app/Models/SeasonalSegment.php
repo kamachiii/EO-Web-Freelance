@@ -62,25 +62,21 @@ class SeasonalSegment extends Model
     }
 
     /**
-     * Segmen yang beririsan dengan rentang tanggal tertentu.
+     * Segmen yang beririsan dengan rentang tanggal tertentu. Batas yang kosong
+     * berarti terbuka: `starts_at` kosong sudah dimulai, `ends_at` kosong belum
+     * berakhir. Keduanya kosong berarti berjalan tanpa batas.
      */
     public function scopeOverlapping(Builder $query, CarbonInterface $start, CarbonInterface $end): Builder
     {
-        return $query->where(function (Builder $query) use ($start, $end): void {
-            $query->where(function (Builder $query) use ($start, $end): void {
-                $query->whereNotNull('starts_at')
-                    ->whereDate('starts_at', '<=', $end)
-                    ->where(function (Builder $query) use ($start): void {
-                        $query->whereNull('ends_at')
-                            ->orWhereDate('ends_at', '>=', $start);
-                    });
-            })->orWhere(function (Builder $query) use ($start, $end): void {
+        return $query
+            ->where(function (Builder $query) use ($end): void {
                 $query->whereNull('starts_at')
-                    ->whereNotNull('ends_at')
-                    ->whereDate('ends_at', '>=', $start)
-                    ->whereDate('ends_at', '<=', $end);
+                    ->orWhereDate('starts_at', '<=', $end);
+            })
+            ->where(function (Builder $query) use ($start): void {
+                $query->whereNull('ends_at')
+                    ->orWhereDate('ends_at', '>=', $start);
             });
-        });
     }
 
     /**
@@ -145,9 +141,13 @@ class SeasonalSegment extends Model
         return null;
     }
 
+    /**
+     * Label periode yang tampil ke admin dan pengunjung. Label manual dari
+     * admin menang; rentang tanggal menjadi fallback otomatis.
+     */
     public function periodLabel(): string
     {
-        return $this->dateRangeLabel() ?? $this->period ?? 'Tanpa tanggal';
+        return $this->period ?: $this->dateRangeLabel() ?: 'Tanpa tanggal';
     }
 
     /**
@@ -169,16 +169,13 @@ class SeasonalSegment extends Model
 
     /**
      * Musim aktif lain yang rentang tanggalnya bertumpuk. Dipakai untuk
-     * peringatan admin, bukan untuk memblokir penyimpanan.
+     * peringatan admin, bukan untuk memblokir penyimpanan. Musim tanpa tanggal
+     * dianggap berjalan tanpa batas, sehingga bertumpuk dengan semua musim.
      *
      * @return Collection<int, self>
      */
     public function conflictingSegments(): Collection
     {
-        if (! $this->starts_at && ! $this->ends_at) {
-            return collect();
-        }
-
         $start = $this->starts_at ?? Carbon::create(1900, 1, 1);
         $end = $this->ends_at ?? Carbon::create(2999, 12, 31);
 
@@ -226,18 +223,6 @@ class SeasonalSegment extends Model
             ->map(fn (int $id): ?Service => $services->get($id))
             ->filter()
             ->values();
-    }
-
-    /**
-     * Isi label periode otomatis dari tanggal supaya data lama tetap rapi.
-     */
-    protected static function booted(): void
-    {
-        static::saving(function (SeasonalSegment $segment): void {
-            if (blank($segment->period)) {
-                $segment->period = $segment->dateRangeLabel() ?? $segment->label ?? $segment->name;
-            }
-        });
     }
 
     /**

@@ -51,10 +51,7 @@ class Dashboard extends BaseDashboard
             'upcomingSeasons' => SeasonalSegment::query()
                 ->where('is_active', true)
                 ->whereNotNull('starts_at')
-                ->whereDate('starts_at', '>=', $today)
-                ->where(function ($query) use ($today): void {
-                    $query->whereNull('ends_at')->orWhereDate('ends_at', '>=', $today);
-                })
+                ->whereDate('starts_at', '>', $today)
                 ->orderBy('starts_at')
                 ->limit(3)
                 ->get(),

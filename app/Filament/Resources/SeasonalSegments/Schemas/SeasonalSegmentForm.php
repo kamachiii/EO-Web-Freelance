@@ -62,7 +62,7 @@ class SeasonalSegmentForm
                         TextInput::make('period')
                             ->label('Label periode')
                             ->maxLength(120)
-                            ->helperText('Kosongkan untuk diisi otomatis dari tanggal, misalnya "08 Feb 2027 - 09 Mar 2027".'),
+                            ->helperText('Kosongkan untuk memakai rentang tanggal otomatis, misalnya "08 Feb 2027 – 09 Mar 2027".'),
                         TextInput::make('sort_order')
                             ->label('Urutan')
                             ->numeric()

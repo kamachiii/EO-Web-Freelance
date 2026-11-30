@@ -8,6 +8,9 @@
                     Atur kapan setiap musim berjalan. Klik salah satu musim untuk membuka detailnya,
                     atau tambah musim baru dengan rentang tanggal dari kalender.
                 </p>
+                <p class="admin-muted mt-2 lg:hidden">
+                    Di layar kecil, jadwal ditampilkan sebagai daftar musim per bulan.
+                </p>
             </div>
 
             <div class="admin-calendar-actions">
@@ -58,7 +61,7 @@
         </div>
 
         <div class="admin-calendar-layout">
-            <section class="admin-calendar-board" aria-label="Kalender musiman {{ $monthLabel }}">
+            <section class="admin-calendar-board hidden lg:block" aria-label="Kalender musiman {{ $monthLabel }}">
                 <div class="admin-calendar-weekdays" aria-hidden="true">
                     @foreach ($weekdays as $weekday)
                         <span>{{ $weekday }}</span>
@@ -75,8 +78,9 @@
                             <span class="admin-calendar-date">{{ $day['date']->day }}</span>
 
                             <div class="admin-calendar-chips">
-                                @foreach ($day['segments']->take(2) as $segment)
+                                @foreach ($day['segments']->take(2) as $entry)
                                     @php
+                                        $segment = $entry['segment'];
                                         $chipClass = match ($segment->status()) {
                                             'active' => 'is-active',
                                             'scheduled' => 'is-scheduled',
@@ -84,13 +88,22 @@
                                             default => 'is-inactive',
                                         };
                                     @endphp
-                                    <a
-                                        href="{{ \App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource::getUrl('edit', ['record' => $segment]) }}"
-                                        class="admin-calendar-chip {{ $chipClass }}"
-                                        title="{{ $segment->label }} · {{ $segment->periodLabel() }}"
-                                    >
-                                        {{ \Illuminate\Support\Str::limit($segment->label, 18) }}
-                                    </a>
+
+                                    @if ($entry['show_label'])
+                                        <a
+                                            href="{{ \App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource::getUrl('edit', ['record' => $segment]) }}"
+                                            class="admin-calendar-chip {{ $chipClass }}"
+                                            title="{{ $segment->label }} · {{ $segment->periodLabel() }}"
+                                        >
+                                            {{ \Illuminate\Support\Str::limit($segment->label, 18) }}
+                                        </a>
+                                    @else
+                                        <span
+                                            class="admin-calendar-mark {{ $chipClass }}"
+                                            title="{{ $segment->label }} · {{ $segment->periodLabel() }}"
+                                            aria-hidden="true"
+                                        ></span>
+                                    @endif
                                 @endforeach
 
                                 @if ($day['segments']->count() > 2)
@@ -107,7 +120,7 @@
                     <div class="admin-panel-heading">
                         <div>
                             <p class="admin-eyebrow">Bulan ini</p>
-                            <h3>Musim berjalan</h3>
+                            <h3>Musim bulan ini</h3>
                         </div>
                         <span class="admin-count">{{ $monthSegments->count() }}</span>
                     </div>

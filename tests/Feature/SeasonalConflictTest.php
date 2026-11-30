@@ -71,8 +71,9 @@ class SeasonalConflictTest extends TestCase
             'is_active' => true,
         ]);
 
-        Livewire::test(ListSeasonalSegments::class)
-            ->callTableAction('edit', $edited, data: [
+        $component = Livewire::test(ListSeasonalSegments::class)
+            ->mountTableAction('edit', $edited->getKey())
+            ->fillForm([
                 'name' => 'Musim Sunting',
                 'label' => 'Musim Sunting',
                 'starts_at' => '2027-01-20',
@@ -80,7 +81,41 @@ class SeasonalConflictTest extends TestCase
                 'priority' => 2,
                 'sort_order' => 0,
                 'is_active' => true,
-            ])
-            ->assertNotified('Jadwal musim bertumpuk');
+            ]);
+
+        $component->callMountedAction();
+
+        $this->assertSame('2027-01-20', $edited->fresh()->starts_at->toDateString());
+
+        $component->assertNotified('Jadwal musim bertumpuk');
+    }
+
+    public function test_activating_an_overlapping_season_from_the_table_toggle_warns_the_admin(): void
+    {
+        SeasonalSegment::create([
+            'name' => 'Musim Lama',
+            'label' => 'Musim Lama',
+            'starts_at' => '2027-01-01',
+            'ends_at' => '2027-01-31',
+            'priority' => 1,
+            'is_active' => true,
+        ]);
+
+        $inactive = SeasonalSegment::create([
+            'name' => 'Musim Nonaktif',
+            'label' => 'Musim Nonaktif',
+            'starts_at' => '2027-01-15',
+            'ends_at' => '2027-02-10',
+            'priority' => 2,
+            'is_active' => false,
+        ]);
+
+        $component = Livewire::test(ListSeasonalSegments::class);
+
+        $component->call('updateTableColumnState', 'is_active', $inactive->getKey(), true);
+
+        $this->assertTrue($inactive->fresh()->is_active);
+
+        $component->assertNotified('Jadwal musim bertumpuk');
     }
 }

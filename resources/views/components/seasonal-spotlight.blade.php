@@ -10,8 +10,7 @@
          aria-labelledby="judul-sorotan-musim"
          class="border-y border-line bg-mist"
          data-seasonal-campaign="{{ \Illuminate\Support\Str::slug($campaign->name) }}"
-         data-seasonal-placement="spotlight"
-         data-audience="{{ $campaign->audience ?? 'all' }}">
+         data-seasonal-placement="spotlight">
     <x-container class="grid gap-8 py-10 lg:grid-cols-12 lg:gap-10 lg:py-14">
         <div class="lg:col-span-5" data-reveal>
             <x-eyebrow>Sorotan musim</x-eyebrow>

@@ -14,6 +14,10 @@ class SeasonalConflict
 {
     public static function notify(SeasonalSegment $segment): void
     {
+        if (! $segment->is_active) {
+            return;
+        }
+
         $conflicts = $segment->conflictingSegments();
 
         if ($conflicts->isEmpty()) {

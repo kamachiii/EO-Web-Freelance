@@ -1277,6 +1277,29 @@ body:has(.admin-dashboard) .fi-header {
     color: #9a4708;
 }
 
+.admin-calendar-mark {
+    display: block;
+    height: 0.28rem;
+    margin: 0.22rem 0.35rem;
+    border-radius: 999px;
+}
+
+.admin-calendar-mark.is-active {
+    background: #17624a;
+}
+
+.admin-calendar-mark.is-scheduled {
+    background: var(--mr-navy);
+}
+
+.admin-calendar-mark.is-finished {
+    background: #52627a;
+}
+
+.admin-calendar-mark.is-inactive {
+    background: #9a4708;
+}
+
 .admin-calendar-more {
     padding-inline: 0.35rem;
     color: var(--mr-muted);
@@ -1313,6 +1336,15 @@ body:has(.admin-dashboard) .fi-header {
 
 .admin-season-row:hover {
     background: #f7fafe;
+}
+
+/* Label musim di panel samping boleh membungkus; elipsis menyembunyikan
+   nama yang justru perlu dibaca admin. */
+.admin-season-name {
+    overflow: visible;
+    line-height: 1.35;
+    text-overflow: clip;
+    white-space: normal;
 }
 
 .admin-season-dot {
@@ -1391,6 +1423,15 @@ body:has(.admin-dashboard) .fi-header {
 @media (max-width: 767px) {
     .fi-main {
         padding-inline: 1rem;
+    }
+
+    /* Aksi baris tabel di layar sentuh: label tetap ringkas, area sentuh 44 px. */
+    .fi-ta-actions .fi-link,
+    .fi-ta-actions .fi-btn {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        padding-block: 0.55rem;
     }
 
     .fi-input-wrp,

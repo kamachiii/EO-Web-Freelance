@@ -39,7 +39,9 @@
     </x-slot>
 
     {{-- Hero editorial: judul besar, foto sebagai bukti, area layanan sebagai penutup. --}}
-    <section class="flex flex-col justify-center overflow-hidden bg-navy text-white focus-light sm:min-h-[calc(100svh_-_5.3125rem)]" aria-labelledby="judul-hero">
+    <section class="flex flex-col justify-center overflow-hidden bg-navy text-white focus-light sm:min-h-[calc(100svh_-_5.3125rem)]"
+             aria-labelledby="judul-hero"
+             @if ($spotlight) data-seasonal-campaign="{{ \Illuminate\Support\Str::slug($spotlight->name) }}" data-seasonal-placement="hero" @endif>
         <x-container class="grid items-center gap-12 pb-14 pt-10 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-16">
             <div class="lg:col-span-6">
                 @if ($spotlight)
@@ -59,10 +61,10 @@
                 </p>
 
                 <div class="mt-8 flex animate-hero-rise flex-col gap-3 sm:flex-row sm:gap-4" style="animation-delay: 240ms">
-                    <x-button href="{{ WhatsApp::link($spotlight?->whatsapp_message) }}">
+                    <x-button href="{{ WhatsApp::link($spotlight?->whatsapp_message) }}" data-cta="whatsapp">
                         {{ $spotlight ? $spotlight->ctaLabel() : 'Konsultasi Gratis Sekarang' }}
                     </x-button>
-                    <x-button href="{{ route('services.index') }}" variant="secondary">Lihat Program Kami</x-button>
+                    <x-button href="{{ route('services.index') }}" variant="secondary" data-cta="services">Lihat Program Kami</x-button>
                 </div>
 
                 <div class="mt-10 animate-hero-rise border-t border-white/20 pt-5" style="animation-delay: 320ms">
