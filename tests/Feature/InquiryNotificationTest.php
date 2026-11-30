@@ -41,7 +41,7 @@ class InquiryNotificationTest extends TestCase
         config(['site.inquiry_notification_email' => 'admin@example.test']);
 
         $this->post('/kontak', $this->validPayload())
-            ->assertRedirect(route('contact'));
+            ->assertRedirect(route('contact').'#formulir');
 
         Mail::assertSent(InquiryReceived::class, function (InquiryReceived $mail): bool {
             return $mail->hasTo('admin@example.test')
@@ -56,7 +56,7 @@ class InquiryNotificationTest extends TestCase
         config(['site.inquiry_notification_email' => null]);
 
         $this->post('/kontak', $this->validPayload())
-            ->assertRedirect(route('contact'));
+            ->assertRedirect(route('contact').'#formulir');
 
         Mail::assertNothingSent();
         $this->assertDatabaseCount('inquiries', 1);

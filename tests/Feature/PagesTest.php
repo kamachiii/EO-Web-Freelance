@@ -90,7 +90,8 @@ class PagesTest extends TestCase
                 'title' => 'Kontak dan Konsultasi Gratis',
                 'sees' => [
                     'Kirim pesan',
-                    'Kirim Pesan',
+                    'Kirim &amp; Lanjut ke WhatsApp',
+                    'Isi formulir, lanjut ke WhatsApp',
                     'mrayaglobal@gmail.com',
                     'Bogor',
                     'name="website"',

@@ -19,7 +19,7 @@
         ],
         [
             'question' => 'Bagaimana cara meminta penawaran?',
-            'answer' => 'Hubungi kami melalui WhatsApp atau kirim formulir di halaman ini. Sertakan perkiraan jumlah peserta, lokasi, dan tanggal acara bila sudah ada.',
+            'answer' => 'Isi formulir di halaman ini. Setelah dikirim, muncul tombol Buka WhatsApp dengan pesan yang sudah terisi. Anda juga bisa langsung chat lewat tombol WhatsApp.',
         ],
         [
             'question' => 'Apakah program bisa disesuaikan?',
@@ -39,7 +39,7 @@
     <x-page-cover eyebrow="Kontak"
                   title="Kontak"
                   title-id="judul-kontak"
-                  intro="Konsultasi gratis untuk merencanakan acara Anda. Hubungi kami lewat WhatsApp, email, atau formulir."
+                  intro="Konsultasi gratis untuk merencanakan acara Anda. Isi formulir singkat, lalu lanjutkan ke WhatsApp dengan pesan yang sudah terisi."
                   action-label="Kirim pesan"
                   action-href="#formulir">
         <x-slot:meta>
@@ -122,22 +122,34 @@
             <div id="formulir" class="order-1 lg:order-2 lg:col-span-7 lg:col-start-6" data-reveal style="--reveal-delay: 100ms">
                 @if (session('status'))
                     <div class="border-t-2 border-navy pt-8" role="status">
-                        <p class="text-label font-semibold uppercase tracking-label text-forest">Terkirim</p>
-                        <h2 class="mt-3 font-display text-chapter font-bold tracking-heading text-navy">Pesan Anda terkirim</h2>
+                        <p class="text-label font-semibold uppercase tracking-label text-forest">Diterima</p>
+                        <h2 class="mt-3 font-display text-chapter font-bold tracking-heading text-navy">Pesan Anda diterima</h2>
                         <p class="mt-4 max-w-prose text-body-lg text-charcoal">{{ session('status') }}</p>
 
                         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-                            <x-button :href="WhatsApp::link()">Chat WhatsApp</x-button>
+                            @if (session('whatsapp_url'))
+                                <x-button :href="session('whatsapp_url')">Buka WhatsApp</x-button>
+                            @elseif (WhatsApp::number() !== '')
+                                <x-button :href="WhatsApp::link()">Chat WhatsApp</x-button>
+                            @else
+                                <x-button :href="'mailto:'.config('site.email')">Kirim email</x-button>
+                            @endif
                             <x-button href="{{ route('contact') }}" variant="outline">Kirim pesan lain</x-button>
                         </div>
+
+                        @if (session('whatsapp_url'))
+                            <p class="mt-4 max-w-prose text-small text-charcoal">
+                                Pesan WhatsApp sudah terisi otomatis. Anda bisa mengubahnya sebelum mengirim.
+                            </p>
+                        @endif
                     </div>
                 @else
                     <form action="{{ route('contact.store') }}" method="POST" class="border-t-2 border-navy pt-6">
                         @csrf
 
-                        <h2 class="font-display text-chapter font-bold tracking-heading text-navy">Kirim pesan</h2>
+                        <h2 class="font-display text-chapter font-bold tracking-heading text-navy">Isi formulir, lanjut ke WhatsApp</h2>
                         <p class="mt-3 max-w-prose text-body text-charcoal">
-                            Isi formulir ini untuk meminta penawaran. Kami akan membalas melalui WhatsApp.
+                            Setelah dikirim, muncul tombol Buka WhatsApp dengan pesan yang sudah terisi. Anda bisa mengubahnya sebelum mengirim.
                         </p>
 
                         @if ($errors->any())
@@ -228,7 +240,14 @@
                             </div>
 
                             <div class="sm:col-span-2">
-                                <x-button type="submit" class="w-full sm:w-auto">Kirim Pesan</x-button>
+                                <x-button type="submit" class="w-full sm:w-auto">Kirim &amp; Lanjut ke WhatsApp</x-button>
+                                <p class="mt-3 text-small text-charcoal">
+                                    Ingin langsung chat?
+                                    <a href="{{ WhatsApp::link() }}"
+                                       class="font-semibold text-navy underline decoration-navy/30 underline-offset-4 transition-colors duration-150 hover:decoration-navy">
+                                        Buka WhatsApp
+                                    </a>.
+                                </p>
                                 <p class="mt-4 text-tiny text-charcoal">
                                     Data yang Anda kirim dipakai untuk membalas permintaan ini. Jangan kirim data sensitif.
                                     <a href="{{ route('privacy') }}"

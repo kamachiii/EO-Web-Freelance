@@ -42,7 +42,7 @@ return [
         ['label' => 'Skala nasional', 'areas' => ['Seluruh Indonesia']],
     ],
 
-    'service_area_summary' => 'Berbasis di Bogor & Puncak. Melayani Jabodetabek, Sukabumi, dan Bandung, serta seluruh Indonesia.',
+    'service_area_summary' => 'Berbasis di Bogor & Puncak. Acara dapat digelar di Jabodetabek, Sukabumi, Bandung, dan seluruh Indonesia sesuai kebutuhan Anda.',
 
     'supporting_summary' => 'Tenda, videotron, backdrop dan photobooth, hiburan, MUA, merchandise, konsumsi, dan dokumentasi.',
 
@@ -153,7 +153,7 @@ return [
     'seo' => [
         'home' => [
             'title' => 'MR Global Events & Solutions | Outbound & Team Building',
-            'description' => 'Event organizer outbound, team building, adventure, dan MICE di Bogor & Puncak. Melayani Jabodetabek, Sukabumi, Bandung, dan seluruh Indonesia.',
+            'description' => 'Event organizer outbound, team building, adventure, dan MICE. Berbasis di Bogor & Puncak; acara dapat digelar di Jabodetabek, Sukabumi, Bandung, dan seluruh Indonesia.',
         ],
         'about' => [
             'title' => 'Tentang Kami | MR Global Events & Solutions',

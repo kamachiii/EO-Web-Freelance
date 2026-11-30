@@ -44,6 +44,14 @@ buka **Profil → Keamanan** untuk memindai QR dengan aplikasi authenticator dan
 menyimpan recovery code. Isi `ADMIN_MFA_REQUIRED=true` setelah semua admin
 menyiapkan 2FA; jangan aktifkan sebelum recovery code disimpan. Jangan commit `.env`.
 
+## Form kontak dan WhatsApp
+
+Form kontak menyimpan inquiry, lalu menampilkan konfirmasi dengan tombol
+**Buka WhatsApp** yang sudah berisi ringkasan pesan. Redirect langsung ke
+`wa.me` tidak dipakai karena CSP `form-action` memblokir perpindahan dari submit
+form ke domain lain. Tombol WhatsApp langsung tetap tersedia di header, halaman
+kontak, dan tombol mengambang di mobile.
+
 ## Notifikasi inquiry
 
 Form kontak selalu menyimpan inquiry ke database. Notifikasi email bersifat

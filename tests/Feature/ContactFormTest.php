@@ -34,12 +34,24 @@ class ContactFormTest extends TestCase
         ], $overrides);
     }
 
-    public function test_valid_inquiry_is_stored_and_visitor_sees_success_message(): void
+    public function test_valid_inquiry_is_stored_and_shows_whatsapp_confirmation(): void
     {
+        $service = Service::first();
+
         $response = $this->post('/kontak', $this->validPayload());
 
-        $response->assertRedirect(route('contact'));
+        $response->assertRedirect(route('contact').'#formulir');
         $response->assertSessionHas('status');
+
+        $whatsappUrl = (string) $response->getSession()->get('whatsapp_url');
+        $this->assertStringStartsWith('https://wa.me/6285771239861?text=', $whatsappUrl);
+
+        parse_str((string) parse_url($whatsappUrl, PHP_URL_QUERY), $query);
+
+        $this->assertStringContainsString('Andi Saputra', $query['text']);
+        $this->assertStringContainsString('Layanan: '.$service->name, $query['text']);
+        $this->assertStringContainsString('Email: andi@example.com', $query['text']);
+        $this->assertStringContainsString('Kami ingin outbound team building untuk 60 peserta di Bogor.', $query['text']);
 
         $this->assertDatabaseHas('inquiries', [
             'name' => 'Andi Saputra',
@@ -50,7 +62,10 @@ class ContactFormTest extends TestCase
 
         $this->get('/kontak')
             ->assertOk()
-            ->assertSee('Pesan Anda terkirim');
+            ->assertSee('Pesan Anda diterima')
+            ->assertSee('Buka WhatsApp')
+            ->assertSee('Pesan WhatsApp sudah terisi otomatis.')
+            ->assertDontSee('name="message"', false);
     }
 
     public function test_inquiry_without_optional_fields_is_stored(): void
@@ -60,7 +75,13 @@ class ContactFormTest extends TestCase
             'service_id' => null,
         ]));
 
-        $response->assertRedirect(route('contact'));
+        $response->assertRedirect(route('contact').'#formulir');
+
+        $whatsappUrl = (string) $response->getSession()->get('whatsapp_url');
+        parse_str((string) parse_url($whatsappUrl, PHP_URL_QUERY), $query);
+
+        $this->assertStringNotContainsString('Email:', $query['text']);
+        $this->assertStringNotContainsString('Layanan:', $query['text']);
         $this->assertDatabaseCount('inquiries', 1);
 
         $inquiry = Inquiry::first();
@@ -73,12 +94,29 @@ class ContactFormTest extends TestCase
         $this->post('/kontak', $this->validPayload([
             'email' => 'QA@Example.COM',
         ]))
-            ->assertRedirect(route('contact'))
+            ->assertRedirect(route('contact').'#formulir')
             ->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('inquiries', [
             'email' => 'qa@example.com',
         ]);
+    }
+
+    public function test_form_falls_back_to_the_contact_page_when_whatsapp_number_is_missing(): void
+    {
+        config(['site.whatsapp.number' => '']);
+
+        $response = $this->post('/kontak', $this->validPayload());
+
+        $response->assertRedirect(route('contact').'#formulir')
+            ->assertSessionHas('status')
+            ->assertSessionMissing('whatsapp_url');
+        $this->assertDatabaseCount('inquiries', 1);
+
+        $this->get('/kontak')
+            ->assertOk()
+            ->assertSee('Pesan Anda diterima')
+            ->assertSee('Kirim email');
     }
 
     public function test_filled_honeypot_rejects_submission(): void
