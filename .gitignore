@@ -32,6 +32,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+/compose.override.yaml
 _ide_helper.php
 Homestead.json
 Homestead.yaml
