@@ -33,6 +33,8 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->defaultAvatarProvider(BrandAvatarProvider::class)
             ->login(Login::class)
+            ->profile()
+            ->passwordReset()
             ->darkMode(false)
             ->defaultThemeMode(ThemeMode::Light)
             ->brandLogo(fn () => view('filament.components.brand'))

@@ -11,7 +11,8 @@
 <ul {{ $attributes->merge(['class' => '-mx-4 grid border-t-2 border-navy lg:-mx-6 lg:grid-cols-2 lg:gap-x-8']) }}>
     @foreach ($services as $service)
         @php
-            $image = config('site.service_images.'.$service->slug);
+            $imageUrl = $service->imageUrl();
+            $imageAlt = $service->imageAlt();
             $number = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
             $summary = $detailed && $service->description ? $service->description : $service->excerpt;
         @endphp
@@ -47,11 +48,11 @@
                         </span>
                     </div>
 
-                    @if ($image)
+                    @if ($imageUrl)
                         <div class="md:col-span-6">
                             <div class="overflow-hidden bg-mist">
-                                <img src="{{ asset($image['file']) }}"
-                                     alt="{{ $image['alt'] }}"
+                                <img src="{{ $imageUrl }}"
+                                     alt="{{ $imageAlt }}"
                                      width="800" height="500"
                                      loading="lazy" decoding="async"
                                      class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03] group-focus-within:scale-[1.03]">
@@ -83,11 +84,11 @@
                         </span>
                     </div>
 
-                    @if ($image)
+                    @if ($imageUrl)
                         <div class="hidden md:col-span-3 md:block md:self-start lg:col-span-5">
                             <div class="overflow-hidden bg-mist">
-                                <img src="{{ asset($image['file']) }}"
-                                     alt="{{ $image['alt'] }}"
+                                <img src="{{ $imageUrl }}"
+                                     alt="{{ $imageAlt }}"
                                      width="800" height="500"
                                      loading="lazy" decoding="async"
                                      class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03] group-focus-within:scale-[1.03]">

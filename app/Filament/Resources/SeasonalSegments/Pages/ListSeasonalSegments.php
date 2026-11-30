@@ -4,6 +4,8 @@ namespace App\Filament\Resources\SeasonalSegments\Pages;
 
 use App\Filament\Pages\SeasonalCalendar;
 use App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource;
+use App\Filament\Support\SeasonalConflict;
+use App\Models\SeasonalSegment;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
@@ -25,7 +27,14 @@ class ListSeasonalSegments extends ListRecords
                 ->label('Tambah musim')
                 ->modal()
                 ->modalWidth(Width::FiveExtraLarge)
-                ->createAnother(false),
+                ->createAnother(false)
+                ->after(function (CreateAction $action): void {
+                    $record = $action->getRecord();
+
+                    if ($record instanceof SeasonalSegment) {
+                        SeasonalConflict::notify($record);
+                    }
+                }),
         ];
     }
 }

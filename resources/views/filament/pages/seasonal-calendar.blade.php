@@ -41,9 +41,9 @@
 
         <div class="admin-stat-grid admin-stat-grid-3">
             <div class="admin-stat-card">
-                <span class="admin-stat-label">Musim aktif</span>
-                <strong class="admin-stat-value">{{ $stats['active'] }}</strong>
-                <span class="admin-stat-note">Siap dipakai di situs publik</span>
+                <span class="admin-stat-label">Musim berjalan</span>
+                <strong class="admin-stat-value">{{ $stats['current'] }}</strong>
+                <span class="admin-stat-note">Aktif dan dalam rentang tanggal hari ini</span>
             </div>
             <div class="admin-stat-card">
                 <span class="admin-stat-label">Terjadwal</span>

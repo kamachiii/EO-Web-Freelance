@@ -1,4 +1,5 @@
 @use('App\Support\WhatsApp')
+@use('App\Support\PublicNavigation')
 
 @php
     $footerMenu = [
@@ -6,8 +7,21 @@
         ['label' => 'Tentang', 'route' => 'about', 'active' => request()->routeIs('about')],
         ['label' => 'Layanan', 'route' => 'services.index', 'active' => request()->routeIs('services.*')],
         ['label' => 'Layanan Pendukung', 'route' => 'supporting-services.index', 'active' => request()->routeIs('supporting-services.*')],
-        ['label' => 'Kontak', 'route' => 'contact', 'active' => request()->routeIs('contact*')],
     ];
+
+    if (PublicNavigation::portfolio()) {
+        $footerMenu[] = ['label' => 'Portofolio', 'route' => 'portfolio.index', 'active' => request()->routeIs('portfolio.*')];
+    }
+
+    if (PublicNavigation::posts()) {
+        $footerMenu[] = ['label' => 'Artikel', 'route' => 'posts.index', 'active' => request()->routeIs('posts.*')];
+    }
+
+    if (PublicNavigation::packages()) {
+        $footerMenu[] = ['label' => 'Paket', 'route' => 'packages.index', 'active' => request()->routeIs('packages.*')];
+    }
+
+    $footerMenu[] = ['label' => 'Kontak', 'route' => 'contact', 'active' => request()->routeIs('contact*')];
 @endphp
 
 {{--
@@ -100,7 +114,7 @@
                 <a href="{{ route('privacy') }}"
                    @if (request()->routeIs('privacy')) aria-current="page" @endif
                    class="inline-flex min-h-11 items-center text-mist underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white">
-                    Kebijakan Privasi
+                    Penanganan Data
                 </a>
             </div>
 

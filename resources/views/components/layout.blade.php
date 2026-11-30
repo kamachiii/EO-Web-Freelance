@@ -1,6 +1,7 @@
 @props([
     'title' => null,
     'description' => null,
+    'noindex' => false,
 ])
 
 <!DOCTYPE html>
@@ -10,8 +11,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#14305B">
 
+    @if ($noindex)
+        <meta name="robots" content="noindex, nofollow">
+    @endif
+
     {{-- Konten reveal hanya disembunyikan kalau JavaScript aktif (docs/DESIGN.md bagian 9). --}}
-    <script>document.documentElement.classList.add('js');</script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">document.documentElement.classList.add('js');</script>
 
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon-32.png') }}" type="image/png" sizes="32x32">

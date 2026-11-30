@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+!.env.production.example
 .phpactor.json
 .phpunit.result.cache
 /.codex
@@ -18,6 +19,14 @@
 /public/fonts-manifest.dev.json
 /public/fonts/filament
 /public/hot
+
+# Unggahan admin. Foto bawaan yang sudah dilacak tetap disimpan di git.
+/public/images/hero/*
+!/public/images/hero/.gitkeep
+!/public/images/hero/hero-desktop.webp
+!/public/images/hero/hero-mobile.webp
+/public/images/media/*
+!/public/images/media/.gitkeep
 /public/js/filament
 /public/storage
 /storage/*.key

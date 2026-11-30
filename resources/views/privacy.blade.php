@@ -2,17 +2,21 @@
 
 @php
     $sections = [
-        ['id' => 'data-yang-kami-terima', 'number' => '01', 'label' => 'Data yang kami terima'],
+        ['id' => 'data-yang-dikirim', 'number' => '01', 'label' => 'Data yang dikirim'],
         ['id' => 'penggunaan-data', 'number' => '02', 'label' => 'Penggunaan data'],
         ['id' => 'penyimpanan-dan-akses', 'number' => '03', 'label' => 'Penyimpanan dan akses'],
         ['id' => 'pihak-ketiga', 'number' => '04', 'label' => 'Pihak ketiga'],
-        ['id' => 'cookie-dan-analytics', 'number' => '05', 'label' => 'Cookie dan analytics'],
-        ['id' => 'hak-anda', 'number' => '06', 'label' => 'Hak Anda'],
-        ['id' => 'perubahan-kebijakan', 'number' => '07', 'label' => 'Perubahan kebijakan'],
+        ['id' => 'cookie', 'number' => '05', 'label' => 'Cookie'],
+        ['id' => 'pertanyaan', 'number' => '06', 'label' => 'Pertanyaan'],
     ];
 @endphp
 
-<x-layout :title="$seo['title']" :description="$seo['description']">
+{{--
+    Halaman ini sengaja hanya memuat praktik yang benar-benar dijalankan situs.
+    Jangan menambahkan janji legal, durasi retensi, atau klaim kepatuhan sebelum
+    teks final disetujui klien (docs/CLIENT-QUESTIONS.md bagian H).
+--}}
+<x-layout :title="$seo['title']" :description="$seo['description']" :noindex="true">
     <section class="border-b border-line bg-mist" aria-labelledby="judul-privasi">
         <x-container class="py-12 lg:py-16">
             <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -20,18 +24,19 @@
                     <x-eyebrow class="animate-hero-rise">Privasi</x-eyebrow>
 
                     <h1 id="judul-privasi" class="mt-5 animate-hero-rise font-display text-chapter font-bold tracking-heading text-navy" style="animation-delay: 80ms">
-                        Kebijakan Privasi
+                        Penanganan Data
                     </h1>
 
                     <p class="mt-5 max-w-prose animate-hero-rise text-lead text-charcoal" style="animation-delay: 160ms">
-                        Halaman ini menjelaskan data apa yang kami terima saat Anda menghubungi MR Global Events &amp; Solutions
-                        dan bagaimana data itu digunakan.
+                        Halaman ini menjelaskan data yang dikirim melalui formulir kontak dan cara data itu dipakai.
                     </p>
                 </div>
 
                 <div class="animate-hero-rise lg:col-span-3 lg:col-start-10" style="animation-delay: 240ms">
-                    <p class="text-label font-semibold uppercase tracking-label text-charcoal">Terakhir diperbarui</p>
-                    <p class="mt-2 font-display text-card-lg font-bold tracking-heading text-navy">27 November 2026</p>
+                    <p class="text-label font-semibold uppercase tracking-label text-charcoal">Ringkasan</p>
+                    <p class="mt-2 font-display text-card-lg font-bold tracking-heading text-navy">
+                        Data kontak hanya dipakai untuk membalas pertanyaan dan menyiapkan penawaran.
+                    </p>
                 </div>
             </div>
         </x-container>
@@ -45,7 +50,7 @@
                         <div class="absolute bottom-5 left-5 top-5 hidden w-px bg-line sm:block" aria-hidden="true"></div>
 
                         <div class="space-y-10">
-                            <x-policy-section id="data-yang-kami-terima" number="01" title="Data yang kami terima">
+                            <x-policy-section id="data-yang-dikirim" number="01" title="Data yang dikirim">
                                 <p>Saat Anda mengisi formulir kontak, kami menerima data yang Anda isi sendiri.</p>
 
                                 <ul class="mt-5 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
@@ -72,60 +77,43 @@
                                 </ul>
 
                                 <p class="mt-4">
-                                    Jika Anda menghubungi kami langsung melalui WhatsApp atau email, kami juga menerima data yang
-                                    Anda kirim melalui kanal tersebut.
+                                    Jangan mengirim data sensitif melalui formulir ini. Jika Anda menghubungi kami langsung
+                                    melalui WhatsApp atau email, kami menerima data yang Anda kirim melalui kanal tersebut.
                                 </p>
                             </x-policy-section>
 
                             <x-policy-section id="penggunaan-data" number="02" title="Penggunaan data">
                                 <p>
-                                    Kami menggunakan data tersebut untuk membalas pertanyaan, menyiapkan penawaran, dan
-                                    menindaklanjuti komunikasi terkait acara Anda. Kami tidak mengirim promosi tanpa persetujuan
-                                    Anda.
+                                    Kami menggunakan data tersebut untuk membalas pertanyaan dan menyiapkan penawaran
+                                    terkait acara Anda.
                                 </p>
                             </x-policy-section>
 
                             <x-policy-section id="penyimpanan-dan-akses" number="03" title="Penyimpanan dan akses">
                                 <p>
-                                    Data disimpan di database situs dan hanya dapat diakses oleh tim yang berwenang. Data tidak
-                                    ditampilkan ke publik. Kami menyimpan data selama diperlukan untuk menindaklanjuti permintaan
-                                    dan memenuhi kewajiban administratif.
+                                    Data disimpan di database situs dan hanya dapat diakses oleh admin yang berwenang.
+                                    Data tidak ditampilkan di halaman publik.
                                 </p>
                             </x-policy-section>
 
                             <x-policy-section id="pihak-ketiga" number="04" title="Pihak ketiga">
                                 <p>
-                                    Kami menggunakan penyedia hosting untuk menjalankan situs. Jika Anda menghubungi kami melalui
-                                    WhatsApp atau email, data juga tunduk pada kebijakan privasi layanan tersebut.
+                                    Situs dijalankan melalui penyedia hosting. Jika Anda memilih menghubungi kami melalui
+                                    WhatsApp atau email, data juga tunduk pada kebijakan layanan tersebut.
                                 </p>
                             </x-policy-section>
 
-                            <aside class="max-w-prose border-l-2 border-navy bg-mist px-6 py-6 sm:ml-16" aria-label="Komitmen kami" data-reveal>
-                                <p class="text-label font-semibold uppercase tracking-label text-charcoal/70">Komitmen kami</p>
-                                <p class="mt-2 font-display text-card-lg font-bold tracking-heading text-navy">
-                                    Kami tidak menjual atau menyewakan data Anda.
-                                </p>
-                            </aside>
-
-                            <x-policy-section id="cookie-dan-analytics" number="05" title="Cookie dan analytics">
+                            <x-policy-section id="cookie" number="05" title="Cookie">
                                 <p>
-                                    Situs memakai cookie sesi yang diperlukan agar formulir dan keamanan situs berfungsi. Kami
-                                    tidak memasang cookie iklan. Jika kami menambahkan alat analytics, kami akan memperbarui
-                                    halaman ini dan meminta persetujuan bila diwajibkan.
+                                    Situs memakai cookie sesi yang diperlukan agar formulir dan keamanan situs berfungsi.
+                                    Saat ini situs tidak memasang cookie iklan atau analytics.
                                 </p>
                             </x-policy-section>
 
-                            <x-policy-section id="hak-anda" number="06" title="Hak Anda">
+                            <x-policy-section id="pertanyaan" number="06" title="Pertanyaan">
                                 <p>
-                                    Anda dapat meminta akses, koreksi, atau penghapusan data dengan menghubungi kami melalui
-                                    WhatsApp atau email. Kami dapat meminta konfirmasi identitas sebelum memproses permintaan.
-                                </p>
-                            </x-policy-section>
-
-                            <x-policy-section id="perubahan-kebijakan" number="07" title="Perubahan kebijakan">
-                                <p>
-                                    Kebijakan ini dapat diperbarui sewaktu-waktu. Tanggal pembaruan terakhir tercantum di bagian
-                                    atas halaman.
+                                    Anda dapat menanyakan data yang tersimpan dengan menghubungi kami melalui WhatsApp
+                                    atau email di samping.
                                 </p>
                             </x-policy-section>
                         </div>

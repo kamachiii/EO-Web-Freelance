@@ -20,7 +20,7 @@ return [
         'default_message' => 'Halo, saya ingin berkonsultasi mengenai acara yang saya rencanakan.',
     ],
 
-    // TODO(developer): konfirmasikan ejaan email ke klien (docs/AGENTS.md bagian 2).
+    // Email sudah dikonfirmasi klien (docs/CONTENT.md bagian kontak).
     'email' => 'mrayaglobal@gmail.com',
 
     // Basecamp di Bogor; alamat lengkap belum ada dari klien.
@@ -171,9 +171,21 @@ return [
             'title' => 'Kontak dan Konsultasi Gratis | MR Global Events & Solutions',
             'description' => 'Konsultasi gratis via WhatsApp, atau kirim pesan untuk meminta penawaran acara perusahaan, instansi, komunitas, dan sekolah.',
         ],
+        'portfolio' => [
+            'title' => 'Portofolio Event | MR Global Events & Solutions',
+            'description' => 'Dokumentasi dan cerita event yang ditangani MR Global Events & Solutions, dari outbound dan team building hingga MICE.',
+        ],
+        'posts' => [
+            'title' => 'Artikel dan Panduan Event | MR Global Events & Solutions',
+            'description' => 'Panduan merencanakan outbound, team building, gathering, dan MICE dari MR Global Events & Solutions.',
+        ],
+        'packages' => [
+            'title' => 'Paket Layanan Event | MR Global Events & Solutions',
+            'description' => 'Pilihan paket layanan event MR Global Events & Solutions. Minta penawaran sesuai jumlah peserta dan kebutuhan acara.',
+        ],
         'privacy' => [
-            'title' => 'Kebijakan Privasi | MR Global Events & Solutions',
-            'description' => 'Cara MR Global Events & Solutions mengumpulkan, menggunakan, dan menyimpan data yang Anda kirim melalui situs ini.',
+            'title' => 'Penanganan Data | MR Global Events & Solutions',
+            'description' => 'Data yang dikirim melalui formulir kontak MR Global Events & Solutions dan cara data itu dipakai.',
         ],
     ],
 
@@ -182,9 +194,17 @@ return [
         'testimonials' => false,
         'portfolio' => false,
         'packages' => false,
+        'blog' => false,
         'seasonal_spotlight' => true,
         'map' => false,          // alamat lengkap basecamp belum ada
         'social_media' => false, // Instagram dan sosmed lain belum ada
-        'schema_email' => false, // email belum dikonfirmasi; jangan masukkan ke JSON-LD
+        'schema_email' => true,  // email sudah dikonfirmasi klien
     ],
+
+    /*
+     * Retensi inquiry bersifat kebijakan klien. Selama belum ditetapkan,
+     * command inquiries:prune tidak berjalan otomatis. Isi dengan jumlah hari
+     * setelah klien menyetujui durasi penyimpanan.
+     */
+    'inquiry_retention_days' => env('INQUIRY_RETENTION_DAYS'),
 ];

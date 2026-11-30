@@ -72,9 +72,9 @@
                     <x-filament::icon icon="heroicon-o-calendar-days" class="h-5 w-5" />
                 </span>
                 <span class="admin-kpi-body">
-                    <span class="admin-kpi-label">Musim aktif</span>
-                    <strong class="admin-kpi-value">{{ $stats['active_seasons'] }}</strong>
-                    <span class="admin-kpi-note">siap dipakai di situs</span>
+                    <span class="admin-kpi-label">Musim berjalan</span>
+                    <strong class="admin-kpi-value">{{ $stats['current_seasons'] }}</strong>
+                    <span class="admin-kpi-note">{{ $stats['flagged_seasons'] }} ditandai aktif</span>
                 </span>
                 <x-filament::icon icon="heroicon-o-arrow-up-right" class="admin-kpi-arrow" />
             </a>
@@ -120,7 +120,7 @@
                     <div class="admin-panel-heading">
                         <div>
                             <p class="admin-eyebrow">Jadwal</p>
-                            <h3>Musim terdekat</h3>
+                            <h3>Musim mendatang</h3>
                         </div>
                         <a href="{{ $urls['calendar'] }}" class="admin-link">Kalender</a>
                     </div>

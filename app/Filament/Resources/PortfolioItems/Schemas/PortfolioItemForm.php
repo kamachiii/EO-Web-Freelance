@@ -68,7 +68,11 @@ class PortfolioItemForm
                             ->visibility('public')
                             ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
                             ->maxSize(4096)
-                            ->helperText('Rasio lanskap 16:9, maksimal 4 MB. Jangan pakai foto tanpa izin klien.'),
+                            ->imageEditor()
+                            ->imageAspectRatio('16:9')
+                            ->automaticallyCropImagesToAspectRatio()
+                            ->rules(['dimensions:min_width=1200,min_height=675'])
+                            ->helperText('Rasio 16:9, minimal 1200x675 px, maksimal 4 MB. Jangan pakai foto tanpa izin klien.'),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->rows(4)

@@ -214,6 +214,51 @@
         </x-container>
     </x-section>
 
+    @if ($testimonials->isNotEmpty())
+        <x-section tone="mist" aria-labelledby="judul-testimoni">
+            <x-container>
+                <div class="grid gap-8 lg:grid-cols-12 lg:gap-6" data-reveal>
+                    <div class="lg:col-span-6">
+                        <x-eyebrow>Testimoni</x-eyebrow>
+                        <h2 id="judul-testimoni" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
+                            Kata klien kami
+                        </h2>
+                    </div>
+
+                    <div class="lg:col-span-6 lg:self-end">
+                        <p class="max-w-prose text-lead text-charcoal">
+                            Kutipan asli dari klien yang telah menyetujui namanya ditampilkan.
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal style="--reveal-delay: 100ms">
+                    @foreach ($testimonials as $testimonial)
+                        <li class="flex h-full flex-col border-t-2 border-navy bg-white p-6 lg:p-8">
+                            <blockquote class="flex-1">
+                                <p class="font-display text-quote font-medium text-navy">&ldquo;{{ $testimonial->quote }}&rdquo;</p>
+                            </blockquote>
+
+                            <footer class="mt-6 border-t border-line pt-4">
+                                <p class="font-semibold text-navy">{{ $testimonial->name }}</p>
+
+                                @if ($testimonial->role)
+                                    <p class="mt-1 text-small text-charcoal">{{ $testimonial->role }}</p>
+                                @endif
+
+                                @if ($testimonial->rating)
+                                    <p class="mt-2 text-label font-semibold uppercase tracking-label text-charcoal">
+                                        Penilaian {{ $testimonial->rating }}/5
+                                    </p>
+                                @endif
+                            </footer>
+                        </li>
+                    @endforeach
+                </ul>
+            </x-container>
+        </x-section>
+    @endif
+
     {{-- Band CTA penuh, bukan kartu di tengah halaman. --}}
     <section class="bg-navy text-white focus-light" aria-labelledby="judul-cta" data-wa-hide>
         <x-container class="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">

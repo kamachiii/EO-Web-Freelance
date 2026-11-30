@@ -5,10 +5,55 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'slug', 'excerpt', 'description', 'sort_order', 'is_active'])]
+#[Fillable(['name', 'slug', 'excerpt', 'description', 'image_path', 'image_alt', 'sort_order', 'is_active'])]
 class Service extends Model
 {
+    /**
+     * Hapus foto unggahan lama saat diganti atau layanan dihapus. Foto bawaan
+     * di public/images/services tidak disentuh.
+     */
+    protected static function booted(): void
+    {
+        static::updated(function (Service $service): void {
+            $old = $service->getOriginal('image_path');
+
+            if ($old && $old !== $service->image_path && ! str_starts_with($old, 'images/')) {
+                Storage::disk('media')->delete($old);
+            }
+        });
+
+        static::deleted(function (Service $service): void {
+            if ($service->image_path && ! str_starts_with($service->image_path, 'images/')) {
+                Storage::disk('media')->delete($service->image_path);
+            }
+        });
+    }
+
+    /**
+     * URL foto layanan: unggahan admin dulu, lalu foto bawaan berbasis slug.
+     */
+    public function imageUrl(): ?string
+    {
+        if ($this->image_path) {
+            return str_starts_with($this->image_path, 'images/')
+                ? asset($this->image_path)
+                : Storage::disk('media')->url($this->image_path);
+        }
+
+        $fallback = config('site.service_images.'.$this->slug.'.file');
+
+        return $fallback ? asset($fallback) : null;
+    }
+
+    public function imageAlt(): string
+    {
+        return $this->image_alt
+            ?: config('site.service_images.'.$this->slug.'.alt')
+            ?: $this->name;
+    }
+
     /**
      * Layanan yang tampil ke pengunjung, urut sesuai sort_order.
      */

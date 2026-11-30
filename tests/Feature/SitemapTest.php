@@ -25,13 +25,26 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('http://www.sitemaps.org/schemas/sitemap/0.9', $content);
 
         $services = Service::active()->get();
-        $this->assertSame(6 + $services->count(), substr_count($content, '<loc>'));
+        $this->assertSame(5 + $services->count(), substr_count($content, '<loc>'));
         $this->assertStringContainsString('<loc>'.route('home').'</loc>', $content);
         $this->assertStringContainsString('<loc>'.route('about').'</loc>', $content);
         $this->assertStringContainsString('<loc>'.route('services.index').'</loc>', $content);
         $this->assertStringContainsString('<loc>'.route('supporting-services.index').'</loc>', $content);
         $this->assertStringContainsString('<loc>'.route('contact').'</loc>', $content);
-        $this->assertStringContainsString('<loc>'.route('privacy').'</loc>', $content);
+        $this->assertStringNotContainsString('<loc>'.route('privacy').'</loc>', $content, 'Halaman noindex tidak boleh masuk sitemap.');
+        $this->assertStringContainsString('<lastmod>', $content);
+
+        // Google hanya menerima W3C Datetime, bukan "Y-m-d H:i:s".
+        preg_match_all('/<lastmod>([^<]+)<\/lastmod>/', $content, $lastmods);
+        $this->assertNotEmpty($lastmods[1]);
+
+        foreach ($lastmods[1] as $lastmod) {
+            $this->assertMatchesRegularExpression(
+                '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/',
+                $lastmod,
+                'Format lastmod harus ISO 8601.',
+            );
+        }
 
         foreach ($services as $service) {
             $this->assertStringContainsString('<loc>'.route('services.show', $service).'</loc>', $content);

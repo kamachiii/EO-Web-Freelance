@@ -3,7 +3,8 @@
 @php
     $serviceDescription = $service->description ?: $service->excerpt;
     $whatsappMessage = 'Halo, saya ingin minta penawaran untuk '.$service->name.'.';
-    $image = config('site.service_images.'.$service->slug);
+    $imageUrl = $service->imageUrl();
+    $imageAlt = $service->imageAlt();
     $contactLink = route('contact', ['service' => $service->slug]);
 @endphp
 
@@ -49,12 +50,12 @@
                 </div>
 
                 <div class="lg:col-span-6">
-                    @if ($image)
+                    @if ($imageUrl)
                         {{-- Foto stok sementara: Pexels. Kredit lengkap di docs/IMAGE-CREDITS.md. --}}
                         <figure>
                             <div class="overflow-hidden bg-mist">
-                                <img src="{{ asset($image['file']) }}"
-                                     alt="{{ $image['alt'] }}"
+                                <img src="{{ $imageUrl }}"
+                                     alt="{{ $imageAlt }}"
                                      width="800" height="500"
                                      fetchpriority="high" loading="eager" decoding="async"
                                      class="aspect-[16/10] w-full object-cover">

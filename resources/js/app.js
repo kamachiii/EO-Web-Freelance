@@ -1,8 +1,23 @@
-import Alpine from 'alpinejs';
+/*
+ * Menu mobile memakai <details> native. JavaScript hanya menambahkan
+ * penutupan saat klik di luar atau Escape; tanpa JS menu tetap berfungsi.
+ */
+document.querySelectorAll('[data-mobile-menu]').forEach((menu) => {
+    const summary = menu.querySelector('summary');
 
-// Alpine hanya untuk menu mobile. Efek scroll diatur di bawah tanpa Alpine.
-window.Alpine = Alpine;
-Alpine.start();
+    document.addEventListener('click', (event) => {
+        if (menu.open && !menu.contains(event.target)) {
+            menu.open = false;
+        }
+    });
+
+    menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            summary?.focus();
+        }
+    });
+});
 
 /*
  * Reveal section sekali saat masuk viewport (docs/DESIGN.md bagian 8).

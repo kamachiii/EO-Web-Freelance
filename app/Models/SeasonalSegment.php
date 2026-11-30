@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,7 +15,7 @@ use Illuminate\Support\Collection;
     'period',
     'starts_at',
     'ends_at',
-    'description',
+    'internal_notes',
     'hero_subheadline',
     'spotlight_title',
     'spotlight_description',
@@ -158,11 +159,36 @@ class SeasonalSegment extends Model
     }
 
     /**
-     * Deskripsi band sorotan. Fallback ke deskripsi internal.
+     * Deskripsi band sorotan. Hanya memakai kolom publik; catatan internal
+     * tidak pernah menjadi fallback (docs/AGENTS.md bagian 8).
      */
     public function spotlightDescription(): ?string
     {
-        return $this->spotlight_description ?: $this->description;
+        return $this->spotlight_description ?: null;
+    }
+
+    /**
+     * Musim aktif lain yang rentang tanggalnya bertumpuk. Dipakai untuk
+     * peringatan admin, bukan untuk memblokir penyimpanan.
+     *
+     * @return Collection<int, self>
+     */
+    public function conflictingSegments(): Collection
+    {
+        if (! $this->starts_at && ! $this->ends_at) {
+            return collect();
+        }
+
+        $start = $this->starts_at ?? Carbon::create(1900, 1, 1);
+        $end = $this->ends_at ?? Carbon::create(2999, 12, 31);
+
+        return static::query()
+            ->whereKeyNot($this->getKey())
+            ->where('is_active', true)
+            ->overlapping($start, $end)
+            ->orderByDesc('priority')
+            ->orderByDesc('starts_at')
+            ->get();
     }
 
     /**

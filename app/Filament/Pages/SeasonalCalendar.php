@@ -91,16 +91,17 @@ class SeasonalCalendar extends Page
             'monthSegments' => $monthSegments,
             'unscheduled' => $unscheduled,
             'nextSegments' => SeasonalSegment::query()
+                ->where('is_active', true)
                 ->whereNotNull('starts_at')
                 ->whereDate('starts_at', '>', $monthEnd)
                 ->orderBy('starts_at')
                 ->limit(4)
                 ->get(),
             'stats' => [
-                'active' => SeasonalSegment::query()->where('is_active', true)->count(),
+                'current' => SeasonalSegment::query()->current()->count(),
                 'scheduled' => SeasonalSegment::query()
                     ->where('is_active', true)
-                    ->whereDate('starts_at', '>', now())
+                    ->whereDate('starts_at', '>', now()->toDateString())
                     ->count(),
                 'unscheduled' => SeasonalSegment::query()
                     ->whereNull('starts_at')

@@ -2,6 +2,7 @@
     'href' => null,
     'type' => 'submit', // hanya dipakai saat merender <button> (tanpa href)
     'variant' => 'primary', // primary | secondary | outline
+    'wrap' => false, // teks CTA panjang boleh turun baris
 ])
 
 @php
@@ -14,7 +15,7 @@
         'outline' => 'border-2 border-navy text-navy hover:bg-mist',
     ];
 
-    $classes = 'inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-button px-[22px] py-3.5 text-center text-body font-semibold tracking-ui no-underline transition-colors duration-150 '.($variants[$variant] ?? $variants['primary']);
+    $classes = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-button px-[22px] py-3.5 text-center text-body font-semibold tracking-ui no-underline transition-colors duration-150 '.($wrap ? 'whitespace-normal' : 'whitespace-nowrap').' '.($variants[$variant] ?? $variants['primary']);
 @endphp
 
 @if ($href)

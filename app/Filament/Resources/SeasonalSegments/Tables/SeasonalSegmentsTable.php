@@ -2,16 +2,19 @@
 
 namespace App\Filament\Resources\SeasonalSegments\Tables;
 
+use App\Filament\Support\SeasonalConflict;
 use App\Models\SeasonalSegment;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 
 class SeasonalSegmentsTable
 {
@@ -53,6 +56,29 @@ class SeasonalSegmentsTable
             ->stackedOnMobile()
             ->recordUrl(null)
             ->recordActions([
+                Action::make('duplicate')
+                    ->label('Duplikat')
+                    ->icon(Heroicon::OutlinedDocumentDuplicate)
+                    ->requiresConfirmation()
+                    ->modalHeading('Duplikat musim')
+                    ->modalDescription('Salinan dibuat nonaktif tanpa tanggal. Atur tanggal baru sebelum diaktifkan.')
+                    ->action(function (SeasonalSegment $record): void {
+                        $copy = $record->replicate();
+                        $copy->name = Str::limit($record->name.' (salinan)', 120, '');
+                        $copy->label = Str::limit($record->label.' (salinan)', 60, '');
+                        $copy->starts_at = null;
+                        $copy->ends_at = null;
+                        $copy->period = null;
+                        $copy->is_active = false;
+                        $copy->sort_order = (int) SeasonalSegment::query()->max('sort_order') + 1;
+                        $copy->save();
+
+                        Notification::make()
+                            ->success()
+                            ->title('Musim diduplikat')
+                            ->body('Salinan nonaktif sudah dibuat. Lengkapi tanggal dan kontennya.')
+                            ->send();
+                    }),
                 Action::make('preview')
                     ->label('Pratinjau')
                     ->icon(Heroicon::OutlinedEye)
@@ -60,7 +86,8 @@ class SeasonalSegmentsTable
                     ->openUrlInNewTab(),
                 EditAction::make()
                     ->modal()
-                    ->modalWidth(Width::FiveExtraLarge),
+                    ->modalWidth(Width::FiveExtraLarge)
+                    ->after(fn (SeasonalSegment $record) => SeasonalConflict::notify($record)),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

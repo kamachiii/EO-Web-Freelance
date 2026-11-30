@@ -6,7 +6,12 @@
 ])
 
 {{-- Band sorotan musim (docs/SEASONAL.md bagian 6.3): hanya muncul saat ada kampanye aktif. --}}
-<section id="sorotan-musim" aria-labelledby="judul-sorotan-musim" class="border-y border-line bg-mist">
+<section id="sorotan-musim"
+         aria-labelledby="judul-sorotan-musim"
+         class="border-y border-line bg-mist"
+         data-seasonal-campaign="{{ \Illuminate\Support\Str::slug($campaign->name) }}"
+         data-seasonal-placement="spotlight"
+         data-audience="{{ $campaign->audience ?? 'all' }}">
     <x-container class="grid gap-8 py-10 lg:grid-cols-12 lg:gap-10 lg:py-14">
         <div class="lg:col-span-5" data-reveal>
             <x-eyebrow>Sorotan musim</x-eyebrow>
@@ -34,10 +39,10 @@
                             <a href="{{ route('services.show', $service) }}"
                                class="group flex min-h-11 items-center justify-between gap-4 py-4">
                                 <span class="flex min-w-0 items-baseline gap-4">
-                                    <span class="font-display text-small font-bold tabular-nums text-signal">
+                                    <span class="font-display text-small font-bold tabular-nums text-charcoal">
                                         {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
                                     </span>
-                                    <span class="text-card font-semibold text-navy transition-colors duration-150 group-hover:text-signal">
+                                    <span class="text-card font-semibold text-navy underline-offset-4 group-hover:underline group-focus-visible:underline">
                                         {{ $service->name }}
                                     </span>
                                 </span>
@@ -50,10 +55,12 @@
             @endif
 
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <x-button href="{{ WhatsApp::link($campaign->whatsapp_message) }}">
+                <x-button href="{{ WhatsApp::link($campaign->whatsapp_message) }}"
+                          :wrap="true"
+                          data-cta="whatsapp">
                     {{ $campaign->ctaLabel() }}
                 </x-button>
-                <x-button href="{{ route('services.index') }}" variant="outline">
+                <x-button href="{{ route('services.index') }}" variant="outline" data-cta="services">
                     Lihat Program Kami
                 </x-button>
             </div>

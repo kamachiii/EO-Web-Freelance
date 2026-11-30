@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MR Global Events & Solutions
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website profil dan layanan untuk **MR Global Events & Solutions**, event organizer
+outbound, team building, adventure, dan MICE di Bogor, Puncak, Jabodetabek,
+Sukabumi, Bandung, dan seluruh Indonesia.
 
-## About Laravel
+Stack: Laravel, Blade, Tailwind CSS, Vite, dan Filament untuk panel admin.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Menjalankan di lokal
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run dev
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`.env.example` memakai SQLite. Untuk MySQL, aktifkan blok MySQL di file itu dan
+sesuaikan kredensialnya. Salin `.env.production.example` hanya untuk server
+produksi.
 
-## Contributing
+Buka situs di `http://127.0.0.1:8000` dan panel admin di `/admin`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Akun admin
 
-## Code of Conduct
+Isi `ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` di `.env`, lalu jalankan:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan db:seed --class=AdminUserSeeder
+```
 
-## Security Vulnerabilities
+Seeder memperbarui akun yang sudah ada, jadi menjalankannya lagi akan merotasi
+password. Untuk mengganti password tanpa akses database:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan admin:password admin@contoh.com
+```
 
-## License
+Profil dan reset password juga tersedia di panel. Jangan commit `.env`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Konten dan fitur
+
+- Teks resmi ada di `docs/CONTENT.md`; jangan mengarang testimoni, harga, nama
+  klien, atau angka.
+- Section yang datanya belum ada disembunyikan lewat flag di `config/site.php`
+  (`testimonials`, `portfolio`, `packages`, `blog`, `map`, `social_media`).
+- Halaman publik portofolio, artikel, dan paket hanya aktif jika flag menyala
+  **dan** ada konten aktif. Tautan navigasi mengikuti kondisi yang sama.
+- Musim berjalan diatur dari **Kalender Musiman** di panel. Hanya satu musim
+  aktif yang tampil; prioritas tertinggi menang. Pratinjau admin memakai
+  `/?preview={id}` dan diberi `noindex`.
+- Foto banner, layanan, portofolio, dan artikel disimpan di
+  `public/images/hero` dan `public/images/media` tanpa `storage:link`.
+
+## Retensi inquiry
+
+Form kontak hanya menyimpan inquiry ke database. Notifikasi email belum aktif.
+Setelah klien menyetujui durasi penyimpanan, isi `INQUIRY_RETENTION_DAYS` dan
+tambahkan cron `php artisan schedule:run` setiap menit. Perintah manual:
+
+```bash
+php artisan inquiries:prune --dry-run
+php artisan inquiries:prune
+```
+
+## Kualitas
+
+```bash
+php artisan test
+vendor/bin/pint --test
+npm run build
+```
+
+Test memakai SQLite `:memory:` (lihat `phpunit.xml`), jadi tidak menyentuh
+database lokal.
+
+## Deploy
+
+1. Salin `.env.production.example` menjadi `.env`, isi `APP_KEY`, `APP_URL`,
+   database, dan `TRUSTED_PROXIES` bila di belakang Cloudflare/proxy.
+2. `composer install --no-dev --optimize-autoloader`
+3. `php artisan migrate --force`
+4. `php artisan filament:assets`
+5. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+6. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
+7. Pastikan `public/images/hero` dan `public/images/media` writable.
+
+`public/build` dilacak git. Aset Filament tidak dilacak, jadi langkah
+`filament:assets` wajib dijalankan di server.
+
+## Dokumentasi
+
+- `docs/AGENTS.md` — aturan kerja, konten pasti, dan larangan mengarang konten.
+- `docs/DESIGN.md` — sumber kebenaran visual.
+- `docs/CONTENT.md` — teks resmi dari klien.
+- `docs/SEASONAL.md` — aturan musim dan kalender.
+- `docs/CLIENT-QUESTIONS.md` — hal yang masih menunggu klien.

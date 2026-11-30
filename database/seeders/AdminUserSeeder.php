@@ -8,8 +8,9 @@ use Illuminate\Database\Seeder;
 class AdminUserSeeder extends Seeder
 {
     /**
-     * Membuat akun admin dari ADMIN_EMAIL dan ADMIN_PASSWORD di .env.
-     * Dilewati bila salah satu belum diisi.
+     * Membuat atau merotasi akun admin dari ADMIN_EMAIL dan ADMIN_PASSWORD.
+     * Menjalankan seeder lagi dengan password baru akan memperbarui akun yang
+     * sudah ada, sehingga rotasi tidak bergantung pada akses database manual.
      */
     public function run(): void
     {
@@ -22,7 +23,7 @@ class AdminUserSeeder extends Seeder
             return;
         }
 
-        $user = User::firstOrCreate(
+        $user = User::updateOrCreate(
             ['email' => $email],
             [
                 'name' => config('admin.name'),
@@ -31,14 +32,10 @@ class AdminUserSeeder extends Seeder
             ],
         );
 
-        if (! $user->is_admin) {
-            $user->forceFill(['is_admin' => true])->save();
-        }
-
         $this->command?->info(
             $user->wasRecentlyCreated
                 ? 'Akun admin dibuat: '.$email
-                : 'Akun admin sudah ada: '.$email
+                : 'Akun admin diperbarui (password dirotasi): '.$email
         );
     }
 }

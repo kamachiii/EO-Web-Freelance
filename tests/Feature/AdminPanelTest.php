@@ -49,12 +49,18 @@ class AdminPanelTest extends TestCase
         $response->assertHeader('X-Robots-Tag', 'noindex, nofollow');
     }
 
+    public function test_guest_can_open_password_reset_request(): void
+    {
+        $this->get('/admin/password-reset/request')->assertOk();
+    }
+
     public function test_authenticated_user_can_open_dashboard_and_resources(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
 
         foreach ([
             '/admin',
+            '/admin/profile',
             '/admin/banners',
             '/admin/banners/create',
             '/admin/services',

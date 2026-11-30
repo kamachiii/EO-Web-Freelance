@@ -26,7 +26,11 @@ class BannerForm
                             ->visibility('public')
                             ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
                             ->maxSize(4096)
-                            ->helperText('Rasio 3:2, minimal 1200x800 px. WebP/JPEG/PNG, maksimal 4 MB.'),
+                            ->imageEditor()
+                            ->imageAspectRatio('6:5')
+                            ->automaticallyCropImagesToAspectRatio()
+                            ->rules(['dimensions:min_width=1200,min_height=1000'])
+                            ->helperText('Rasio 6:5, minimal 1200x1000 px. Foto dipotong otomatis ke 6:5. WebP/JPEG/PNG, maksimal 4 MB.'),
                         FileUpload::make('image_mobile')
                             ->label('Foto mobile')
                             ->image()
@@ -34,7 +38,11 @@ class BannerForm
                             ->visibility('public')
                             ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
                             ->maxSize(4096)
-                            ->helperText('Rasio 3:4 atau 4:5, minimal 900x1200 px. WebP/JPEG/PNG, maksimal 4 MB.'),
+                            ->imageEditor()
+                            ->imageAspectRatio('7:4')
+                            ->automaticallyCropImagesToAspectRatio()
+                            ->rules(['dimensions:min_width=1400,min_height=800'])
+                            ->helperText('Rasio 7:4, minimal 1400x800 px. Foto dipotong otomatis ke 7:4. WebP/JPEG/PNG, maksimal 4 MB.'),
                         TextInput::make('image_alt')
                             ->label('Teks alternatif foto')
                             ->maxLength(255)

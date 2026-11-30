@@ -95,20 +95,21 @@ class PagesTest extends TestCase
                     'Bogor',
                     'name="website"',
                     'name="_token"',
-                    'Kebijakan privasi',
+                    'Penanganan data',
                 ],
             ],
             'kebijakan privasi' => [
                 'uri' => '/kebijakan-privasi',
-                'h1' => 'Kebijakan Privasi',
-                'title' => 'Kebijakan Privasi',
+                'h1' => 'Penanganan Data',
+                'title' => 'Penanganan Data',
                 'sees' => [
-                    'Data yang kami terima',
+                    'Data yang dikirim',
                     'Penggunaan data',
-                    'Cookie dan analytics',
-                    'Terakhir diperbarui',
-                    '27 November 2026',
-                    'Kebijakan Privasi',
+                    'Penyimpanan dan akses',
+                    'Cookie',
+                    'Ringkasan',
+                    'Data kontak hanya dipakai untuk membalas pertanyaan dan menyiapkan penawaran.',
+                    'Penanganan Data',
                 ],
             ],
         ];
@@ -141,15 +142,23 @@ class PagesTest extends TestCase
     {
         $content = $this->get('/')->getContent();
 
-        $this->assertSame(1, preg_match('/<script type="application\/ld\+json">(.+?)<\/script>/s', $content, $matches), 'JSON-LD tidak ditemukan.');
+        $this->assertSame(1, preg_match('/<script type="application\/ld\+json"[^>]*>(.+?)<\/script>/s', $content, $matches), 'JSON-LD tidak ditemukan.');
 
         $schema = json_decode($matches[1], true);
 
         $this->assertSame('Organization', $schema['@type']);
         $this->assertSame(config('site.name'), $schema['name']);
         $this->assertSame('+6285771239861', $schema['telephone']);
-        $this->assertArrayNotHasKey('email', $schema, 'Email belum dikonfirmasi; jangan masukkan ke JSON-LD.');
+        $this->assertSame('mrayaglobal@gmail.com', $schema['email']);
         $this->assertStringNotContainsString('PT Mitra Raya Global', $matches[1], 'Badan hukum belum dikonfirmasi.');
+    }
+
+    public function test_privacy_page_is_not_indexed(): void
+    {
+        $response = $this->get('/kebijakan-privasi');
+
+        $response->assertOk();
+        $response->assertSee('<meta name="robots" content="noindex, nofollow">', false);
     }
 
     public function test_unknown_page_returns_custom_404(): void

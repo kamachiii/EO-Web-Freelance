@@ -50,6 +50,7 @@ class SeasonalSpotlightTest extends TestCase
         $response->assertSee('Sub-headline musim uji.');
         $response->assertSee('Sorotan Musim Uji');
         $response->assertSee('Deskripsi sorotan uji.');
+        $response->assertDontSee('Deskripsi internal uji.', 'Catatan internal tidak boleh bocor ke halaman publik.');
         $response->assertSee('Minta Proposal Uji');
         $response->assertSee(rawurlencode('Halo musim uji'), false);
 
@@ -127,7 +128,7 @@ class SeasonalSpotlightTest extends TestCase
             'period' => 'Periode Uji',
             'starts_at' => now()->subDay()->toDateString(),
             'ends_at' => now()->addDay()->toDateString(),
-            'description' => 'Deskripsi internal uji.',
+            'internal_notes' => 'Deskripsi internal uji.',
             'spotlight_title' => 'Sorotan Uji',
             'spotlight_description' => 'Deskripsi sorotan uji.',
             'cta_label' => 'Minta Proposal',

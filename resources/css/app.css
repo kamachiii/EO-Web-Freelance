@@ -101,6 +101,12 @@
     html.js [x-cloak] {
         display: none !important;
     }
+
+    /* Menu mobile native <details>: tukar ikon tanpa JavaScript. */
+    .mobile-menu[open] [data-menu-icon-open],
+    .mobile-menu:not([open]) [data-menu-icon-close] {
+        display: none;
+    }
 }
 
 /*

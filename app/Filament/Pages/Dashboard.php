@@ -25,6 +25,7 @@ class Dashboard extends BaseDashboard
     protected function getViewData(): array
     {
         $hour = (int) now()->format('G');
+        $today = now()->toDateString();
 
         return [
             'greeting' => match (true) {
@@ -40,14 +41,20 @@ class Dashboard extends BaseDashboard
                 'active_services' => Service::query()->where('is_active', true)->count(),
                 'total_services' => Service::query()->count(),
                 'active_banners' => Banner::query()->where('is_active', true)->count(),
-                'active_seasons' => SeasonalSegment::query()->where('is_active', true)->count(),
+                'current_seasons' => SeasonalSegment::query()->current()->count(),
+                'flagged_seasons' => SeasonalSegment::query()->where('is_active', true)->count(),
             ],
             'recentInquiries' => Inquiry::query()
                 ->latest()
                 ->limit(5)
                 ->get(),
             'upcomingSeasons' => SeasonalSegment::query()
+                ->where('is_active', true)
                 ->whereNotNull('starts_at')
+                ->whereDate('starts_at', '>=', $today)
+                ->where(function ($query) use ($today): void {
+                    $query->whereNull('ends_at')->orWhereDate('ends_at', '>=', $today);
+                })
                 ->orderBy('starts_at')
                 ->limit(3)
                 ->get(),

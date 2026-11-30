@@ -1,10 +1,11 @@
 @use('App\Support\WhatsApp')
 
 @php
-    // Kolom form memakai garis navy tipis, teks navy, dan ring fokus 2 px yang ringkas.
-    $fieldBase = 'w-full rounded-[4px] border bg-white px-4 text-body text-navy transition-colors duration-150 placeholder:text-charcoal/60 hover:border-navy/80 focus:border-navy focus:ring-2 focus:ring-navy/20 focus-visible:outline-none';
+    // Kolom form memakai garis navy, teks navy, dan outline fokus global 3 px.
+    // Outline global tidak dimatikan supaya pengguna keyboard tetap melihat posisi fokus.
+    $fieldBase = 'w-full rounded-[4px] border bg-white px-4 text-body text-navy transition-colors duration-150 placeholder:text-charcoal/60 hover:border-navy/80 focus:border-navy';
     $fieldBorder = 'border-navy/60';
-    $fieldError = 'border-navy ring-2 ring-navy/15';
+    $fieldError = 'border-navy ring-2 ring-navy/30';
 @endphp
 
 <x-layout :title="$seo['title']" :description="$seo['description']">
@@ -123,7 +124,7 @@
                                     @endforeach
                                 </ul>
                             </div>
-                            <script>document.getElementById('form-errors').focus();</script>
+                            <script nonce="{{ request()->attributes->get('csp_nonce') }}">document.getElementById('form-errors').focus();</script>
                         @endif
 
                         <div class="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2">
@@ -202,10 +203,10 @@
                             <div class="sm:col-span-2">
                                 <x-button type="submit" class="w-full sm:w-auto">Kirim Pesan</x-button>
                                 <p class="mt-4 text-tiny text-charcoal">
-                                    Data Anda hanya kami gunakan untuk membalas permintaan ini.
+                                    Data yang Anda kirim dipakai untuk membalas permintaan ini. Jangan kirim data sensitif.
                                     <a href="{{ route('privacy') }}"
                                        class="underline decoration-line underline-offset-2 transition-colors duration-150 hover:text-navy hover:decoration-navy">
-                                        Kebijakan privasi
+                                        Penanganan data
                                     </a>.
                                 </p>
                             </div>

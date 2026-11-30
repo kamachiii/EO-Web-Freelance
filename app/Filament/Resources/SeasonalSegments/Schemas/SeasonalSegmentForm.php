@@ -29,14 +29,14 @@ class SeasonalSegmentForm
                         TextInput::make('label')
                             ->label('Label publik')
                             ->required()
-                            ->maxLength(160)
-                            ->helperText('Contoh: Musim Study Tour Sekolah. Jangan aktifkan sebelum label disetujui.'),
+                            ->maxLength(60)
+                            ->helperText('Maksimal 60 karakter. Contoh: Musim Study Tour Sekolah. Jangan aktifkan sebelum label disetujui.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),
 
                 Section::make('Jadwal musim')
-                    ->description('Pilih rentang tanggal dari kalender. Kalender admin memakai rentang ini untuk menampilkan musim.')
+                    ->description('Pilih rentang tanggal dari kalender. Jika dua musim aktif bertumpuk, sistem hanya menampilkan satu dan memberi peringatan setelah disimpan.')
                     ->schema([
                         DatePicker::make('starts_at')
                             ->label('Tanggal mulai')
@@ -89,17 +89,19 @@ class SeasonalSegmentForm
                         Textarea::make('hero_subheadline')
                             ->label('Sub-headline hero')
                             ->rows(2)
-                            ->maxLength(300)
+                            ->maxLength(180)
                             ->columnSpanFull()
-                            ->helperText('Menggantikan sub-headline banner di hero. Kosongkan untuk memakai teks banner.'),
+                            ->helperText('Maksimal 180 karakter. Menggantikan sub-headline banner di hero. Kosongkan untuk memakai teks banner.'),
                         Textarea::make('spotlight_description')
                             ->label('Deskripsi sorotan')
                             ->rows(3)
+                            ->maxLength(240)
                             ->columnSpanFull()
-                            ->helperText('Satu paragraf pendek untuk band sorotan. Jangan mengarang promo, harga, atau kuota.'),
+                            ->helperText('Maksimal 240 karakter. Satu paragraf pendek untuk band sorotan. Jangan mengarang promo, harga, atau kuota.'),
                         Textarea::make('whatsapp_message')
                             ->label('Pesan WhatsApp')
                             ->rows(2)
+                            ->maxLength(240)
                             ->columnSpanFull()
                             ->helperText('Pesan awal saat pengunjung menekan tombol utama.'),
                         Select::make('featured_service_ids')
@@ -107,6 +109,7 @@ class SeasonalSegmentForm
                             ->multiple()
                             ->options(fn (): array => Service::active()->pluck('name', 'id')->all())
                             ->maxItems(3)
+                            ->minItems(fn (Get $get): ?int => filled($get('featured_service_ids')) ? 2 : null)
                             ->searchable()
                             ->columnSpanFull()
                             ->helperText('Maksimal tiga layanan. Urutan pilihan mengikuti urutan klik.'),
@@ -131,11 +134,11 @@ class SeasonalSegmentForm
                             ->default(false)
                             ->extraAttributes(['aria-label' => 'Aktifkan musim'])
                             ->helperText('Hanya musim aktif dan berada dalam rentang tanggal yang tampil di situs.'),
-                        Textarea::make('description')
+                        Textarea::make('internal_notes')
                             ->label('Catatan internal')
                             ->rows(2)
                             ->columnSpanFull()
-                            ->helperText('Tidak tampil di situs. Dipakai sebagai cadangan deskripsi sorotan.'),
+                            ->helperText('Tidak pernah tampil di situs. Catatan ini terpisah dari deskripsi sorotan publik.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull()

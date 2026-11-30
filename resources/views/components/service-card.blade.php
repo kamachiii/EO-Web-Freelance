@@ -4,17 +4,18 @@
 ])
 
 @php
-    $image = config('site.service_images.'.$service->slug);
+    $imageUrl = $service->imageUrl();
+    $imageAlt = $service->imageAlt();
     $number = $position ? str_pad((string) $position, 2, '0', STR_PAD_LEFT) : null;
 @endphp
 
 {{-- Teaser layanan berfoto untuk "Layanan lainnya" (docs/DESIGN.md bagian 6). --}}
 <article class="group relative">
     <a href="{{ route('services.show', $service) }}" class="block">
-        @if ($image)
+        @if ($imageUrl)
             <div class="overflow-hidden bg-mist">
-                <img src="{{ asset($image['file']) }}"
-                     alt="{{ $image['alt'] }}"
+                <img src="{{ $imageUrl }}"
+                     alt="{{ $imageAlt }}"
                      width="800" height="500"
                      loading="lazy" decoding="async"
                      class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]">

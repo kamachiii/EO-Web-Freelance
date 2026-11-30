@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Services\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -48,6 +49,31 @@ class ServiceForm
                             ->rows(5)
                             ->columnSpanFull()
                             ->helperText('Tampil di halaman detail layanan.'),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
+
+                Section::make('Foto layanan')
+                    ->description('Opsional. Foto unggahan menggantikan foto bawaan untuk layanan ini.')
+                    ->schema([
+                        FileUpload::make('image_path')
+                            ->label('Foto')
+                            ->image()
+                            ->disk('media')
+                            ->directory('services')
+                            ->visibility('public')
+                            ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
+                            ->maxSize(4096)
+                            ->imageEditor()
+                            ->imageAspectRatio('16:10')
+                            ->automaticallyCropImagesToAspectRatio()
+                            ->rules(['dimensions:min_width=1200,min_height=750'])
+                            ->helperText('Rasio 16:10, minimal 1200x750 px. WebP/JPEG/PNG, maksimal 4 MB.'),
+                        TextInput::make('image_alt')
+                            ->label('Alt text foto')
+                            ->maxLength(160)
+                            ->rules(['required_with:image_path'])
+                            ->helperText('Wajib jika foto diunggah. Jelaskan isi foto, jangan mengulang nama layanan.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),
