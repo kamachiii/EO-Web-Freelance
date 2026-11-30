@@ -12,6 +12,7 @@
     @foreach ($services as $service)
         @php
             $imageUrl = $service->imageUrl();
+            $imageSrcset = $service->imageSrcset();
             $imageAlt = $service->imageAlt();
             $number = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
             $summary = $detailed && $service->description ? $service->description : $service->excerpt;
@@ -52,6 +53,7 @@
                         <div class="md:col-span-6">
                             <div class="overflow-hidden bg-mist">
                                 <img src="{{ $imageUrl }}"
+                                     @if ($imageSrcset) srcset="{{ $imageSrcset }}" sizes="(min-width: 1280px) 544px, (min-width: 1024px) calc(50vw - 3rem), (min-width: 768px) calc(50vw - 1.25rem), calc(100vw - 2.5rem)" @endif
                                      alt="{{ $imageAlt }}"
                                      width="800" height="500"
                                      loading="lazy" decoding="async"
@@ -88,6 +90,7 @@
                         <div class="hidden md:col-span-3 md:block md:self-start lg:col-span-5">
                             <div class="overflow-hidden bg-mist">
                                 <img src="{{ $imageUrl }}"
+                                     @if ($imageSrcset) srcset="{{ $imageSrcset }}" sizes="(min-width: 1024px) 220px, (min-width: 768px) 25vw" @endif
                                      alt="{{ $imageAlt }}"
                                      width="800" height="500"
                                      loading="lazy" decoding="async"

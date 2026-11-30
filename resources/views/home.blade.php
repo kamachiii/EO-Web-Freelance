@@ -2,6 +2,7 @@
 
 @php
     $hero = config('site.hero_image');
+    $heroIsCustom = (bool) ($banner?->image_desktop || $banner?->image_mobile);
 
     $heroImage = [
         'desktop' => $banner?->image_desktop
@@ -12,6 +13,9 @@
             : ($banner?->image_desktop
                 ? asset('images/hero/'.$banner->image_desktop)
                 : asset($hero['mobile'])),
+        // Varian 720 px hanya ada untuk foto bawaan; foto unggahan admin dipakai apa adanya.
+        'desktop_srcset' => $heroIsCustom ? null : asset('images/hero/hero-desktop-720.webp').' 720w, '.asset($hero['desktop']).' 960w',
+        'mobile_srcset' => $heroIsCustom ? null : asset('images/hero/hero-mobile-720.webp').' 720w, '.asset($hero['mobile']).' 900w',
         'alt' => $banner?->image_alt ?: $hero['alt'],
         'width' => $banner?->image_desktop ? 1200 : $hero['width'],
         'height' => $banner?->image_desktop ? 1000 : $hero['height'],
@@ -22,8 +26,12 @@
 
 <x-layout :title="$seo['title']" :description="$seo['description']">
     <x-slot name="head">
-        <link rel="preload" as="image" href="{{ $heroImage['desktop'] }}" media="(min-width: 1024px)" fetchpriority="high">
-        <link rel="preload" as="image" href="{{ $heroImage['mobile'] }}" media="(max-width: 1023px)" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ $heroImage['desktop'] }}"
+              @if ($heroImage['desktop_srcset']) imagesrcset="{{ $heroImage['desktop_srcset'] }}" imagesizes="(min-width: 1280px) 544px, calc(50vw - 3rem)" @endif
+              media="(min-width: 1024px)" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ $heroImage['mobile'] }}"
+              @if ($heroImage['mobile_srcset']) imagesrcset="{{ $heroImage['mobile_srcset'] }}" imagesizes="calc(100vw - 2.5rem)" @endif
+              media="(max-width: 1023px)" fetchpriority="high">
         @if ($isSpotlightPreview)
             <meta name="robots" content="noindex, nofollow">
         @endif
@@ -67,8 +75,11 @@
             <figure class="lg:col-span-6">
                 <div class="animate-media-in overflow-hidden bg-mist" style="animation-delay: 120ms">
                     <picture>
-                        <source media="(min-width: 1024px)" srcset="{{ $heroImage['desktop'] }}">
+                        <source media="(min-width: 1024px)"
+                                srcset="{{ $heroImage['desktop_srcset'] ?: $heroImage['desktop'] }}"
+                                sizes="(min-width: 1280px) 544px, calc(50vw - 3rem)">
                         <img src="{{ $heroImage['mobile'] }}"
+                             @if ($heroImage['mobile_srcset']) srcset="{{ $heroImage['mobile_srcset'] }}" sizes="calc(100vw - 2.5rem)" @endif
                              width="{{ $heroImage['mobile_width'] }}"
                              height="{{ $heroImage['mobile_height'] }}"
                              alt="{{ $heroImage['alt'] }}"

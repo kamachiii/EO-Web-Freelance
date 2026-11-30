@@ -55,6 +55,37 @@ class ServiceImageTest extends TestCase
         ]);
 
         $this->assertNull($service->imageUrl());
+        $this->assertNull($service->imageSrcset());
         $this->assertSame('Layanan Tanpa Foto', $service->imageAlt());
+    }
+
+    public function test_fallback_image_exposes_a_480px_srcset_candidate(): void
+    {
+        $service = Service::create([
+            'name' => 'Outbound Uji',
+            'slug' => 'outbound-fun-games-team-building',
+            'excerpt' => 'Ringkasan.',
+            'is_active' => true,
+        ]);
+
+        $this->assertSame(
+            asset('images/services/outbound-fun-games-team-building-480.webp').' 480w, '
+                .asset('images/services/outbound-fun-games-team-building-720.webp').' 720w, '
+                .asset('images/services/outbound-fun-games-team-building.webp').' 800w',
+            $service->imageSrcset(),
+        );
+    }
+
+    public function test_uploaded_image_has_no_srcset(): void
+    {
+        $service = Service::create([
+            'name' => 'Layanan Foto',
+            'slug' => 'layanan-foto',
+            'excerpt' => 'Ringkasan.',
+            'image_path' => 'services/foto.webp',
+            'is_active' => true,
+        ]);
+
+        $this->assertNull($service->imageSrcset());
     }
 }

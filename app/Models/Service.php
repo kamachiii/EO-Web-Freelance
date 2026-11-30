@@ -47,6 +47,38 @@ class Service extends Model
         return $fallback ? asset($fallback) : null;
     }
 
+    /**
+     * Srcset hanya untuk foto bawaan yang punya varian lebih kecil. Foto
+     * unggahan admin dipakai apa adanya supaya tidak menunjuk file yang tidak ada.
+     */
+    public function imageSrcset(): ?string
+    {
+        // Foto unggahan admin tidak punya varian; foto bawaan diawali "images/".
+        if ($this->image_path && ! str_starts_with($this->image_path, 'images/')) {
+            return null;
+        }
+
+        $file = $this->image_path ?: config('site.service_images.'.$this->slug.'.file');
+
+        if (! $file || ! str_ends_with($file, '.webp')) {
+            return null;
+        }
+
+        $candidates = [];
+
+        foreach (['-480' => 480, '-720' => 720] as $suffix => $width) {
+            $variant = preg_replace('/\.webp$/', $suffix.'.webp', $file);
+
+            if (is_string($variant) && file_exists(public_path($variant))) {
+                $candidates[] = asset($variant).' '.$width.'w';
+            }
+        }
+
+        $candidates[] = asset($file).' 800w';
+
+        return implode(', ', $candidates);
+    }
+
     public function imageAlt(): string
     {
         return $this->image_alt

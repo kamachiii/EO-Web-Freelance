@@ -6,9 +6,36 @@
     $fieldBase = 'w-full rounded-[4px] border bg-white px-4 text-body text-navy transition-colors duration-150 placeholder:text-charcoal/60 hover:border-navy/80 focus:border-navy';
     $fieldBorder = 'border-navy/60';
     $fieldError = 'border-navy ring-2 ring-navy/30';
+
+    // Hanya fakta yang sudah ada di docs/CONTENT.md dan config/site.php.
+    $faqs = [
+        [
+            'question' => 'Apakah konsultasi dikenakan biaya?',
+            'answer' => 'Tidak. Konsultasi awal untuk merencanakan konsep acara tidak dikenakan biaya.',
+        ],
+        [
+            'question' => 'Area mana saja yang dilayani?',
+            'answer' => config('site.service_area_summary'),
+        ],
+        [
+            'question' => 'Bagaimana cara meminta penawaran?',
+            'answer' => 'Hubungi kami melalui WhatsApp atau kirim formulir di halaman ini. Sertakan perkiraan jumlah peserta, lokasi, dan tanggal acara bila sudah ada.',
+        ],
+        [
+            'question' => 'Apakah program bisa disesuaikan?',
+            'answer' => 'Ya. Konsep kegiatan disusun mengikuti kebutuhan, jumlah peserta, fasilitas, dan anggaran acara Anda.',
+        ],
+        [
+            'question' => 'Layanan apa saja yang tersedia?',
+            'answer' => 'Outbound, team building, capacity building, inflatable games, amazing race, trekking, extreme & water adventure, serta special program, custom event, dan MICE.',
+        ],
+    ];
 @endphp
 
 <x-layout :title="$seo['title']" :description="$seo['description']">
+    <x-slot name="head">
+        @include('partials.json-ld-faq', ['items' => $faqs])
+    </x-slot>
     <x-page-cover eyebrow="Kontak"
                   title="Kontak"
                   title-id="judul-kontak"
@@ -214,6 +241,29 @@
                     </form>
                 @endif
             </div>
+        </x-container>
+    </x-section>
+
+    <x-section aria-labelledby="judul-faq">
+        <x-container class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-4" data-reveal>
+                <x-eyebrow>FAQ</x-eyebrow>
+                <h2 id="judul-faq" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
+                    Pertanyaan umum
+                </h2>
+                <p class="mt-4 max-w-prose text-body text-charcoal">
+                    Belum menemukan jawaban? Hubungi kami melalui WhatsApp atau kirim formulir di atas.
+                </p>
+            </div>
+
+            <dl class="lg:col-span-7 lg:col-start-6" data-reveal style="--reveal-delay: 100ms">
+                @foreach ($faqs as $faq)
+                    <div class="border-t border-line py-6 first:border-t-0 first:pt-0">
+                        <dt class="font-display text-card-lg font-bold text-navy">{{ $faq['question'] }}</dt>
+                        <dd class="mt-3 max-w-prose text-body text-charcoal">{{ $faq['answer'] }}</dd>
+                    </div>
+                @endforeach
+            </dl>
         </x-container>
     </x-section>
 </x-layout>

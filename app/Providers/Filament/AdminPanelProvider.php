@@ -6,6 +6,7 @@ use App\Filament\Auth\Login;
 use App\Filament\AvatarProviders\BrandAvatarProvider;
 use App\Filament\Pages\Dashboard;
 use App\Http\Middleware\NoIndex;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -35,6 +36,10 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->profile()
             ->passwordReset()
+            ->multiFactorAuthentication(
+                providers: [AppAuthentication::make()->recoverable()->brandName(config('site.name'))],
+                isRequired: (bool) config('admin.mfa_required'),
+            )
             ->darkMode(false)
             ->defaultThemeMode(ThemeMode::Light)
             ->brandLogo(fn () => view('filament.components.brand'))

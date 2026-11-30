@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Mail\InquiryReceived;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 /**
  * Permintaan dari form Kontak. Hanya disimpan seperlunya dan tidak pernah
@@ -24,6 +27,27 @@ class Inquiry extends Model
         self::STATUS_CONTACTED => 'Sudah dihubungi',
         self::STATUS_CLOSED => 'Selesai',
     ];
+
+    /**
+     * Kirim notifikasi ke admin bila penerima sudah dikonfigurasi. Kegagalan
+     * email tidak boleh membatalkan inquiry yang sudah tersimpan.
+     */
+    protected static function booted(): void
+    {
+        static::created(function (Inquiry $inquiry): void {
+            $recipient = config('site.inquiry_notification_email');
+
+            if (! is_string($recipient) || $recipient === '') {
+                return;
+            }
+
+            try {
+                Mail::to($recipient)->send(new InquiryReceived($inquiry));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        });
+    }
 
     public function service(): BelongsTo
     {

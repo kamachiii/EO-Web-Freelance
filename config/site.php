@@ -207,4 +207,11 @@ return [
      * setelah klien menyetujui durasi penyimpanan.
      */
     'inquiry_retention_days' => env('INQUIRY_RETENTION_DAYS'),
+
+    /*
+     * Penerima notifikasi inquiry. Kosong berarti notifikasi nonaktif, sehingga
+     * form tetap menyimpan ke database tanpa bergantung pada konfigurasi email.
+     * Aktifkan hanya setelah PIC penerima dikonfirmasi klien.
+     */
+    'inquiry_notification_email' => env('INQUIRY_NOTIFICATION_EMAIL'),
 ];

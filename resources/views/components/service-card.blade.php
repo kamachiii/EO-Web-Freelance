@@ -5,6 +5,7 @@
 
 @php
     $imageUrl = $service->imageUrl();
+    $imageSrcset = $service->imageSrcset();
     $imageAlt = $service->imageAlt();
     $number = $position ? str_pad((string) $position, 2, '0', STR_PAD_LEFT) : null;
 @endphp
@@ -15,6 +16,7 @@
         @if ($imageUrl)
             <div class="overflow-hidden bg-mist">
                 <img src="{{ $imageUrl }}"
+                     @if ($imageSrcset) srcset="{{ $imageSrcset }}" sizes="(min-width: 1280px) 336px, (min-width: 1024px) calc(33vw - 3rem), calc(100vw - 2.5rem)" @endif
                      alt="{{ $imageAlt }}"
                      width="800" height="500"
                      loading="lazy" decoding="async"

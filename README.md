@@ -39,7 +39,30 @@ password. Untuk mengganti password tanpa akses database:
 php artisan admin:password admin@contoh.com
 ```
 
-Profil dan reset password juga tersedia di panel. Jangan commit `.env`.
+Profil, reset password, dan 2FA aplikasi juga tersedia di panel. Setelah login,
+buka **Profil → Keamanan** untuk memindai QR dengan aplikasi authenticator dan
+menyimpan recovery code. Isi `ADMIN_MFA_REQUIRED=true` setelah semua admin
+menyiapkan 2FA; jangan aktifkan sebelum recovery code disimpan. Jangan commit `.env`.
+
+## Notifikasi inquiry
+
+Form kontak selalu menyimpan inquiry ke database. Notifikasi email bersifat
+opsional dan hanya aktif jika `INQUIRY_NOTIFICATION_EMAIL` diisi. Isi juga
+konfigurasi `MAIL_*` yang benar; `MAIL_MAILER=log` hanya menulis email ke log,
+bukan mengirimnya.
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.domain-anda.example
+MAIL_PORT=587
+MAIL_USERNAME=
+MAIL_PASSWORD=
+INQUIRY_NOTIFICATION_EMAIL=admin@domain-anda.example
+```
+
+Jika pengiriman gagal, inquiry tetap tersimpan dan error dicatat ke log tanpa
+membatalkan form. Di panel admin, inquiry bisa dilihat, diubah statusnya, atau
+diekspor ke CSV. File CSV berisi data pribadi; simpan dan bagikan seperlunya.
 
 ## Konten dan fitur
 
@@ -57,9 +80,9 @@ Profil dan reset password juga tersedia di panel. Jangan commit `.env`.
 
 ## Retensi inquiry
 
-Form kontak hanya menyimpan inquiry ke database. Notifikasi email belum aktif.
-Setelah klien menyetujui durasi penyimpanan, isi `INQUIRY_RETENTION_DAYS` dan
-tambahkan cron `php artisan schedule:run` setiap menit. Perintah manual:
+Inquiry disimpan di database dan bisa diekspor dari panel. Setelah klien
+menyetujui durasi penyimpanan, isi `INQUIRY_RETENTION_DAYS` dan tambahkan cron
+`php artisan schedule:run` setiap menit. Perintah manual:
 
 ```bash
 php artisan inquiries:prune --dry-run
@@ -80,13 +103,16 @@ database lokal.
 ## Deploy
 
 1. Salin `.env.production.example` menjadi `.env`, isi `APP_KEY`, `APP_URL`,
-   database, dan `TRUSTED_PROXIES` bila di belakang Cloudflare/proxy.
+   database, SMTP, dan `TRUSTED_PROXIES` bila di belakang Cloudflare/proxy.
 2. `composer install --no-dev --optimize-autoloader`
 3. `php artisan migrate --force`
-4. `php artisan filament:assets`
-5. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
-6. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
-7. Pastikan `public/images/hero` dan `public/images/media` writable.
+4. `php artisan db:seed --class=AdminUserSeeder`
+5. `php artisan filament:assets`
+6. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+7. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
+8. Pastikan `public/images/hero` dan `public/images/media` writable.
+9. Tambahkan cron `php artisan schedule:run` dan backup sesuai `docs/BACKUP.md`.
+10. Ikuti `docs/DEPLOY-CHECKLIST.md` untuk pemeriksaan setelah deploy.
 
 `public/build` dilacak git. Aset Filament tidak dilacak, jadi langkah
 `filament:assets` wajib dijalankan di server.
@@ -98,3 +124,6 @@ database lokal.
 - `docs/CONTENT.md` — teks resmi dari klien.
 - `docs/SEASONAL.md` — aturan musim dan kalender.
 - `docs/CLIENT-QUESTIONS.md` — hal yang masih menunggu klien.
+- `docs/CONTENT-KIT.md` — panduan pengumpulan foto, testimoni, dan paket.
+- `docs/DEPLOY-CHECKLIST.md` — checklist peluncuran ke hosting.
+- `docs/BACKUP.md` — prosedur backup dan uji restore.
