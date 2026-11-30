@@ -26,8 +26,7 @@ class BrandAvatarProvider implements AvatarProvider
 
         $svg = <<<SVG
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="32" fill="#14305B"/>
-            <circle cx="32" cy="32" r="29" fill="none" stroke="#F5821F" stroke-width="1.5" stroke-opacity=".55"/>
+            <rect width="64" height="64" rx="6" fill="#14305B"/>
             <text x="32" y="40" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#E9F0F9">{$initials}</text>
         </svg>
         SVG;

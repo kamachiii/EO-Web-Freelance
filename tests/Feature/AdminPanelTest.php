@@ -105,6 +105,25 @@ class AdminPanelTest extends TestCase
         $this->assertSame(0, Post::where('is_published', true)->count());
     }
 
+    public function test_admin_chrome_shows_the_signed_in_user_and_a_link_to_the_public_site(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+            'name' => 'Admin Uji',
+            'email' => 'admin-uji@example.test',
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get('/admin');
+
+        $response->assertOk();
+        $response->assertSee('Lihat situs publik');
+        $response->assertSee('Masuk sebagai');
+        $response->assertSee('Admin Uji');
+        $response->assertSee('admin-uji@example.test');
+    }
+
     public function test_inquiry_cannot_be_created_from_admin(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
