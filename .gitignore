@@ -25,6 +25,8 @@
 !/public/images/hero/.gitkeep
 !/public/images/hero/hero-desktop.webp
 !/public/images/hero/hero-mobile.webp
+!/public/images/hero/hero-desktop-720.webp
+!/public/images/hero/hero-mobile-720.webp
 /public/images/media/*
 !/public/images/media/.gitkeep
 /public/js/filament

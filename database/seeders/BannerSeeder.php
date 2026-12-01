@@ -10,11 +10,12 @@ class BannerSeeder extends Seeder
     /**
      * Satu banner aktif untuk peluncuran. Foto hero belum ada dari klien,
      * jadi kolom gambar dibiarkan kosong dan beranda menampilkan panel logo
-     * (docs/DESIGN.md bagian 8).
+     * (docs/DESIGN.md bagian 8). Hanya membuat banner yang belum ada, supaya
+     * foto dan teks yang sudah diganti klien di admin tidak ditimpa.
      */
     public function run(): void
     {
-        Banner::updateOrCreate(
+        Banner::firstOrCreate(
             ['sort_order' => 0],
             [
                 'seasonal_label' => null,

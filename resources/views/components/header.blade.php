@@ -59,7 +59,7 @@
                 <summary class="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-button text-navy transition-colors duration-150 hover:bg-mist [&::-webkit-details-marker]:hidden"
                          aria-label="Menu">
                     <x-site-icon name="bars-3" class="h-6 w-6" data-menu-icon-open />
-                    <x-site-icon name="x-mark" class="hidden h-6 w-6" data-menu-icon-close />
+                    <x-site-icon name="x-mark" class="h-6 w-6" data-menu-icon-close />
                 </summary>
 
                 <nav id="menu-mobile"

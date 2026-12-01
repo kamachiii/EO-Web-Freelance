@@ -9,12 +9,13 @@ class TestimonialSeeder extends Seeder
 {
     /**
      * Placeholder yang jelas bukan testimoni nyata. Semua nonaktif supaya
-     * tidak ada kutipan karangan yang tampil di situs publik.
+     * tidak ada kutipan karangan yang tampil di situs publik. Baris yang sudah
+     * ada tidak ditimpa saat seeder dijalankan ulang.
      */
     public function run(): void
     {
         foreach ($this->items() as $order => $item) {
-            Testimonial::updateOrCreate(
+            Testimonial::firstOrCreate(
                 ['name' => $item['name']],
                 [
                     'role' => null,

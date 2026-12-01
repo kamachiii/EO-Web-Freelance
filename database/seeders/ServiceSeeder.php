@@ -10,11 +10,13 @@ class ServiceSeeder extends Seeder
     /**
      * Nama, slug, dan deskripsi diambil dari docs/CONTENT.md
      * (excerpt = ringkasan untuk kartu, description = deskripsi klien).
+     * Layanan yang sudah ada dibiarkan, jadi perubahan klien di admin
+     * (teks, urutan, nonaktif) tidak ditimpa saat seeder dijalankan ulang.
      */
     public function run(): void
     {
         foreach ($this->services() as $order => $service) {
-            Service::updateOrCreate(
+            Service::firstOrCreate(
                 ['slug' => $service['slug']],
                 [
                     'name' => $service['name'],

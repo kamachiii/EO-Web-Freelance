@@ -10,12 +10,13 @@ class SupportingServiceSeeder extends Seeder
 {
     /**
      * Kategori add-on dan itemnya diambil dari docs/CONTENT.md
-     * (bagian "Add-on dan layanan pendukung acara").
+     * (bagian "Add-on dan layanan pendukung acara"). Baris yang sudah ada
+     * tidak ditimpa saat seeder dijalankan ulang.
      */
     public function run(): void
     {
         foreach ($this->categories() as $order => $category) {
-            $model = SupportingServiceCategory::updateOrCreate(
+            $model = SupportingServiceCategory::firstOrCreate(
                 ['slug' => $category['slug']],
                 [
                     'name' => $category['name'],
@@ -24,7 +25,7 @@ class SupportingServiceSeeder extends Seeder
             );
 
             foreach ($category['items'] as $itemOrder => $item) {
-                SupportingServiceItem::updateOrCreate(
+                SupportingServiceItem::firstOrCreate(
                     ['category_id' => $model->id, 'name' => $item['name']],
                     [
                         'description' => $item['description'],

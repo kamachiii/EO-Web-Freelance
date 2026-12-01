@@ -21,6 +21,27 @@ class PublicPagesTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
+    public function test_mobile_menu_close_icon_is_not_permanently_hidden(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        preg_match('/<svg[^>]*data-menu-icon-close[^>]*>/', $html, $icon);
+
+        $this->assertNotEmpty($icon, 'Ikon tutup menu mobile harus ada.');
+        $this->assertDoesNotMatchRegularExpression(
+            '/class="[^"]*\bhidden\b[^"]*"/',
+            $icon[0],
+            'Kelas hidden permanen membuat tombol menu kosong saat menu terbuka.',
+        );
+    }
+
+    public function test_audience_strip_is_focusable_so_keyboard_users_can_stop_it(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('class="audience-marquee min-w-0 flex-1" tabindex="0" role="region"', false);
+    }
+
     public function test_catalog_pages_are_hidden_while_features_are_off(): void
     {
         $this->get('/portofolio')->assertNotFound();

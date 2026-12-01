@@ -12,6 +12,7 @@ use App\Models\SupportingServiceCategory;
 use App\Models\SupportingServiceItem;
 use App\Models\Testimonial;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\LaunchContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -56,6 +57,50 @@ class ContentSeedersTest extends TestCase
         $this->assertSame(2, Package::count());
         $this->assertSame(2, Post::count());
         $this->assertSame(1, Banner::count());
+    }
+
+    public function test_rerunning_seeders_keeps_edits_made_in_admin(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $banner = Banner::first();
+        $banner->update(['image_desktop' => 'klien-desktop.webp', 'subheadline' => 'Teks klien']);
+
+        $service = Service::where('slug', 'capacity-building')->first();
+        $service->update(['name' => 'Nama Baru', 'is_active' => false, 'sort_order' => 99]);
+
+        $ramadan = SeasonalSegment::where('name', 'Ramadan')->first();
+        $ramadan->update(['is_active' => true]);
+
+        $testimonial = Testimonial::first();
+        $testimonial->update(['quote' => 'Kutipan klien', 'is_active' => true]);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame('klien-desktop.webp', $banner->fresh()->image_desktop);
+        $this->assertSame('Teks klien', $banner->fresh()->subheadline);
+        $this->assertSame('Nama Baru', $service->fresh()->name);
+        $this->assertFalse($service->fresh()->is_active);
+        $this->assertSame(99, $service->fresh()->sort_order);
+        $this->assertTrue($ramadan->fresh()->is_active);
+        $this->assertSame('Kutipan klien', $testimonial->fresh()->quote);
+        $this->assertTrue($testimonial->fresh()->is_active);
+    }
+
+    public function test_launch_content_seeder_fills_real_content_without_sample_data(): void
+    {
+        $this->seed(LaunchContentSeeder::class);
+
+        $this->assertSame(7, Service::count());
+        $this->assertSame(5, SupportingServiceCategory::count());
+        $this->assertSame(8, SupportingServiceItem::count());
+        $this->assertSame(1, Banner::count());
+
+        $this->assertSame(0, SeasonalSegment::count());
+        $this->assertSame(0, Testimonial::count());
+        $this->assertSame(0, Package::count());
+        $this->assertSame(0, PortfolioItem::count());
+        $this->assertSame(0, Post::count());
     }
 
     public function test_site_copy_contains_no_unconfirmed_claims(): void

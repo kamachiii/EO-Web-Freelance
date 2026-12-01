@@ -110,16 +110,23 @@ database lokal.
 
 ## Deploy
 
+Server wajib memakai PHP 8.4 (cPanel MultiPHP Manager); dengan PHP 8.3
+`composer install` gagal.
+
 1. Salin `.env.production.example` menjadi `.env`, isi `APP_KEY`, `APP_URL`,
    database, SMTP, dan `TRUSTED_PROXIES` bila di belakang Cloudflare/proxy.
 2. `composer install --no-dev --optimize-autoloader`
 3. `php artisan migrate --force`
-4. `php artisan db:seed --class=AdminUserSeeder`
-5. `php artisan filament:assets`
-6. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
-7. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
-8. Pastikan `public/images/hero` dan `public/images/media` writable.
-9. Tambahkan cron `php artisan schedule:run` dan backup sesuai `docs/BACKUP.md`.
+4. `php artisan db:seed --class=AdminUserSeeder --force`
+5. `php artisan db:seed --class=LaunchContentSeeder --force` (layanan, layanan
+   pendukung, dan banner awal; hanya membuat baris yang belum ada, jadi aman
+   diulang). Jangan menjalankan `db:seed` tanpa `--class` di produksi: itu ikut
+   membuat data contoh (testimoni, paket, portofolio, artikel, musim).
+6. `php artisan filament:assets`
+7. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+8. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
+9. Pastikan `public/images/hero` dan `public/images/media` writable.
+10. Tambahkan cron `php artisan schedule:run` dan backup sesuai `docs/BACKUP.md`.
 10. Ikuti `docs/DEPLOY-CHECKLIST.md` untuk pemeriksaan setelah deploy.
 
 `public/build` dilacak git. Aset Filament tidak dilacak, jadi langkah

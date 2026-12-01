@@ -12,7 +12,8 @@ class SeasonalSegmentSeeder extends Seeder
      * Segmen musiman dari docs/CONTENT.md. Target Ramadan belum ada dari klien,
      * jadi segmen itu disimpan tanpa deskripsi dan tidak ditampilkan.
      * Tanggal dan konten sorotan di bawah adalah contoh untuk mencoba kalender
-     * dan band musiman, bukan kalender final dari klien.
+     * dan band musiman, bukan kalender final dari klien. Segmen yang sudah
+     * ada tidak ditimpa, jadi status aktif yang dipasang klien tetap.
      */
     public function run(): void
     {
@@ -31,7 +32,7 @@ class SeasonalSegmentSeeder extends Seeder
                 ->values()
                 ->all();
 
-            SeasonalSegment::updateOrCreate(
+            SeasonalSegment::firstOrCreate(
                 ['name' => $segment['name']],
                 [
                     'label' => $segment['label'],

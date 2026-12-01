@@ -14,7 +14,7 @@ class PortfolioItemSeeder extends Seeder
     public function run(): void
     {
         foreach ($this->items() as $order => $item) {
-            PortfolioItem::updateOrCreate(
+            PortfolioItem::firstOrCreate(
                 ['slug' => $item['slug']],
                 [
                     'title' => $item['title'],

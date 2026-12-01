@@ -14,7 +14,7 @@ class PackageSeeder extends Seeder
     public function run(): void
     {
         foreach ($this->items() as $order => $item) {
-            Package::updateOrCreate(
+            Package::firstOrCreate(
                 ['slug' => $item['slug']],
                 [
                     'name' => $item['name'],

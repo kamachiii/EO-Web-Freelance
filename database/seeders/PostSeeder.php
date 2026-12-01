@@ -14,7 +14,7 @@ class PostSeeder extends Seeder
     public function run(): void
     {
         foreach ($this->items() as $item) {
-            Post::updateOrCreate(
+            Post::firstOrCreate(
                 ['slug' => $item['slug']],
                 [
                     'title' => $item['title'],
