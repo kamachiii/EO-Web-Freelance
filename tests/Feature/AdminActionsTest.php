@@ -103,6 +103,31 @@ class AdminActionsTest extends TestCase
         $this->assertSame('capacity-building', $service->slug);
     }
 
+    public function test_admin_can_save_program_details_for_a_service(): void
+    {
+        $service = Service::where('slug', 'trekking-hiking')->firstOrFail();
+
+        Livewire::test(ListServices::class)
+            ->callTableAction('edit', $service, data: [
+                'name' => $service->name,
+                'excerpt' => $service->excerpt,
+                'sort_order' => $service->sort_order,
+                'is_active' => true,
+                'activities' => ['Jalur pendek', 'Jalur panjang'],
+                'duration' => 'Sehari penuh',
+                'capacity' => '30 peserta',
+                'location' => 'Puncak',
+            ])
+            ->assertHasNoTableActionErrors();
+
+        $service->refresh();
+
+        $this->assertSame(['Jalur pendek', 'Jalur panjang'], $service->activities);
+        $this->assertSame('Sehari penuh', $service->duration);
+        $this->assertSame('30 peserta', $service->capacity);
+        $this->assertSame('Puncak', $service->location);
+    }
+
     public function test_admin_can_open_the_sender_in_whatsapp_from_the_inquiry_row(): void
     {
         $inquiry = $this->inquiry();

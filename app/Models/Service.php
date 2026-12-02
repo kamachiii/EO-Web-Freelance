@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'slug', 'excerpt', 'description', 'image_path', 'image_alt', 'sort_order', 'is_active'])]
+#[Fillable(['name', 'slug', 'excerpt', 'description', 'activities', 'duration', 'capacity', 'location', 'image_path', 'image_alt', 'sort_order', 'is_active'])]
 class Service extends Model
 {
     use DeletesReplacedFiles;
@@ -73,6 +73,26 @@ class Service extends Model
         return implode(', ', $candidates);
     }
 
+    /**
+     * Rincian program yang tampil di halaman detail: durasi, kapasitas, dan
+     * lokasi hanya ikut jika sudah diisi.
+     *
+     * @return array<string, string>
+     */
+    public function programFacts(): array
+    {
+        return array_filter([
+            'Durasi' => $this->duration,
+            'Kapasitas' => $this->capacity,
+            'Lokasi' => $this->location,
+        ], filled(...));
+    }
+
+    public function hasProgramDetails(): bool
+    {
+        return filled($this->activities) || $this->programFacts() !== [];
+    }
+
     public function imageAlt(): string
     {
         return $this->image_alt
@@ -105,6 +125,7 @@ class Service extends Model
     protected function casts(): array
     {
         return [
+            'activities' => 'array',
             'is_active' => 'boolean',
         ];
     }

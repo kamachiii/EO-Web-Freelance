@@ -71,4 +71,52 @@ class ServiceDetailTest extends TestCase
     {
         $this->get('/layanan/layanan-yang-tidak-ada')->assertNotFound();
     }
+
+    public function test_detail_page_lists_the_program_activities_from_the_client_text(): void
+    {
+        $this->get(route('services.show', 'extreme-water-adventure'))
+            ->assertOk()
+            ->assertSee('Isi program')
+            ->assertSee('Offroad 4x4')
+            ->assertSee('Paintball Battle')
+            ->assertSee('Rafting (arung jeram)');
+    }
+
+    public function test_duration_capacity_and_location_only_show_when_filled(): void
+    {
+        $service = Service::where('slug', 'capacity-building')->firstOrFail();
+
+        $this->get(route('services.show', $service))
+            ->assertOk()
+            ->assertDontSee('>Durasi</dt>', false)
+            ->assertDontSee('>Kapasitas</dt>', false)
+            ->assertDontSee('>Lokasi</dt>', false);
+
+        $service->update(['duration' => '2 hari 1 malam', 'capacity' => '40 sampai 100 peserta']);
+
+        $this->get(route('services.show', $service))
+            ->assertSee('>Durasi</dt>', false)
+            ->assertSee('2 hari 1 malam')
+            ->assertSee('>Kapasitas</dt>', false)
+            ->assertSee('40 sampai 100 peserta')
+            ->assertDontSee('>Lokasi</dt>', false);
+    }
+
+    public function test_service_without_details_still_explains_how_to_get_a_quote(): void
+    {
+        $service = Service::create([
+            'name' => 'Layanan Baru',
+            'slug' => 'layanan-baru',
+            'excerpt' => 'Ringkasan.',
+            'is_active' => true,
+        ]);
+
+        $this->get(route('services.show', $service))
+            ->assertOk()
+            ->assertDontSee('Isi program')
+            ->assertSee('Menyusun penawaran')
+            ->assertSee('Jumlah peserta')
+            ->assertSee('Perkiraan anggaran')
+            ->assertSee(route('supporting-services.index'), false);
+    }
 }

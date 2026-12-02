@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Services\Schemas;
 
 use App\Filament\Support\FormFields;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -41,6 +42,28 @@ class ServiceForm
                     ])
                     ->columns(2)
                     ->columnSpanFull(),
+
+                Section::make('Rincian program')
+                    ->description('Opsional. Tampil di halaman detail layanan. Isi hanya data yang sudah dipastikan bersama klien; bidang kosong tidak ditampilkan.')
+                    ->schema([
+                        TagsInput::make('activities')
+                            ->label('Aktivitas dalam program')
+                            ->helperText('Tekan Enter setelah setiap aktivitas. Tampil sebagai daftar bernomor.')
+                            ->columnSpanFull(),
+                        TextInput::make('duration')
+                            ->label('Durasi')
+                            ->maxLength(120),
+                        TextInput::make('capacity')
+                            ->label('Kapasitas peserta')
+                            ->maxLength(120),
+                        TextInput::make('location')
+                            ->label('Lokasi')
+                            ->maxLength(160)
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull()
+                    ->collapsible(),
 
                 Section::make('Foto layanan')
                     ->description('Opsional. Foto unggahan menggantikan foto bawaan untuk layanan ini.')

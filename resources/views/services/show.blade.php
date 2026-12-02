@@ -101,8 +101,77 @@
         </x-container>
     </section>
 
+    {{-- Rincian program: bidang yang belum dipastikan klien tidak ditampilkan. --}}
+    @php
+        $hasDetails = $service->hasProgramDetails();
+        $facts = $service->programFacts();
+    @endphp
+
+    <x-section tone="mist" aria-labelledby="judul-rincian">
+        <x-container class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+            @if ($hasDetails)
+                <div class="lg:col-span-6" data-reveal>
+                    <x-eyebrow>Rincian</x-eyebrow>
+                    <h2 id="judul-rincian" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
+                        Isi program
+                    </h2>
+
+                    @if (filled($service->activities))
+                        <ol class="mt-8 border-t-2 border-navy">
+                            @foreach ($service->activities as $activity)
+                                <li class="flex items-baseline gap-4 border-b border-line py-4 text-body-lg text-charcoal">
+                                    <span class="font-display text-small font-bold tabular-nums text-charcoal" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span>{{ $activity }}</span>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @endif
+
+                    @if ($facts !== [])
+                        <dl class="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                            @foreach ($facts as $label => $value)
+                                <div @class(['sm:col-span-2' => $label === 'Lokasi'])>
+                                    <dt class="text-label font-semibold uppercase tracking-label text-charcoal">{{ $label }}</dt>
+                                    <dd class="mt-1 text-body-lg text-navy">{{ $value }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                    @endif
+                </div>
+            @endif
+
+            <div @class(['lg:col-span-6', 'lg:col-start-7' => $hasDetails]) data-reveal style="--reveal-delay: 100ms">
+                @unless ($hasDetails)
+                    <x-eyebrow>Penawaran</x-eyebrow>
+                @endunless
+
+                <h2 @if (! $hasDetails) id="judul-rincian" @endif class="{{ $hasDetails ? 'font-display text-card-lg font-bold tracking-heading text-navy' : 'mt-4 font-display text-chapter font-bold tracking-heading text-navy' }}">
+                    Menyusun penawaran
+                </h2>
+
+                <p class="mt-4 max-w-prose text-body-lg text-charcoal">
+                    Estimasi biaya disusun transparan mengikuti kebutuhan Anda. Agar penawaran tepat, sampaikan:
+                </p>
+
+                <ul class="mt-4 space-y-2 text-body-lg text-charcoal">
+                    @foreach (['Jumlah peserta', 'Lokasi dan tanggal acara', 'Fasilitas yang diinginkan', 'Perkiraan anggaran'] as $need)
+                        <li class="flex items-baseline gap-3">
+                            <span class="h-1.5 w-1.5 shrink-0 translate-y-[-0.2em] bg-navy" aria-hidden="true"></span>
+                            <span>{{ $need }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+
+                <p class="mt-6 max-w-prose text-body text-charcoal">
+                    Butuh konsumsi, dokumentasi, merchandise, atau perlengkapan acara?
+                    <a href="{{ route('supporting-services.index') }}" class="font-semibold text-navy underline underline-offset-4 hover:decoration-2">Lihat layanan pendukung</a>.
+                </p>
+            </div>
+        </x-container>
+    </x-section>
+
     @if ($otherServices->isNotEmpty())
-        <x-section tone="mist" aria-labelledby="judul-layanan-lain">
+        <x-section aria-labelledby="judul-layanan-lain">
             <x-container>
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
                     <div>
@@ -123,5 +192,5 @@
         </x-section>
     @endif
 
-    <x-cta-section />
+    <x-cta-section tone="mist" />
 </x-layout>
