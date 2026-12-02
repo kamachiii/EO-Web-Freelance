@@ -23,7 +23,9 @@ class ServicesTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('excerpt')
                     ->label('Ringkasan')
-                    ->limit(60)
+                    ->limit(90)
+                    ->wrap()
+                    ->width('18rem')
                     ->toggleable(),
                 ToggleColumn::make('is_active')
                     ->label('Aktif'),

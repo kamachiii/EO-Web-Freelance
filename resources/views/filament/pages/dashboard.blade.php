@@ -26,7 +26,7 @@
             </div>
         </section>
 
-        <div class="admin-stat-grid admin-stat-grid-3">
+        <div class="admin-stat-grid admin-kpi-grid-3">
             <a href="{{ $urls['services'] }}" class="admin-kpi">
                 <span class="admin-kpi-icon is-navy">
                     <x-filament::icon icon="heroicon-o-briefcase" class="h-5 w-5" />

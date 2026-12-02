@@ -1659,3 +1659,14 @@ body:has(.admin-dashboard) .fi-header {
         justify-content: center;
     }
 }
+
+/* Dasbor: tiga kartu KPI sebaris di layar lebar, bertumpuk di layar sempit. */
+.admin-kpi-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .admin-kpi-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

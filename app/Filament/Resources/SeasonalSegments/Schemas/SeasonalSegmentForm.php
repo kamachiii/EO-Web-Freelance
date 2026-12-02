@@ -96,6 +96,7 @@ class SeasonalSegmentForm
                         TagsInput::make('audiences')
                             ->label('Cocok untuk')
                             ->placeholder('Ketik lalu Enter')
+                            ->rules(['array', 'max:6'])
                             ->helperText('Maksimal 6. Contoh: Kantor, Guru, Siswa, Jamaah masjid, Keluarga. Tampil sebagai penanda di band sorotan agar pengunjung merasa momen ini untuk mereka.')
                             ->columnSpanFull(),
                         Textarea::make('whatsapp_message')
