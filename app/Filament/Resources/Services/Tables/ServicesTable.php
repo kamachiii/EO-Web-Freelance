@@ -41,7 +41,7 @@ class ServicesTable
             ->reorderable('sort_order')
             ->stackedOnMobile()
             ->recordUrl(null)
-            ->recordActions(ResourceTable::recordActions('Inquiry lama tidak ikut terhapus tetapi kehilangan keterangan layanannya, dan musim yang memakai layanan ini kehilangan programnya.'))
+            ->recordActions(ResourceTable::recordActions('Musim yang memakai layanan ini kehilangan programnya.'))
             ->toolbarActions(ResourceTable::toolbarActions());
     }
 }

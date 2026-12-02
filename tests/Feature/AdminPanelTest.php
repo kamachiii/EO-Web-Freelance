@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Banners\BannerResource;
-use App\Filament\Resources\Inquiries\InquiryResource;
 use App\Filament\Resources\Packages\PackageResource;
 use App\Filament\Resources\PortfolioItems\PortfolioItemResource;
 use App\Filament\Resources\Posts\PostResource;
@@ -11,7 +10,6 @@ use App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource;
 use App\Filament\Resources\Services\ServiceResource;
 use App\Filament\Resources\Testimonials\TestimonialResource;
 use App\Models\Banner;
-use App\Models\Inquiry;
 use App\Models\Package;
 use App\Models\PortfolioItem;
 use App\Models\Post;
@@ -45,7 +43,7 @@ class AdminPanelTest extends TestCase
     {
         $this->actingAs(User::factory()->create(['is_admin' => false]));
 
-        foreach (['/admin', '/admin/inquiries', '/admin/services', '/admin/profile'] as $path) {
+        foreach (['/admin', '/admin/services', '/admin/profile'] as $path) {
             $this->get($path)->assertForbidden();
         }
     }
@@ -84,17 +82,9 @@ class AdminPanelTest extends TestCase
             '/admin/packages/create',
             '/admin/posts',
             '/admin/posts/create',
-            '/admin/inquiries',
         ] as $url) {
             $this->get($url)->assertOk();
         }
-
-        $inquiry = Inquiry::create([
-            'name' => 'Uji Inquiry',
-            'whatsapp' => '081234567890',
-            'email' => 'uji@example.test',
-            'message' => 'Pesan uji dari panel admin.',
-        ]);
 
         $this->get(BannerResource::getUrl('edit', ['record' => Banner::firstOrFail()]))->assertOk();
         $this->get(ServiceResource::getUrl('edit', ['record' => Service::firstOrFail()]))->assertOk();
@@ -103,7 +93,6 @@ class AdminPanelTest extends TestCase
         $this->get(TestimonialResource::getUrl('edit', ['record' => Testimonial::firstOrFail()]))->assertOk();
         $this->get(PackageResource::getUrl('edit', ['record' => Package::firstOrFail()]))->assertOk();
         $this->get(PostResource::getUrl('edit', ['record' => Post::firstOrFail()]))->assertOk();
-        $this->get(InquiryResource::getUrl('view', ['record' => $inquiry]))->assertOk();
     }
 
     public function test_seeded_catalog_placeholders_are_not_published(): void
@@ -133,11 +122,11 @@ class AdminPanelTest extends TestCase
         $response->assertSee('admin-uji@example.test');
     }
 
-    public function test_inquiry_cannot_be_created_from_admin(): void
+    public function test_the_inquiry_inbox_no_longer_exists(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
 
-        $this->get('/admin/inquiries/create')->assertNotFound();
+        $this->get('/admin/inquiries')->assertNotFound();
     }
 
     public function test_admin_seeder_creates_user_from_config(): void

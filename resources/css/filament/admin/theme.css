@@ -1115,34 +1115,6 @@ html.fi {
     text-decoration-color: var(--mr-signal);
 }
 
-.admin-inquiry-row {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    border-radius: 12px;
-    padding: 0.7rem 0.6rem;
-    transition: background-color 120ms ease;
-}
-
-.admin-inquiry-row:hover {
-    background: #f7fafe;
-}
-
-.admin-avatar {
-    display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
-    flex: none;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--mr-mist);
-    color: var(--mr-navy);
-    font-family: var(--mr-font-display);
-    font-size: 0.875rem;
-    font-weight: 700;
-}
-
-.admin-inquiry-name,
 .admin-season-name {
     display: block;
     overflow: hidden;
@@ -1153,7 +1125,6 @@ html.fi {
     white-space: nowrap;
 }
 
-.admin-inquiry-meta,
 .admin-season-date {
     display: block;
     overflow: hidden;

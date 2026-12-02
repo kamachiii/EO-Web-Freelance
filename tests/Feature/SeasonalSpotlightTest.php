@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\SeasonalSegment;
 use App\Models\Service;
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -39,6 +40,7 @@ class SeasonalSpotlightTest extends TestCase
             'spotlight_description' => 'Deskripsi sorotan uji.',
             'cta_label' => 'Minta Proposal Uji',
             'whatsapp_message' => 'Halo musim uji',
+            'audiences' => ['Kantor', 'Guru', 'Jamaah masjid'],
             'featured_service_ids' => [$third->id, $first->id],
         ]);
 
@@ -53,7 +55,10 @@ class SeasonalSpotlightTest extends TestCase
         // assertDontSee tidak punya argumen pesan; argumen kedua adalah flag escape.
         $this->assertStringNotContainsString('Deskripsi internal uji.', $response->getContent(), 'Catatan internal tidak boleh bocor ke halaman publik.');
         $response->assertSee('Minta Proposal Uji');
-        $response->assertSee(rawurlencode('Halo musim uji'), false);
+        $response->assertSee('/kontak?musim=', false);
+        $response->assertSee('Sedang dicari saat ini');
+        $response->assertSee('Cocok untuk');
+        $response->assertSee('Jamaah masjid');
 
         $band = $this->spotlightHtml($response->getContent());
 
@@ -121,6 +126,48 @@ class SeasonalSpotlightTest extends TestCase
     /**
      * @param  array<string, mixed>  $overrides
      */
+    public function test_the_season_button_opens_the_form_with_the_need_prefilled(): void
+    {
+        $season = $this->campaign([
+            'label' => 'Bukber Kantor',
+            'whatsapp_message' => 'Kami ingin bukber kantor untuk sekitar 50 orang.',
+        ]);
+
+        $this->get('/kontak?musim='.$season->id)
+            ->assertOk()
+            ->assertSee('Momen: Bukber Kantor')
+            ->assertSee('name="season" value="'.$season->id.'"', false)
+            ->assertSee('Kami ingin bukber kantor untuk sekitar 50 orang.');
+    }
+
+    public function test_an_inactive_or_unknown_season_is_ignored_by_the_form(): void
+    {
+        $inactive = $this->campaign(['is_active' => false, 'whatsapp_message' => 'Teks nonaktif uji.']);
+
+        foreach ([$inactive->id, 999999] as $id) {
+            $this->get('/kontak?musim='.$id)
+                ->assertOk()
+                ->assertDontSee('Momen:')
+                ->assertDontSee('Teks nonaktif uji.');
+        }
+    }
+
+    public function test_the_whatsapp_message_names_the_occasion(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $season = $this->campaign(['label' => 'Bukber Kantor']);
+
+        $response = $this->post('/kontak', [
+            'name' => 'Rina',
+            'season' => $season->id,
+            'message' => 'Kami ingin bukber kantor untuk 50 orang.',
+        ]);
+
+        parse_str((string) parse_url((string) $response->getSession()->get('whatsapp_url'), PHP_URL_QUERY), $query);
+
+        $this->assertStringContainsString('Momen: Bukber Kantor', $query['text']);
+    }
+
     private function campaign(array $overrides = []): SeasonalSegment
     {
         return SeasonalSegment::create([

@@ -3,13 +3,11 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Resources\Banners\BannerResource;
-use App\Filament\Resources\Inquiries\InquiryResource;
 use App\Filament\Resources\PortfolioItems\PortfolioItemResource;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource;
 use App\Filament\Resources\Services\ServiceResource;
 use App\Models\Banner;
-use App\Models\Inquiry;
 use App\Models\SeasonalSegment;
 use App\Models\Service;
 use Filament\Pages\Dashboard as BaseDashboard;
@@ -37,17 +35,11 @@ class Dashboard extends BaseDashboard
             },
             'todayLabel' => now()->locale('id')->translatedFormat('l, d F Y'),
             'stats' => [
-                ...$this->counts(Inquiry::query(), 'status = ?', [Inquiry::STATUS_NEW], 'total_inquiries', 'new_inquiries'),
                 ...$this->counts(Service::query(), 'is_active = ?', [true], 'total_services', 'active_services'),
                 'active_banners' => Banner::query()->where('is_active', true)->count(),
                 'current_seasons' => SeasonalSegment::query()->current()->count(),
                 'flagged_seasons' => SeasonalSegment::query()->where('is_active', true)->count(),
             ],
-            'recentInquiries' => Inquiry::query()
-                ->with('service')
-                ->latest()
-                ->limit(5)
-                ->get(),
             'upcomingSeasons' => SeasonalSegment::query()
                 ->where('is_active', true)
                 ->whereNotNull('starts_at')
@@ -56,7 +48,6 @@ class Dashboard extends BaseDashboard
                 ->limit(3)
                 ->get(),
             'urls' => [
-                'inquiries' => InquiryResource::getUrl('index'),
                 'services' => ServiceResource::getUrl('index'),
                 'banners' => BannerResource::getUrl('index'),
                 'seasons' => SeasonalSegmentResource::getUrl('index'),

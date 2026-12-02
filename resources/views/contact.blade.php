@@ -14,12 +14,28 @@
             'answer' => 'Tidak. Konsultasi awal untuk merencanakan konsep acara tidak dikenakan biaya.',
         ],
         [
+            'question' => 'Bagaimana cara meminta penawaran?',
+            'answer' => 'Isi formulir di halaman ini, lalu tekan kirim. WhatsApp terbuka otomatis dengan pesan yang sudah tersusun, tinggal Anda kirim ke kami. Anda juga bisa langsung chat lewat tombol WhatsApp.',
+        ],
+        [
+            'question' => 'Informasi apa yang perlu saya siapkan?',
+            'answer' => 'Jenis acara, perkiraan jumlah peserta, perkiraan tanggal, dan lokasi. Bila belum pasti, tulis perkiraannya saja; detailnya bisa dibahas lewat chat.',
+        ],
+        [
+            'question' => 'Apakah data saya disimpan saat mengirim formulir?',
+            'answer' => 'Tidak. Formulir hanya menyusun pesan WhatsApp di perangkat Anda. Situs ini tidak menyimpan isian Anda dan tidak mengirim email ke Anda.',
+        ],
+        [
+            'question' => 'Apakah saya perlu WhatsApp Business?',
+            'answer' => 'Tidak. WhatsApp biasa cukup. Pesan dikirim dari WhatsApp Anda sendiri ke nomor kami.',
+        ],
+        [
             'question' => 'Area mana saja yang dilayani?',
             'answer' => config('site.service_area_summary'),
         ],
         [
-            'question' => 'Bagaimana cara meminta penawaran?',
-            'answer' => 'Isi formulir di halaman ini. Setelah dikirim, muncul tombol Buka WhatsApp dengan pesan yang sudah terisi. Anda juga bisa langsung chat lewat tombol WhatsApp.',
+            'question' => 'Untuk siapa layanan ini?',
+            'answer' => 'Kami melayani '.implode(', ', array_map('mb_strtolower', config('site.target_clients'))).'.',
         ],
         [
             'question' => 'Apakah program bisa disesuaikan?',
@@ -29,17 +45,25 @@
             'question' => 'Layanan apa saja yang tersedia?',
             'answer' => 'Outbound, team building, capacity building, inflatable games, amazing race, trekking, extreme & water adventure, serta special program, custom event, dan MICE.',
         ],
+        [
+            'question' => 'Apakah tersedia kebutuhan pendukung seperti tenda, konsumsi, dan dokumentasi?',
+            'answer' => 'Ya. Perlengkapan acara, hiburan, make up artist, merchandise, konsumsi, dan dokumentasi tersedia sebagai layanan pendukung. Daftar lengkapnya ada di halaman Layanan Pendukung.',
+        ],
     ];
 @endphp
 
 <x-layout :title="$seo['title']" :description="$seo['description']">
     <x-slot name="head">
         @include('partials.json-ld-faq', ['items' => $faqs])
+        @if (session('whatsapp_url'))
+            {{-- Setelah form dikirim, langsung buka chat WhatsApp. Tombol di halaman menjadi cadangan. --}}
+            <meta http-equiv="refresh" content="0;url={{ session('whatsapp_url') }}">
+        @endif
     </x-slot>
     <x-page-cover eyebrow="Kontak"
                   title="Kontak"
                   title-id="judul-kontak"
-                  intro="Konsultasi gratis untuk merencanakan acara Anda. Isi formulir singkat, lalu lanjutkan ke WhatsApp dengan pesan yang sudah terisi."
+                  intro="Konsultasi gratis untuk merencanakan acara Anda. Isi formulir singkat, lalu WhatsApp terbuka dengan pesan yang sudah tersusun."
                   action-label="Kirim pesan"
                   action-href="#formulir">
         <x-slot:meta>
@@ -120,43 +144,49 @@
 
             {{-- Form tampil lebih dulu di mobile. --}}
             <div id="formulir" class="order-1 lg:order-2 lg:col-span-7 lg:col-start-6" data-reveal style="--reveal-delay: 100ms">
-                @if (session('status'))
+                @if (session('whatsapp_url'))
                     <div class="border-t-2 border-navy pt-8" role="status">
-                        <p class="text-label font-semibold uppercase tracking-label text-forest">Diterima</p>
-                        <h2 class="mt-3 font-display text-chapter font-bold tracking-heading text-navy">Pesan Anda diterima</h2>
-                        <p class="mt-4 max-w-prose text-body-lg text-charcoal">{{ session('status') }}</p>
+                        <p class="text-label font-semibold uppercase tracking-label text-forest">Hampir selesai</p>
+                        <h2 class="mt-3 font-display text-chapter font-bold tracking-heading text-navy">Membuka WhatsApp</h2>
+                        <p class="mt-4 max-w-prose text-body-lg text-charcoal">
+                            Pesan Anda sudah tersusun. Tekan kirim di WhatsApp supaya sampai ke kami. Pesan belum terkirim sebelum Anda menekan kirim.
+                        </p>
 
                         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-                            @if (session('whatsapp_url'))
-                                <x-button :href="session('whatsapp_url')">Buka WhatsApp</x-button>
-                            @elseif (WhatsApp::number() !== '')
-                                <x-button :href="WhatsApp::link()">Chat WhatsApp</x-button>
-                            @else
-                                <x-button :href="'mailto:'.config('site.email')">Kirim email</x-button>
-                            @endif
-                            <x-button href="{{ route('contact') }}" variant="outline">Kirim pesan lain</x-button>
+                            <x-button :href="session('whatsapp_url')">Buka WhatsApp</x-button>
+                            <x-button href="{{ route('contact') }}" variant="outline">Ubah isian</x-button>
                         </div>
 
-                        @if (session('whatsapp_url'))
-                            <p class="mt-4 max-w-prose text-small text-charcoal">
-                                Pesan WhatsApp sudah terisi otomatis. Anda bisa mengubahnya sebelum mengirim.
-                            </p>
-                        @endif
+                        <p class="mt-4 max-w-prose text-small text-charcoal">
+                            WhatsApp tidak terbuka sendiri? Tekan tombol Buka WhatsApp di atas. Anda bisa mengubah pesannya sebelum mengirim.
+                        </p>
                     </div>
                 @else
                     <form action="{{ route('contact.store') }}" method="POST" class="border-t-2 border-navy pt-6" data-submit-once>
                         @csrf
 
+                        @if ($season)
+                            <input type="hidden" name="season" value="{{ old('season', $season->id) }}">
+                        @elseif (old('season'))
+                            <input type="hidden" name="season" value="{{ old('season') }}">
+                        @endif
+
                         <h2 class="font-display text-chapter font-bold tracking-heading text-navy">Isi formulir, lanjut ke WhatsApp</h2>
                         <p class="mt-3 max-w-prose text-body text-charcoal">
-                            Setelah dikirim, muncul tombol Buka WhatsApp dengan pesan yang sudah terisi. Anda bisa mengubahnya sebelum mengirim.
+                            Setelah Anda menekan tombol kirim, WhatsApp terbuka dengan pesan yang sudah tersusun. Anda bisa mengubahnya sebelum mengirim.
                         </p>
+
+                        @if ($season)
+                            <p class="mt-4 inline-block border border-navy/60 bg-white px-3 py-1.5 text-small font-semibold text-navy">
+                                Momen: {{ $season->label }}
+                            </p>
+                        @endif
 
                         @if ($errors->any())
                             <div id="form-errors" class="mt-8 border-2 border-navy bg-white p-6" tabindex="-1">
                                 <h3 class="font-display text-card-lg font-bold text-navy">{{ $errors->count() }} isian perlu diperbaiki</h3>
                                 <ul class="mt-3 list-inside space-y-1 text-body text-charcoal">
-                                    @foreach (['name', 'whatsapp', 'email', 'service_id', 'message', 'website'] as $field)
+                                    @foreach (['name', 'service_id', 'participants', 'event_date', 'location', 'message', 'website'] as $field)
                                         @if ($errors->has($field))
                                             <li>
                                                 @if ($field === 'website')
@@ -185,29 +215,6 @@
                             </div>
 
                             <div>
-                                <label for="whatsapp" class="block text-small font-semibold text-navy">Nomor WhatsApp <span aria-hidden="true">*</span><span class="sr-only">(wajib)</span></label>
-                                <input id="whatsapp" name="whatsapp" type="tel" required maxlength="40" inputmode="tel" autocomplete="tel" value="{{ old('whatsapp') }}"
-                                       aria-describedby="whatsapp-hint{{ $errors->has('whatsapp') ? ' whatsapp-error' : '' }}"
-                                       @if ($errors->has('whatsapp')) aria-invalid="true" @endif
-                                       class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('whatsapp') ? $fieldError : $fieldBorder }}">
-                                @if ($errors->has('whatsapp'))
-                                    <p id="whatsapp-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('whatsapp') }}</p>
-                                @else
-                                    <p id="whatsapp-hint" class="mt-2 text-tiny text-charcoal">Nomor yang bisa kami hubungi, contoh: 0812 3456 7890.</p>
-                                @endif
-                            </div>
-
-                            <div>
-                                <label for="email" class="block text-small font-semibold text-navy">Email <span class="font-normal text-charcoal/70">(opsional)</span></label>
-                                <input id="email" name="email" type="email" maxlength="160" autocomplete="email" value="{{ old('email') }}"
-                                       @if ($errors->has('email')) aria-invalid="true" aria-describedby="email-error" @endif
-                                       class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('email') ? $fieldError : $fieldBorder }}">
-                                @if ($errors->has('email'))
-                                    <p id="email-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('email') }}</p>
-                                @endif
-                            </div>
-
-                            <div>
                                 <label for="service_id" class="block text-small font-semibold text-navy">Layanan yang diminati <span class="font-normal text-charcoal/70">(opsional)</span></label>
                                 <div class="relative mt-2">
                                     <select id="service_id" name="service_id"
@@ -227,16 +234,46 @@
                                 @endif
                             </div>
 
+                            <div>
+                                <label for="participants" class="block text-small font-semibold text-navy">Perkiraan jumlah peserta <span class="font-normal text-charcoal/70">(opsional)</span></label>
+                                <input id="participants" name="participants" type="text" maxlength="60" inputmode="text" value="{{ old('participants') }}" placeholder="Contoh: sekitar 50 orang"
+                                       @if ($errors->has('participants')) aria-invalid="true" aria-describedby="participants-error" @endif
+                                       class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('participants') ? $fieldError : $fieldBorder }}">
+                                @if ($errors->has('participants'))
+                                    <p id="participants-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('participants') }}</p>
+                                @endif
+                            </div>
+
+                            <div>
+                                <label for="event_date" class="block text-small font-semibold text-navy">Perkiraan tanggal acara <span class="font-normal text-charcoal/70">(opsional)</span></label>
+                                <input id="event_date" name="event_date" type="text" maxlength="60" value="{{ old('event_date') }}" placeholder="Contoh: akhir Maret 2027"
+                                       @if ($errors->has('event_date')) aria-invalid="true" aria-describedby="event_date-error" @endif
+                                       class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('event_date') ? $fieldError : $fieldBorder }}">
+                                @if ($errors->has('event_date'))
+                                    <p id="event_date-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('event_date') }}</p>
+                                @endif
+                            </div>
+
                             <div class="sm:col-span-2">
-                                <label for="message" class="block text-small font-semibold text-navy">Pesan <span aria-hidden="true">*</span><span class="sr-only">(wajib)</span></label>
-                                <textarea id="message" name="message" rows="3" required maxlength="2000"
+                                <label for="location" class="block text-small font-semibold text-navy">Lokasi acara <span class="font-normal text-charcoal/70">(opsional)</span></label>
+                                <input id="location" name="location" type="text" maxlength="120" value="{{ old('location') }}" placeholder="Contoh: Puncak, Bogor"
+                                       @if ($errors->has('location')) aria-invalid="true" aria-describedby="location-error" @endif
+                                       class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('location') ? $fieldError : $fieldBorder }}">
+                                @if ($errors->has('location'))
+                                    <p id="location-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('location') }}</p>
+                                @endif
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="message" class="block text-small font-semibold text-navy">Kebutuhan acara <span aria-hidden="true">*</span><span class="sr-only">(wajib)</span></label>
+                                <textarea id="message" name="message" rows="3" required maxlength="1500"
                                           aria-describedby="message-hint{{ $errors->has('message') ? ' message-error' : '' }}"
                                           @if ($errors->has('message')) aria-invalid="true" @endif
-                                          class="mt-2 resize-y py-3 {{ $fieldBase }} {{ $errors->has('message') ? $fieldError : $fieldBorder }}">{{ old('message') }}</textarea>
+                                          class="mt-2 resize-y py-3 {{ $fieldBase }} {{ $errors->has('message') ? $fieldError : $fieldBorder }}">{{ old('message', $season?->whatsapp_message) }}</textarea>
                                 @if ($errors->has('message'))
                                     <p id="message-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('message') }}</p>
                                 @else
-                                    <p id="message-hint" class="mt-2 text-tiny text-charcoal">Ceritakan jenis acara, perkiraan jumlah peserta, dan tanggal bila sudah ada.</p>
+                                    <p id="message-hint" class="mt-2 text-tiny text-charcoal">Ceritakan jenis acara dan kegiatan yang Anda bayangkan, misalnya gathering kantor atau outbound sekolah.</p>
                                 @endif
                             </div>
 
@@ -256,7 +293,7 @@
                                     </a>.
                                 </p>
                                 <p class="mt-4 text-tiny text-charcoal">
-                                    Data yang Anda kirim dipakai untuk membalas permintaan ini. Jangan kirim data sensitif.
+                                    Isian ini tidak disimpan di situs; hanya dirangkai menjadi pesan WhatsApp.
                                     <a href="{{ route('privacy') }}"
                                        class="underline decoration-line underline-offset-2 transition-colors duration-150 hover:text-navy hover:decoration-navy">
                                         Penanganan data

@@ -19,6 +19,7 @@ use Illuminate\Support\Collection;
     'hero_subheadline',
     'spotlight_title',
     'spotlight_description',
+    'audiences',
     'cta_label',
     'whatsapp_message',
     'featured_service_ids',
@@ -194,6 +195,30 @@ class SeasonalSegment extends Model
     }
 
     /**
+     * Siapa yang cocok memakai momen ini (kantor, guru, jamaah masjid, dan seterusnya).
+     *
+     * @return array<int, string>
+     */
+    public function audienceList(): array
+    {
+        return collect($this->audiences ?? [])
+            ->map(fn (mixed $item): string => trim((string) $item))
+            ->filter()
+            ->unique()
+            ->take(6)
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Tautan ke form Kontak dengan kebutuhan awal dan momen sudah terisi.
+     */
+    public function contactUrl(): string
+    {
+        return route('contact', ['musim' => $this->id]).'#formulir';
+    }
+
+    /**
      * Label tombol utama. Fallback ke teks bawaan situs.
      */
     public function ctaLabel(): string
@@ -241,6 +266,7 @@ class SeasonalSegment extends Model
             'is_active' => 'boolean',
             'priority' => 'integer',
             'featured_service_ids' => 'array',
+            'audiences' => 'array',
         ];
     }
 }

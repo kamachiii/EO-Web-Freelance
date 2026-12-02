@@ -114,6 +114,9 @@ return [
     ],
 
     'about' => [
+        // Arti nama merek. Klien meminta pendefinisian "Mitra Raya" di halaman Tentang.
+        'name_meaning' => 'MR dalam MR Global Events & Solutions adalah singkatan dari Mitra Raya.',
+
         // Intro memakai "Mitra Raya Global Events & Solutions" tanpa "PT".
         // Frasa "di bawah naungan PT Mitra Raya Global" tidak dipakai sampai
         // klien mengonfirmasi badan hukum.
@@ -192,7 +195,7 @@ return [
         ],
         'privacy' => [
             'title' => 'Penanganan Data | MR Global Events & Solutions',
-            'description' => 'Data yang dikirim melalui formulir kontak MR Global Events & Solutions dan cara data itu dipakai.',
+            'description' => 'Data yang diisi di formulir kontak MR Global Events & Solutions dan ke mana data itu pergi.',
         ],
     ],
 
@@ -207,18 +210,4 @@ return [
         'social_media' => false, // Instagram dan sosmed lain belum ada
         'schema_email' => true,  // email sudah dikonfirmasi klien
     ],
-
-    /*
-     * Retensi inquiry bersifat kebijakan klien. Selama belum ditetapkan,
-     * command inquiries:prune tidak berjalan otomatis. Isi dengan jumlah hari
-     * setelah klien menyetujui durasi penyimpanan.
-     */
-    'inquiry_retention_days' => env('INQUIRY_RETENTION_DAYS'),
-
-    /*
-     * Penerima notifikasi inquiry. Kosong berarti notifikasi nonaktif, sehingga
-     * form tetap menyimpan ke database tanpa bergantung pada konfigurasi email.
-     * Aktifkan hanya setelah PIC penerima dikonfirmasi klien.
-     */
-    'inquiry_notification_email' => env('INQUIRY_NOTIFICATION_EMAIL'),
 ];

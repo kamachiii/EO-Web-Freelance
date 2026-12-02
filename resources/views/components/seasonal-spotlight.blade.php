@@ -1,5 +1,3 @@
-@use('App\Support\WhatsApp')
-
 @props([
     'campaign',
     'services',
@@ -13,7 +11,7 @@
          data-seasonal-placement="spotlight">
     <x-container class="grid gap-8 py-10 lg:grid-cols-12 lg:gap-10 lg:py-14">
         <div class="lg:col-span-5" data-reveal>
-            <x-eyebrow>Sorotan musim</x-eyebrow>
+            <x-eyebrow>Sedang dicari saat ini</x-eyebrow>
 
             <h2 id="judul-sorotan-musim" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
                 {{ $campaign->spotlightTitle() }}
@@ -27,6 +25,17 @@
                 <p class="mt-5 max-w-prose text-body-lg text-charcoal">
                     {{ $campaign->spotlightDescription() }}
                 </p>
+            @endif
+
+            @if ($campaign->audienceList())
+                <div class="mt-6">
+                    <p class="text-label font-semibold uppercase tracking-label text-charcoal">Cocok untuk</p>
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                        @foreach ($campaign->audienceList() as $audience)
+                            <li class="border border-navy/60 bg-white px-3 py-1.5 text-small font-semibold text-navy">{{ $audience }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
         </div>
 
@@ -54,7 +63,7 @@
             @endif
 
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <x-button href="{{ WhatsApp::link($campaign->whatsapp_message) }}"
+                <x-button href="{{ $campaign->contactUrl() }}"
                           :wrap="true">
                     {{ $campaign->ctaLabel() }}
                 </x-button>

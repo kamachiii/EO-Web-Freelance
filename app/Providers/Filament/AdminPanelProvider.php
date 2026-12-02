@@ -104,7 +104,6 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 // Ikon hanya di item navigasi, bukan di grup (aturan Filament).
                 NavigationGroup::make('Konten'),
-                NavigationGroup::make('Inquiry'),
             ])
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_FOOTER,

@@ -22,6 +22,7 @@
                     Visi
                 </h2>
                 <p class="mt-5 max-w-prose text-body-lg text-charcoal">{{ $intro[1] }}</p>
+                <p class="mt-5 max-w-prose border-l-2 border-navy pl-4 text-body text-charcoal">{{ config('site.about.name_meaning') }}</p>
             </div>
 
             <blockquote class="border-t-2 border-navy pt-6 lg:col-span-6 lg:col-start-7" data-reveal style="--reveal-delay: 100ms">

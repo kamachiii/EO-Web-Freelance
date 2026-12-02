@@ -6,6 +6,7 @@ use App\Filament\Support\FormFields;
 use App\Models\Service;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -70,7 +71,7 @@ class SeasonalSegmentForm
                     ->columnSpanFull(),
 
                 Section::make('Sorotan publik')
-                    ->description('Label menjadi eyebrow di hero. Sub-headline menggantikan teks hero. Tombol utama memakai label dan pesan WhatsApp. Judul, deskripsi, dan program unggulan tampil di band sorotan.')
+                    ->description('Label menjadi eyebrow di hero. Sub-headline menggantikan teks hero. Tombol utama memakai label dan kebutuhan awal formulir. Judul, deskripsi, dan program unggulan tampil di band sorotan.')
                     ->schema([
                         TextInput::make('spotlight_title')
                             ->label('Judul sorotan')
@@ -92,12 +93,17 @@ class SeasonalSegmentForm
                             ->maxLength(240)
                             ->columnSpanFull()
                             ->helperText('Maksimal 240 karakter. Satu paragraf pendek untuk band sorotan. Jangan mengarang promo, harga, atau kuota.'),
+                        TagsInput::make('audiences')
+                            ->label('Cocok untuk')
+                            ->placeholder('Ketik lalu Enter')
+                            ->helperText('Maksimal 6. Contoh: Kantor, Guru, Siswa, Jamaah masjid, Keluarga. Tampil sebagai penanda di band sorotan agar pengunjung merasa momen ini untuk mereka.')
+                            ->columnSpanFull(),
                         Textarea::make('whatsapp_message')
-                            ->label('Pesan WhatsApp')
+                            ->label('Kebutuhan awal di formulir')
                             ->rows(2)
                             ->maxLength(240)
                             ->columnSpanFull()
-                            ->helperText('Pesan awal saat pengunjung menekan tombol utama.'),
+                            ->helperText('Tombol utama membuka formulir Kontak dengan teks ini sudah terisi di kolom Kebutuhan. Pengunjung boleh mengubahnya. Contoh: Kami ingin bukber kantor untuk sekitar 50 orang.'),
                         Select::make('featured_service_ids')
                             ->label('Program unggulan')
                             ->multiple()

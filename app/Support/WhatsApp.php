@@ -21,16 +21,6 @@ final class WhatsApp
     }
 
     /**
-     * Link wa.me ke nomor lain, misalnya admin yang menghubungi pengirim inquiry.
-     */
-    public static function linkTo(string $number, ?string $message = null): string
-    {
-        $url = 'https://wa.me/'.PhoneNumber::forWhatsApp($number);
-
-        return $message ? $url.'?text='.rawurlencode($message) : $url;
-    }
-
-    /**
      * Nomor WhatsApp tanpa tanda hubung, spasi, atau tanda plus.
      */
     public static function number(): string

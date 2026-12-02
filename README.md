@@ -47,31 +47,13 @@ itu. Untuk lokal biarkan `false`. Jangan commit `.env`.
 
 ## Form kontak dan WhatsApp
 
-Form kontak menyimpan inquiry, lalu menampilkan konfirmasi dengan tombol
-**Buka WhatsApp** yang sudah berisi ringkasan pesan. Redirect langsung ke
-`wa.me` tidak dipakai karena CSP `form-action` memblokir perpindahan dari submit
-form ke domain lain. Tombol WhatsApp langsung tetap tersedia di header, halaman
-kontak, dan tombol mengambang di mobile.
-
-## Notifikasi inquiry
-
-Form kontak selalu menyimpan inquiry ke database. Notifikasi email bersifat
-opsional dan hanya aktif jika `INQUIRY_NOTIFICATION_EMAIL` diisi. Isi juga
-konfigurasi `MAIL_*` yang benar; `MAIL_MAILER=log` hanya menulis email ke log,
-bukan mengirimnya.
-
-```dotenv
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.domain-anda.example
-MAIL_PORT=587
-MAIL_USERNAME=
-MAIL_PASSWORD=
-INQUIRY_NOTIFICATION_EMAIL=admin@domain-anda.example
-```
-
-Jika pengiriman gagal, inquiry tetap tersimpan dan error dicatat ke log tanpa
-membatalkan form. Di panel admin, inquiry bisa dilihat, diubah statusnya, atau
-diekspor ke CSV. File CSV berisi data pribadi; simpan dan bagikan seperlunya.
+Form kontak tidak menyimpan apa pun dan tidak mengirim email. Setelah pengunjung
+menekan kirim, isi form dirangkai menjadi pesan WhatsApp (`app/Support/ContactMessage.php`)
+dan halaman Kontak langsung membuka chat ke nomor klien. Tombol **Buka WhatsApp**
+tetap tampil sebagai cadangan bila perpindahan otomatis diblokir peramban.
+Redirect langsung ke `wa.me` dari POST tidak dipakai karena CSP `form-action`
+memblokirnya. Karena tidak ada data tersimpan, tidak ada inbox, ekspor, atau
+retensi data pengunjung di sisi situs.
 
 ## Konten dan fitur
 
@@ -87,17 +69,6 @@ diekspor ke CSV. File CSV berisi data pribadi; simpan dan bagikan seperlunya.
 - Foto banner, layanan, portofolio, dan artikel disimpan di
   `public/images/hero` dan `public/images/media` tanpa `storage:link`.
 
-## Retensi inquiry
-
-Inquiry disimpan di database dan bisa diekspor dari panel. Setelah klien
-menyetujui durasi penyimpanan, isi `INQUIRY_RETENTION_DAYS` dan tambahkan cron
-`php artisan schedule:run` setiap menit. Perintah manual:
-
-```bash
-php artisan inquiries:prune --dry-run
-php artisan inquiries:prune
-```
-
 ## Kualitas
 
 ```bash
@@ -109,46 +80,46 @@ npm run build
 Test memakai SQLite `:memory:` (lihat `phpunit.xml`), jadi tidak menyentuh
 database lokal.
 
-## Deploy
+## Deploy (VPS 2 vCPU, 2 GB RAM)
 
-Server wajib memakai PHP 8.4 (cPanel MultiPHP Manager); dengan PHP 8.3
-`composer install` gagal.
+Basis data produksi memakai **SQLite**: tidak ada server database yang memakan
+RAM, backup cukup menyalin satu file, dan beban tulis hanya dari admin. Server
+cukup Nginx, PHP 8.4 FPM, dan Composer.
 
 1. Salin `.env.production.example` menjadi `.env`, isi `APP_KEY`, `APP_URL`,
-   database, SMTP, dan `TRUSTED_PROXIES` bila di belakang Cloudflare/proxy.
+   `DB_DATABASE` (path absolut), dan `TRUSTED_PROXIES` bila di belakang proxy.
 2. `composer install --no-dev --optimize-autoloader`
-3. `php artisan migrate --force`
-4. `php artisan db:seed --class=AdminUserSeeder --force`
-5. `php artisan db:seed --class=LaunchContentSeeder --force` (layanan, layanan
+3. `touch database/database.sqlite`, lalu pastikan pemilik file dan folder
+   `database/` adalah user PHP-FPM (SQLite perlu menulis file sementara di folder itu).
+4. `php artisan migrate --force`
+5. `php artisan db:seed --class=AdminUserSeeder --force`
+6. `php artisan db:seed --class=LaunchContentSeeder --force` (layanan, layanan
    pendukung, dan banner awal; hanya membuat baris yang belum ada, jadi aman
-   diulang). `db:seed` tanpa `--class` di produksi juga hanya menjalankan seeder ini
-   (data contoh hanya dibuat di lokal dan tes), tetapi tetap pakai perintah
-   eksplisit.
-6. `php artisan filament:assets`
-7. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
-8. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
-9. Pastikan `public/images/hero` dan `public/images/media` writable.
-10. Tambahkan cron `php artisan schedule:run` dan jadwalkan backup database serta
-    folder unggahan (lihat catatan produksi di bawah).
+   diulang).
+7. `php artisan filament:assets`
+8. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+9. Document root Nginx mengarah ke `public`; `public/build` ikut ter-deploy.
+10. Pastikan `public/images/hero`, `public/images/media`, `storage`, dan
+    `bootstrap/cache` writable oleh user PHP-FPM.
+11. Jadwalkan backup (lihat di bawah). Tidak perlu cron Laravel atau queue worker.
 
 `public/build` dilacak git. Aset Filament tidak dilacak, jadi langkah
 `filament:assets` wajib dijalankan di server.
 
 ## Catatan produksi
 
-- PHP 8.4 wajib. Di cPanel pakai path PHP absolut untuk cron dan perintah
-  `artisan` (mis. `/opt/cpanel/ea-php84/root/usr/bin/php`), karena `php` biasa
-  sering menunjuk ke versi lama.
 - Isi `TRUSTED_PROXIES` bila di belakang Cloudflare atau proxy. Tanpa ini semua
   pengunjung tampak berasal dari satu IP dan batas form kontak berlaku untuk
   seluruh situs.
 - Setelah akun admin dibuat, kosongkan `ADMIN_PASSWORD` di `.env`, lalu
   `php artisan config:clear` dan cache ulang. Rotasi berikutnya lewat
   `php artisan admin:password`.
-- `MAIL_FROM_ADDRESS` memakai alamat di domain situs. Pengirim `gmail.com` lewat
-  SMTP hosting gagal SPF/DKIM/DMARC dan masuk spam.
+- Situs tidak mengirim email ke pengunjung. Email hanya dipakai untuk tautan lupa
+  password admin; selama `MAIL_MAILER=log`, ganti password lewat
+  `php artisan admin:password`.
 - `APP_URL` harus sama persis dengan host kanonik; canonical, sitemap, robots, dan
   tautan reset password memakainya. Arahkan host lain dengan redirect 301.
-- Backup: setiap entri cron harus satu baris (crontab tidak mendukung penyambung
-  baris). Simpan kredensial MySQL di `~/.my.cnf` dengan `chmod 600`, jangan di
-  argumen `-p`. Simpan backup di luar `public_html` dan uji restore berkala.
+- Backup harian dari VPS: salin file SQLite dengan perintah yang aman terhadap
+  penulisan (`sqlite3 database/database.sqlite ".backup /path/backup.sqlite"`),
+  bersama folder `public/images/hero` dan `public/images/media`. Simpan di luar
+  document root dan uji restore berkala.

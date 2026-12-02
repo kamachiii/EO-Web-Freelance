@@ -42,7 +42,7 @@
                 </p>
 
                 <div class="mt-8 flex animate-hero-rise flex-col gap-3 sm:flex-row sm:gap-4" style="animation-delay: 240ms">
-                    <x-button href="{{ WhatsApp::link($spotlight?->whatsapp_message) }}">
+                    <x-button href="{{ $spotlight ? $spotlight->contactUrl() : WhatsApp::link() }}">
                         {{ $spotlight ? $spotlight->ctaLabel() : 'Konsultasi Gratis Sekarang' }}
                     </x-button>
                     <x-button href="{{ route('services.index') }}" variant="secondary">Lihat Program Kami</x-button>

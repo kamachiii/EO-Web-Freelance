@@ -2,7 +2,7 @@
 
 @php
     $sections = [
-        ['id' => 'data-yang-dikirim', 'number' => '01', 'label' => 'Data yang dikirim'],
+        ['id' => 'data-yang-dikirim', 'number' => '01', 'label' => 'Data yang diisi'],
         ['id' => 'penggunaan-data', 'number' => '02', 'label' => 'Penggunaan data'],
         ['id' => 'penyimpanan-dan-akses', 'number' => '03', 'label' => 'Penyimpanan dan akses'],
         ['id' => 'pihak-ketiga', 'number' => '04', 'label' => 'Pihak ketiga'],
@@ -28,14 +28,14 @@
                     </h1>
 
                     <p class="mt-5 max-w-prose animate-hero-rise text-lead text-charcoal" style="animation-delay: 160ms">
-                        Halaman ini menjelaskan data yang dikirim melalui formulir kontak dan cara data itu dipakai.
+                        Halaman ini menjelaskan data yang diisi di formulir kontak dan ke mana data itu pergi.
                     </p>
                 </div>
 
                 <div class="animate-hero-rise lg:col-span-3 lg:col-start-10" style="animation-delay: 240ms">
                     <p class="text-label font-semibold uppercase tracking-label text-charcoal">Ringkasan</p>
                     <p class="mt-2 font-display text-card-lg font-bold tracking-heading text-navy">
-                        Data kontak hanya dipakai untuk membalas pertanyaan dan menyiapkan penawaran.
+                        Formulir kontak tidak menyimpan data. Isian hanya dirangkai menjadi pesan WhatsApp.
                     </p>
                 </div>
             </div>
@@ -50,8 +50,8 @@
                         <div class="absolute bottom-5 left-5 top-5 hidden w-px bg-line sm:block" aria-hidden="true"></div>
 
                         <div class="space-y-10">
-                            <x-policy-section id="data-yang-dikirim" number="01" title="Data yang dikirim">
-                                <p>Saat Anda mengisi formulir kontak, kami menerima data yang Anda isi sendiri.</p>
+                            <x-policy-section id="data-yang-dikirim" number="01" title="Data yang diisi">
+                                <p>Formulir kontak meminta data yang Anda isi sendiri:</p>
 
                                 <ul class="mt-5 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
@@ -60,46 +60,53 @@
                                     </li>
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
                                         <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
-                                        Nomor WhatsApp
-                                    </li>
-                                    <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
-                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
-                                        Email (opsional)
-                                    </li>
-                                    <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
-                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         Layanan (opsional)
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
+                                        Perkiraan jumlah peserta (opsional)
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
+                                        Perkiraan tanggal acara (opsional)
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
+                                        Lokasi acara (opsional)
                                     </li>
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body sm:col-span-2">
                                         <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
-                                        Pesan
+                                        Kebutuhan acara
                                     </li>
                                 </ul>
 
                                 <p class="mt-4">
-                                    Jangan mengirim data sensitif melalui formulir ini. Jika Anda menghubungi kami langsung
-                                    melalui WhatsApp atau email, kami menerima data yang Anda kirim melalui kanal tersebut.
+                                    Formulir tidak meminta nomor WhatsApp atau email Anda. Jangan menuliskan data sensitif
+                                    di dalam isian.
                                 </p>
                             </x-policy-section>
 
                             <x-policy-section id="penggunaan-data" number="02" title="Penggunaan data">
                                 <p>
-                                    Kami menggunakan data tersebut untuk membalas pertanyaan dan menyiapkan penawaran
-                                    terkait acara Anda.
+                                    Isian dirangkai menjadi satu pesan WhatsApp untuk nomor kami, lalu WhatsApp terbuka
+                                    di perangkat Anda. Pesan baru sampai ke kami setelah Anda sendiri menekan kirim di
+                                    WhatsApp. Kami memakainya untuk membalas pertanyaan dan menyiapkan penawaran.
                                 </p>
                             </x-policy-section>
 
                             <x-policy-section id="penyimpanan-dan-akses" number="03" title="Penyimpanan dan akses">
                                 <p>
-                                    Data disimpan di database situs dan hanya dapat diakses oleh admin yang berwenang.
-                                    Data tidak ditampilkan di halaman publik.
+                                    Situs tidak menyimpan isian formulir di database dan tidak mengirimkannya lewat email.
+                                    Pesan hanya dikirim ke kami lewat WhatsApp Anda sendiri, sehingga riwayatnya ada di
+                                    chat WhatsApp Anda dan di ponsel kami.
                                 </p>
                             </x-policy-section>
 
                             <x-policy-section id="pihak-ketiga" number="04" title="Pihak ketiga">
                                 <p>
-                                    Situs dijalankan melalui penyedia hosting. Jika Anda memilih menghubungi kami melalui
-                                    WhatsApp atau email, data juga tunduk pada kebijakan layanan tersebut.
+                                    Pesan yang Anda kirim melalui WhatsApp tunduk pada kebijakan WhatsApp. Situs dijalankan
+                                    melalui penyedia hosting, yang mencatat kunjungan teknis seperti alamat IP pada log server.
+                                    Jika Anda menghubungi kami lewat email, data tunduk pada kebijakan penyedia email Anda.
                                 </p>
                             </x-policy-section>
 
@@ -112,8 +119,8 @@
 
                             <x-policy-section id="pertanyaan" number="06" title="Pertanyaan">
                                 <p>
-                                    Anda dapat menanyakan data yang tersimpan dengan menghubungi kami melalui WhatsApp
-                                    atau email di samping.
+                                    Jika ingin pesan Anda dihapus dari chat kami, atau ada pertanyaan lain tentang data,
+                                    hubungi kami melalui WhatsApp atau email di samping.
                                 </p>
                             </x-policy-section>
                         </div>

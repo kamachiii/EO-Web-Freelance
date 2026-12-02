@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PortfolioController;
@@ -13,7 +14,6 @@ use App\Http\Controllers\RobotstxtController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ServiceDetailController;
 use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\StoreInquiryController;
 use App\Http\Controllers\SupportingServiceController;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -37,10 +37,8 @@ Route::get('/paket', PackageController::class)->name('packages.index');
 Route::get('/kontak', ContactController::class)->name('contact');
 Route::get('/kebijakan-privasi', PrivacyController::class)->name('privacy');
 
-// Batasi spam dari form Kontak. Middleware ini
-// membatasi percobaan mentah; jatah inquiry tersimpan (5 per 10 menit per IP)
-// dihitung di StoreInquiryController supaya salah isi tidak mengunci pengunjung.
-Route::post('/kontak', StoreInquiryController::class)
+// Form Kontak tidak menyimpan data; throttle hanya menahan percobaan berulang.
+Route::post('/kontak', ContactMessageController::class)
     ->middleware('throttle:30,10')
     ->name('contact.store');
 
