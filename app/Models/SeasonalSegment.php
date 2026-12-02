@@ -44,17 +44,22 @@ class SeasonalSegment extends Model
      */
     public function scopeCurrent(Builder $query, ?CarbonInterface $date = null): Builder
     {
-        $today = ($date ?? now())->toDateString();
+        // Kolom tanggal dibandingkan dengan batas hari penuh (bukan whereDate)
+        // agar indeks dipakai di MySQL dan hasilnya sama di SQLite yang menyimpan
+        // jam 00:00:00.
+        $day = $date ?? now();
+        $startOfDay = $day->copy()->startOfDay()->toDateTimeString();
+        $endOfDay = $day->copy()->endOfDay()->toDateTimeString();
 
         return $query
             ->where('is_active', true)
-            ->where(function (Builder $query) use ($today): void {
+            ->where(function (Builder $query) use ($endOfDay): void {
                 $query->whereNull('starts_at')
-                    ->orWhereDate('starts_at', '<=', $today);
+                    ->orWhere('starts_at', '<=', $endOfDay);
             })
-            ->where(function (Builder $query) use ($today): void {
+            ->where(function (Builder $query) use ($startOfDay): void {
                 $query->whereNull('ends_at')
-                    ->orWhereDate('ends_at', '>=', $today);
+                    ->orWhere('ends_at', '>=', $startOfDay);
             })
             ->orderByDesc('priority')
             ->orderByDesc('starts_at')
@@ -71,11 +76,11 @@ class SeasonalSegment extends Model
         return $query
             ->where(function (Builder $query) use ($end): void {
                 $query->whereNull('starts_at')
-                    ->orWhereDate('starts_at', '<=', $end);
+                    ->orWhere('starts_at', '<=', $end->copy()->endOfDay()->toDateTimeString());
             })
             ->where(function (Builder $query) use ($start): void {
                 $query->whereNull('ends_at')
-                    ->orWhereDate('ends_at', '>=', $start);
+                    ->orWhere('ends_at', '>=', $start->copy()->startOfDay()->toDateTimeString());
             });
     }
 
@@ -226,8 +231,6 @@ class SeasonalSegment extends Model
     }
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array

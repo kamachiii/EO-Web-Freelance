@@ -41,8 +41,9 @@ php artisan admin:password admin@contoh.com
 
 Profil, reset password, dan 2FA aplikasi juga tersedia di panel. Setelah login,
 buka **Profil → Keamanan** untuk memindai QR dengan aplikasi authenticator dan
-menyimpan recovery code. Isi `ADMIN_MFA_REQUIRED=true` setelah semua admin
-menyiapkan 2FA; jangan aktifkan sebelum recovery code disimpan. Jangan commit `.env`.
+menyimpan recovery code. Contoh env produksi memakai `ADMIN_MFA_REQUIRED=true`:
+admin diminta menyiapkan 2FA saat login pertama, jadi simpan recovery code saat
+itu. Untuk lokal biarkan `false`. Jangan commit `.env`.
 
 ## Form kontak dan WhatsApp
 

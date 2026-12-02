@@ -27,19 +27,19 @@ class PruneInquiries extends Command
 
         $query = Inquiry::query()
             ->where('status', Inquiry::STATUS_CLOSED)
-            ->where('created_at', '<', $cutoff);
+            ->where('updated_at', '<', $cutoff);
 
         $count = (clone $query)->count();
 
         if ($this->option('dry-run')) {
-            $this->info($count.' inquiry selesai akan dihapus (lebih lama dari '.$days.' hari).');
+            $this->info($count.' inquiry selesai akan dihapus (tanpa perubahan lebih dari '.$days.' hari).');
 
             return self::SUCCESS;
         }
 
         $query->delete();
 
-        $this->info($count.' inquiry selesai dihapus (lebih lama dari '.$days.' hari).');
+        $this->info($count.' inquiry selesai dihapus (tanpa perubahan lebih dari '.$days.' hari).');
 
         return self::SUCCESS;
     }

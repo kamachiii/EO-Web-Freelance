@@ -34,7 +34,7 @@ class Banner extends Model
     }
 
     /**
-     * Banner aktif pertama (urut sesuai sort_order).
+     * Banner aktif urut sesuai sort_order; beranda memakai yang pertama.
      */
     public function scopeActive(Builder $query): Builder
     {
@@ -44,8 +44,6 @@ class Banner extends Model
     }
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array

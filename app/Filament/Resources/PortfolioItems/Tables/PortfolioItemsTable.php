@@ -21,8 +21,7 @@ class PortfolioItemsTable
                     ->label('Foto')
                     ->disk('media')
                     ->square()
-                    ->size(44)
-                    ->visible(fn (): bool => PortfolioItem::query()->whereNotNull('image')->exists()),
+                    ->size(44),
                 TextColumn::make('title')
                     ->label('Portofolio')
                     ->description(fn (PortfolioItem $record): ?string => $record->client_name)

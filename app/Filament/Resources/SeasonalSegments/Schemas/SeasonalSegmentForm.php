@@ -55,7 +55,7 @@ class SeasonalSegmentForm
                             ->weekStartsOnMonday()
                             ->closeOnDateSelection()
                             ->minDate(fn (Get $get): ?string => $get('starts_at'))
-                            ->rules(['after_or_equal:starts_at'])
+                            ->afterOrEqual('starts_at')
                             ->validationMessages([
                                 'after_or_equal' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
                             ])
@@ -101,12 +101,16 @@ class SeasonalSegmentForm
                         Select::make('featured_service_ids')
                             ->label('Program unggulan')
                             ->multiple()
-                            ->options(fn (): array => Service::active()->pluck('name', 'id')->all())
+                            ->options(fn (): array => Service::query()
+                                ->orderBy('sort_order')
+                                ->get()
+                                ->mapWithKeys(fn (Service $service): array => [$service->id => $service->name.($service->is_active ? '' : ' (nonaktif)')])
+                                ->all())
                             ->maxItems(3)
                             ->minItems(fn (Get $get): ?int => filled($get('featured_service_ids')) ? 2 : null)
                             ->searchable()
                             ->columnSpanFull()
-                            ->helperText('Maksimal tiga layanan. Urutan pilihan mengikuti urutan klik.'),
+                            ->helperText('Pilih 2 sampai 3 layanan. Urutan pilihan mengikuti urutan klik. Layanan nonaktif tidak tampil di situs.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull()

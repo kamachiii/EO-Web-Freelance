@@ -43,7 +43,7 @@ class PackageForm
                         TagsInput::make('features')
                             ->label('Poin layanan')
                             ->placeholder('Tambah poin, lalu tekan Enter')
-                            ->helperText('Satu poin per baris. Contoh: Dokumentasi foto dan video.')
+                            ->helperText('Tekan Enter setelah setiap poin. Contoh: Dokumentasi foto dan video.')
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

@@ -13,6 +13,8 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class BannerResource extends Resource
@@ -33,6 +35,19 @@ class BannerResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'seasonal_label';
 
+    /**
+     * Label musim boleh kosong, jadi konfirmasi hapus dan notifikasi memakai
+     * nomor banner sebagai gantinya.
+     */
+    public static function getRecordTitle(?Model $record): string|Htmlable|null
+    {
+        if ($record === null) {
+            return null;
+        }
+
+        return $record->seasonal_label ?: 'Banner #'.$record->getKey();
+    }
+
     public static function form(Schema $schema): Schema
     {
         return BannerForm::configure($schema);
@@ -41,13 +56,6 @@ class BannerResource extends Resource
     public static function table(Table $table): Table
     {
         return BannersTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array

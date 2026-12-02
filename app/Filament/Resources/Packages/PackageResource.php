@@ -25,7 +25,7 @@ class PackageResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Konten';
 
-    protected static ?int $navigationSort = 6;
+    protected static ?int $navigationSort = 7;
 
     protected static ?string $modelLabel = 'Paket';
 
@@ -41,13 +41,6 @@ class PackageResource extends Resource
     public static function table(Table $table): Table
     {
         return PackagesTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array

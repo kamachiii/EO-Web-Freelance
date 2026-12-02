@@ -25,7 +25,7 @@ class PortfolioItemResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Konten';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 5;
 
     protected static ?string $modelLabel = 'Portofolio';
 
@@ -41,13 +41,6 @@ class PortfolioItemResource extends Resource
     public static function table(Table $table): Table
     {
         return PortfolioItemsTable::configure($table);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array

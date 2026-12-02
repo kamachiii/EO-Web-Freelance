@@ -27,7 +27,6 @@ class Dashboard extends BaseDashboard
     protected function getViewData(): array
     {
         $hour = (int) now()->format('G');
-        $today = now()->toDateString();
 
         return [
             'greeting' => match (true) {
@@ -52,7 +51,7 @@ class Dashboard extends BaseDashboard
             'upcomingSeasons' => SeasonalSegment::query()
                 ->where('is_active', true)
                 ->whereNotNull('starts_at')
-                ->whereDate('starts_at', '>', $today)
+                ->where('starts_at', '>', now()->endOfDay())
                 ->orderBy('starts_at')
                 ->limit(3)
                 ->get(),

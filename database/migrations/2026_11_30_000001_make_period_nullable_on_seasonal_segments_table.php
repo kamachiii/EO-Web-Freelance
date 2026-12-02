@@ -25,7 +25,7 @@ return new class extends Migration
     {
         DB::table('seasonal_segments')
             ->whereNull('period')
-            ->update(['period' => DB::raw('label')]);
+            ->update(['period' => DB::raw('substr(label, 1, 120)')]);
 
         Schema::table('seasonal_segments', function (Blueprint $table) {
             $table->string('period', 120)->nullable(false)->change();

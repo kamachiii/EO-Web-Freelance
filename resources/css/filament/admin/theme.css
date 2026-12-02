@@ -29,9 +29,7 @@
     --mr-font-display: 'Montserrat', 'Segoe UI', Arial, sans-serif;
 }
 
-/* ------------------------------------------------------------------ */
-/* Dasar                                                              */
-/* ------------------------------------------------------------------ */
+/* Dasar */
 
 html.fi {
     background: var(--mr-canvas);
@@ -100,9 +98,7 @@ html.fi {
     font-size: 0.8125rem;
 }
 
-/* ------------------------------------------------------------------ */
-/* Topbar dan merek                                                   */
-/* ------------------------------------------------------------------ */
+/* Topbar dan merek */
 
 .fi-topbar-ctn {
     /* Filament memberi overflow-x: clip pada topbar. Floating UI memakai
@@ -313,9 +309,7 @@ html.fi {
     }
 }
 
-/* ------------------------------------------------------------------ */
-/* Sidebar                                                            */
-/* ------------------------------------------------------------------ */
+/* Sidebar */
 
 .fi-sidebar {
     background: var(--mr-navy);
@@ -495,9 +489,7 @@ html.fi {
     color: #8fa6c4;
 }
 
-/* ------------------------------------------------------------------ */
-/* Tombol, input, dan badge                                           */
-/* ------------------------------------------------------------------ */
+/* Tombol, input, dan badge */
 
 .fi-btn {
     min-height: 2.5rem;
@@ -664,9 +656,7 @@ html.fi {
     --tw-ring-color: rgba(82, 98, 122, 0.15);
 }
 
-/* ------------------------------------------------------------------ */
-/* Section dan kartu                                                  */
-/* ------------------------------------------------------------------ */
+/* Section dan kartu */
 
 .fi-section:not(.fi-section-not-contained) {
     border: 1px solid var(--mr-line);
@@ -712,9 +702,7 @@ html.fi {
     overflow-y: auto;
 }
 
-/* ------------------------------------------------------------------ */
-/* Tabel                                                              */
-/* ------------------------------------------------------------------ */
+/* Tabel */
 
 .fi-ta-ctn {
     border: 1px solid var(--mr-line);
@@ -793,9 +781,7 @@ html.fi {
     color: var(--mr-muted);
 }
 
-/* ------------------------------------------------------------------ */
-/* Halaman login                                                      */
-/* ------------------------------------------------------------------ */
+/* Halaman login */
 
 .fi-simple-layout {
     background:
@@ -852,9 +838,7 @@ html.fi {
     font-weight: 600;
 }
 
-/* ------------------------------------------------------------------ */
-/* Dasbor                                                             */
-/* ------------------------------------------------------------------ */
+/* Dasbor */
 
 .admin-page {
     display: flex;
@@ -978,26 +962,6 @@ html.fi {
 .admin-hero-date {
     color: #c9d6e8;
     font-size: 0.8125rem;
-}
-
-.admin-hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    padding: 0.35rem 0.7rem;
-    color: #e9f0f9;
-    font-size: 0.75rem;
-    font-weight: 500;
-}
-
-.admin-live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
 }
 
 .admin-stat-grid {
@@ -1281,9 +1245,7 @@ body:has(.admin-dashboard) .fi-header {
     display: none;
 }
 
-/* ------------------------------------------------------------------ */
-/* Kalender musiman                                                   */
-/* ------------------------------------------------------------------ */
+/* Kalender musiman */
 
 .admin-calendar-hero {
     display: flex;
@@ -1591,9 +1553,7 @@ body:has(.admin-dashboard) .fi-header {
     color: #9aabc2;
 }
 
-/* ------------------------------------------------------------------ */
-/* Responsif                                                          */
-/* ------------------------------------------------------------------ */
+/* Responsif */
 
 @media (max-width: 1180px) {
     .admin-stat-grid {

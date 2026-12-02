@@ -25,6 +25,18 @@ class InquiryRetentionTest extends TestCase
         $this->assertDatabaseHas('inquiries', ['id' => $recentClosed->id]);
     }
 
+    public function test_retention_counts_from_the_last_change_not_from_arrival(): void
+    {
+        config(['site.inquiry_retention_days' => 30]);
+
+        $closedToday = $this->inquiry(Inquiry::STATUS_CLOSED, 400);
+        $closedToday->forceFill(['updated_at' => now()])->save();
+
+        $this->artisan('inquiries:prune')->assertSuccessful();
+
+        $this->assertDatabaseHas('inquiries', ['id' => $closedToday->id]);
+    }
+
     public function test_command_does_nothing_without_a_retention_policy(): void
     {
         config(['site.inquiry_retention_days' => null]);
@@ -56,7 +68,10 @@ class InquiryRetentionTest extends TestCase
             'status' => $status,
         ]);
 
-        $inquiry->forceFill(['created_at' => now()->subDays($daysAgo)])->save();
+        $inquiry->forceFill([
+            'created_at' => now()->subDays($daysAgo),
+            'updated_at' => now()->subDays($daysAgo),
+        ])->save();
 
         return $inquiry;
     }

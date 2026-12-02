@@ -3,10 +3,22 @@
 namespace Tests\Feature;
 
 use App\Filament\Pages\Dashboard;
+use App\Filament\Resources\Banners\Pages\ListBanners;
 use App\Filament\Resources\Inquiries\Pages\ListInquiries;
+use App\Filament\Resources\Packages\Pages\ListPackages;
+use App\Filament\Resources\PortfolioItems\Pages\ListPortfolioItems;
+use App\Filament\Resources\Posts\Pages\ListPosts;
+use App\Filament\Resources\SeasonalSegments\Pages\ListSeasonalSegments;
 use App\Filament\Resources\Services\Pages\ListServices;
+use App\Filament\Resources\Testimonials\Pages\ListTestimonials;
+use App\Models\Banner;
 use App\Models\Inquiry;
+use App\Models\Package;
+use App\Models\PortfolioItem;
+use App\Models\Post;
+use App\Models\SeasonalSegment;
 use App\Models\Service;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Support\WhatsApp;
 use Database\Seeders\DatabaseSeeder;
@@ -48,6 +60,47 @@ class AdminActionsTest extends TestCase
             ->callTableAction('delete', $service);
 
         $this->assertModelMissing($service);
+    }
+
+    public function test_every_resource_edit_form_renders_with_its_shared_fields(): void
+    {
+        $cases = [
+            [ListServices::class, Service::first()],
+            [ListBanners::class, Banner::first()],
+            [ListPosts::class, Post::first()],
+            [ListPortfolioItems::class, PortfolioItem::first()],
+            [ListPackages::class, Package::first()],
+            [ListTestimonials::class, Testimonial::first()],
+            [ListSeasonalSegments::class, SeasonalSegment::first()],
+        ];
+
+        foreach ($cases as [$page, $record]) {
+            $this->assertNotNull($record, "Data contoh untuk {$page} tidak ada.");
+
+            Livewire::test($page)
+                ->mountTableAction('edit', $record)
+                ->assertSuccessful();
+        }
+    }
+
+    public function test_the_service_slug_cannot_be_changed_after_creation(): void
+    {
+        $service = Service::where('slug', 'capacity-building')->firstOrFail();
+
+        Livewire::test(ListServices::class)
+            ->callTableAction('edit', $service, data: [
+                'name' => 'Capacity Building Baru',
+                'slug' => 'slug-yang-dicoba-diubah',
+                'excerpt' => $service->excerpt,
+                'sort_order' => $service->sort_order,
+                'is_active' => true,
+            ])
+            ->assertHasNoTableActionErrors();
+
+        $service->refresh();
+
+        $this->assertSame('Capacity Building Baru', $service->name);
+        $this->assertSame('capacity-building', $service->slug);
     }
 
     public function test_admin_can_open_the_sender_in_whatsapp_from_the_inquiry_row(): void

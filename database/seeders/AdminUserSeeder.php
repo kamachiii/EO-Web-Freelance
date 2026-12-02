@@ -29,14 +29,13 @@ class AdminUserSeeder extends Seeder
             return;
         }
 
-        $user = User::updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => config('admin.name'),
-                'password' => $password,
-                'is_admin' => true,
-            ],
-        );
+        // is_admin tidak mass assignable, jadi diisi lewat forceFill.
+        $user = User::firstOrNew(['email' => $email]);
+        $user->forceFill([
+            'name' => config('admin.name'),
+            'password' => $password,
+            'is_admin' => true,
+        ])->save();
 
         $this->command?->info(
             $user->wasRecentlyCreated

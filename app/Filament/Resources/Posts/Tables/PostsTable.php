@@ -21,8 +21,7 @@ class PostsTable
                     ->label('Sampul')
                     ->disk('media')
                     ->square()
-                    ->size(44)
-                    ->visible(fn (): bool => Post::query()->whereNotNull('cover_image')->exists()),
+                    ->size(44),
                 TextColumn::make('title')
                     ->label('Artikel')
                     ->description(fn (Post $record): ?string => $record->excerpt ? str($record->excerpt)->limit(60) : null)
