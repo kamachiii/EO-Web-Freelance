@@ -2,11 +2,8 @@
 
 namespace App\Filament\Resources\Posts\Tables;
 
+use App\Filament\Support\ResourceTable;
 use App\Models\Post;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -55,16 +52,8 @@ class PostsTable
                     ->trueLabel('Sudah terbit')
                     ->falseLabel('Masih draf'),
             ])
-            ->recordActions([
-                EditAction::make()
-                    ->modal()
-                    ->modalWidth(Width::FiveExtraLarge),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
+            ->recordActions(ResourceTable::recordActions())
+            ->toolbarActions(ResourceTable::toolbarActions())
             ->emptyStateHeading('Belum ada artikel')
             ->emptyStateDescription('Tulis artikel pertama untuk membantu calon klien menemukan layanan lewat pencarian.')
             ->emptyStateIcon(Heroicon::OutlinedNewspaper);

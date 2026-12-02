@@ -13,6 +13,8 @@ use App\Models\Inquiry;
 use App\Models\SeasonalSegment;
 use App\Models\Service;
 use Filament\Pages\Dashboard as BaseDashboard;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class Dashboard extends BaseDashboard
 {
@@ -36,15 +38,14 @@ class Dashboard extends BaseDashboard
             },
             'todayLabel' => now()->locale('id')->translatedFormat('l, d F Y'),
             'stats' => [
-                'new_inquiries' => Inquiry::query()->where('status', Inquiry::STATUS_NEW)->count(),
-                'total_inquiries' => Inquiry::query()->count(),
-                'active_services' => Service::query()->where('is_active', true)->count(),
-                'total_services' => Service::query()->count(),
+                ...$this->counts(Inquiry::query(), 'status = ?', [Inquiry::STATUS_NEW], 'total_inquiries', 'new_inquiries'),
+                ...$this->counts(Service::query(), 'is_active = ?', [true], 'total_services', 'active_services'),
                 'active_banners' => Banner::query()->where('is_active', true)->count(),
                 'current_seasons' => SeasonalSegment::query()->current()->count(),
                 'flagged_seasons' => SeasonalSegment::query()->where('is_active', true)->count(),
             ],
             'recentInquiries' => Inquiry::query()
+                ->with('service')
                 ->latest()
                 ->limit(5)
                 ->get(),
@@ -65,6 +66,26 @@ class Dashboard extends BaseDashboard
                 'posts' => PostResource::getUrl('index'),
                 'site' => url('/'),
             ],
+        ];
+    }
+
+    /**
+     * Total baris dan jumlah yang cocok dengan kondisi, dalam satu query.
+     *
+     * @param  Builder<Model>  $query
+     * @param  array<int, mixed>  $bindings
+     * @return array<string, int>
+     */
+    private function counts(Builder $query, string $condition, array $bindings, string $totalKey, string $matchKey): array
+    {
+        $row = $query
+            ->selectRaw("count(*) as total, coalesce(sum(case when {$condition} then 1 else 0 end), 0) as matched", $bindings)
+            ->toBase()
+            ->first();
+
+        return [
+            $totalKey => (int) $row->total,
+            $matchKey => (int) $row->matched,
         ];
     }
 }

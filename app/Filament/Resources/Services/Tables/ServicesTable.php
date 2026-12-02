@@ -2,10 +2,7 @@
 
 namespace App\Filament\Resources\Services\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Support\Enums\Width;
+use App\Filament\Support\ResourceTable;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -44,15 +41,7 @@ class ServicesTable
             ->reorderable('sort_order')
             ->stackedOnMobile()
             ->recordUrl(null)
-            ->recordActions([
-                EditAction::make()
-                    ->modal()
-                    ->modalWidth(Width::FiveExtraLarge),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->recordActions(ResourceTable::recordActions('Inquiry lama tidak ikut terhapus tetapi kehilangan keterangan layanannya, dan musim yang memakai layanan ini kehilangan programnya.'))
+            ->toolbarActions(ResourceTable::toolbarActions());
     }
 }

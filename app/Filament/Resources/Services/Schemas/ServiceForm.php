@@ -2,14 +2,12 @@
 
 namespace App\Filament\Resources\Services\Schemas;
 
-use Filament\Forms\Components\FileUpload;
+use App\Filament\Support\FormFields;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class ServiceForm
 {
@@ -25,18 +23,9 @@ class ServiceForm
                             ->required()
                             ->maxLength(120)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(function (string $operation, ?string $state, Set $set): void {
-                                if ($operation === 'create') {
-                                    $set('slug', Str::slug((string) $state));
-                                }
-                            }),
-                        TextInput::make('slug')
-                            ->label('Slug URL')
-                            ->required()
-                            ->maxLength(160)
-                            ->alphaDash()
-                            ->unique(ignoreRecord: true)
-                            ->helperText('Dipakai di /layanan/{slug}. Ubah hanya jika perlu karena URL lama bisa rusak.'),
+                            ->afterStateUpdated(FormFields::autoSlug()),
+                        FormFields::slug(160, 'Dipakai di /layanan/{slug}. Tidak bisa diubah setelah layanan dibuat karena memutus URL lama dan foto bawaan layanan.')
+                            ->disabledOn('edit'),
                         Textarea::make('excerpt')
                             ->label('Ringkasan')
                             ->required()
@@ -56,23 +45,11 @@ class ServiceForm
                 Section::make('Foto layanan')
                     ->description('Opsional. Foto unggahan menggantikan foto bawaan untuk layanan ini.')
                     ->schema([
-                        FileUpload::make('image_path')
-                            ->label('Foto')
-                            ->image()
-                            ->disk('media')
-                            ->directory('services')
-                            ->visibility('public')
-                            ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
-                            ->maxSize(4096)
-                            ->imageEditor()
-                            ->imageAspectRatio('16:10')
-                            ->automaticallyCropImagesToAspectRatio()
-                            ->rules(['dimensions:min_width=1200,min_height=750'])
-                            ->helperText('Rasio 16:10, minimal 1200x750 px. WebP/JPEG/PNG, maksimal 4 MB.'),
+                        FormFields::imageUpload('image_path', 'Foto', 'media', '16:10', 1200, 750, directory: 'services'),
                         TextInput::make('image_alt')
                             ->label('Alt text foto')
                             ->maxLength(160)
-                            ->rules(['required_with:image_path'])
+                            ->requiredWith('image_path')
                             ->helperText('Wajib jika foto diunggah. Jelaskan isi foto, jangan mengulang nama layanan.'),
                     ])
                     ->columns(2)
@@ -80,13 +57,7 @@ class ServiceForm
 
                 Section::make('Status')
                     ->schema([
-                        TextInput::make('sort_order')
-                            ->label('Urutan')
-                            ->numeric()
-                            ->integer()
-                            ->minValue(0)
-                            ->default(0)
-                            ->required(),
+                        FormFields::sortOrder(),
                         Toggle::make('is_active')
                             ->label('Aktif')
                             ->default(true)

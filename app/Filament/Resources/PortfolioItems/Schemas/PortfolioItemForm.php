@@ -2,15 +2,13 @@
 
 namespace App\Filament\Resources\PortfolioItems\Schemas;
 
+use App\Filament\Support\FormFields;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class PortfolioItemForm
 {
@@ -26,19 +24,9 @@ class PortfolioItemForm
                             ->required()
                             ->maxLength(160)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(function (string $operation, ?string $state, Set $set): void {
-                                if ($operation === 'create') {
-                                    $set('slug', Str::slug((string) $state));
-                                }
-                            })
+                            ->afterStateUpdated(FormFields::autoSlug())
                             ->helperText('Contoh: Gathering Tahunan Perusahaan.'),
-                        TextInput::make('slug')
-                            ->label('Slug URL')
-                            ->required()
-                            ->maxLength(180)
-                            ->alphaDash()
-                            ->unique(ignoreRecord: true)
-                            ->helperText('Dipakai di /portofolio/{slug}. Ubah hanya jika perlu.'),
+                        FormFields::slug(180, 'Dipakai di /portofolio/{slug}. Ubah hanya jika perlu.'),
                         TextInput::make('client_name')
                             ->label('Nama klien')
                             ->maxLength(160)
@@ -60,19 +48,7 @@ class PortfolioItemForm
 
                 Section::make('Media dan cerita')
                     ->schema([
-                        FileUpload::make('image')
-                            ->label('Foto utama')
-                            ->image()
-                            ->disk('media')
-                            ->directory('portfolio')
-                            ->visibility('public')
-                            ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
-                            ->maxSize(4096)
-                            ->imageEditor()
-                            ->imageAspectRatio('16:9')
-                            ->automaticallyCropImagesToAspectRatio()
-                            ->rules(['dimensions:min_width=1200,min_height=675'])
-                            ->helperText('Rasio 16:9, minimal 1200x675 px, maksimal 4 MB. Jangan pakai foto tanpa izin klien.'),
+                        FormFields::imageUpload('image', 'Foto utama', 'media', '16:9', 1200, 675, directory: 'portfolio', note: 'Jangan pakai foto tanpa izin klien.'),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->rows(4)
@@ -92,14 +68,7 @@ class PortfolioItemForm
                             ->label('Tampilkan di situs')
                             ->default(false)
                             ->helperText('Biarkan nonaktif sampai foto dan izin klien siap.'),
-                        TextInput::make('sort_order')
-                            ->label('Urutan')
-                            ->numeric()
-                            ->integer()
-                            ->minValue(0)
-                            ->default(0)
-                            ->required()
-                            ->helperText('Angka lebih kecil tampil lebih dulu.'),
+                        FormFields::sortOrder('Angka lebih kecil tampil lebih dulu.'),
                     ])
                     ->columns(3)
                     ->columnSpanFull(),

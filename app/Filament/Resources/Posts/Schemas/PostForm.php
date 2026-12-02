@@ -2,15 +2,14 @@
 
 namespace App\Filament\Resources\Posts\Schemas;
 
+use App\Filament\Support\FormFields;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class PostForm
 {
@@ -25,18 +24,8 @@ class PostForm
                             ->required()
                             ->maxLength(180)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(function (string $operation, ?string $state, Set $set): void {
-                                if ($operation === 'create') {
-                                    $set('slug', Str::slug((string) $state));
-                                }
-                            }),
-                        TextInput::make('slug')
-                            ->label('Slug URL')
-                            ->required()
-                            ->maxLength(200)
-                            ->alphaDash()
-                            ->unique(ignoreRecord: true)
-                            ->helperText('Dipakai di /artikel/{slug}.'),
+                            ->afterStateUpdated(FormFields::autoSlug()),
+                        FormFields::slug(200, 'Dipakai di /artikel/{slug}.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),
@@ -49,24 +38,18 @@ class PostForm
                             ->maxLength(300)
                             ->columnSpanFull()
                             ->helperText('Tampil di daftar artikel dan hasil pencarian.'),
-                        Textarea::make('body')
+                        MarkdownEditor::make('body')
                             ->label('Isi artikel')
-                            ->rows(10)
+                            ->toolbarButtons([
+                                ['bold', 'italic', 'link'],
+                                ['heading'],
+                                ['bulletList', 'orderedList', 'blockquote'],
+                                ['undo', 'redo'],
+                            ])
+                            ->minHeight('18rem')
                             ->columnSpanFull()
-                            ->helperText('Pisahkan paragraf dengan satu baris kosong. Jangan mengarang data atau kutipan.'),
-                        FileUpload::make('cover_image')
-                            ->label('Gambar sampul')
-                            ->image()
-                            ->disk('media')
-                            ->directory('posts')
-                            ->visibility('public')
-                            ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
-                            ->maxSize(4096)
-                            ->imageEditor()
-                            ->imageAspectRatio('16:9')
-                            ->automaticallyCropImagesToAspectRatio()
-                            ->rules(['dimensions:min_width=1200,min_height=675'])
-                            ->helperText('Rasio 16:9, minimal 1200x675 px, maksimal 4 MB.'),
+                            ->helperText('Mendukung subjudul (## Judul), daftar, tautan, dan huruf tebal. HTML mentah dibuang. Jangan mengarang data atau kutipan.'),
+                        FormFields::imageUpload('cover_image', 'Gambar sampul', 'media', '16:9', 1200, 675, directory: 'posts'),
                     ])
                     ->columnSpanFull(),
 
@@ -78,7 +61,7 @@ class PostForm
                             ->displayFormat('d M Y H:i')
                             ->seconds(false)
                             ->placeholder('Pilih tanggal dan jam')
-                            ->helperText('Artikel baru tampil setelah tanggal ini lewat.'),
+                            ->helperText('Artikel tampil setelah tanggal ini lewat. Kosongkan untuk memakai waktu saat artikel diterbitkan.'),
                         Toggle::make('is_published')
                             ->label('Terbitkan')
                             ->default(false)

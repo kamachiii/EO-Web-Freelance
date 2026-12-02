@@ -2,11 +2,11 @@
 
 namespace App\Filament\Resources\SeasonalSegments\Tables;
 
+use App\Filament\Support\ResourceTable;
 use App\Filament\Support\SeasonalConflict;
 use App\Models\SeasonalSegment;
 use Filament\Actions\Action;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
 use Filament\Support\Enums\Width;
@@ -93,12 +93,9 @@ class SeasonalSegmentsTable
                     ->modal()
                     ->modalWidth(Width::FiveExtraLarge)
                     ->after(fn (SeasonalSegment $record) => SeasonalConflict::notify($record)),
+                DeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
+            ->toolbarActions(ResourceTable::toolbarActions())
             ->emptyStateHeading('Belum ada musim')
             ->emptyStateDescription('Tambahkan musim pertama, lalu atur rentang tanggalnya lewat kalender.')
             ->emptyStateIcon(Heroicon::OutlinedCalendarDays);

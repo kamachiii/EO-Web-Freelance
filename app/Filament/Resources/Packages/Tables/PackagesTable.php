@@ -2,11 +2,8 @@
 
 namespace App\Filament\Resources\Packages\Tables;
 
+use App\Filament\Support\ResourceTable;
 use App\Models\Package;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -56,16 +53,8 @@ class PackagesTable
                     ->falseLabel('Disembunyikan'),
             ])
             ->recordUrl(null)
-            ->recordActions([
-                EditAction::make()
-                    ->modal()
-                    ->modalWidth(Width::FiveExtraLarge),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
+            ->recordActions(ResourceTable::recordActions())
+            ->toolbarActions(ResourceTable::toolbarActions())
             ->emptyStateHeading('Belum ada paket')
             ->emptyStateDescription('Susun paket setelah ruang lingkup dan harga disepakati bersama klien.')
             ->emptyStateIcon(Heroicon::OutlinedCube);

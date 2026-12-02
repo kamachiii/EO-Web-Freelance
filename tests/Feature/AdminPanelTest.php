@@ -41,6 +41,15 @@ class AdminPanelTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
     }
 
+    public function test_a_non_admin_user_cannot_open_the_panel(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => false]));
+
+        foreach (['/admin', '/admin/inquiries', '/admin/services', '/admin/profile'] as $path) {
+            $this->get($path)->assertForbidden();
+        }
+    }
+
     public function test_login_page_is_not_indexed(): void
     {
         $response = $this->get('/admin/login');

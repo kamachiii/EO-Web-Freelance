@@ -39,7 +39,7 @@ final class InquiryCsv
             yield [
                 $inquiry->getKey(),
                 self::safe($inquiry->name),
-                self::safe($inquiry->whatsapp),
+                self::phone($inquiry->whatsapp),
                 self::safe($inquiry->email),
                 self::safe($inquiry->service?->name),
                 self::safe($inquiry->message),
@@ -47,6 +47,19 @@ final class InquiryCsv
                 $inquiry->created_at?->format('Y-m-d H:i:s'),
             ];
         }
+    }
+
+    /**
+     * Nomor WhatsApp ditulis dalam format wa.me (62812...), hanya angka.
+     * Nomor berawalan "+" tidak bisa diberi apostrof tanpa merusak angkanya
+     * di spreadsheet, dan deretan angka murni tidak bisa dibaca sebagai formula.
+     * Isian yang tidak berisi angka tetap lewat sanitasi biasa.
+     */
+    private static function phone(?string $value): string
+    {
+        $number = PhoneNumber::forWhatsApp($value);
+
+        return $number !== '' ? $number : self::safe($value);
     }
 
     /**

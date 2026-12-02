@@ -26,6 +26,10 @@ class ListInquiries extends ListRecords
                 ->label('Ekspor CSV')
                 ->icon(Heroicon::OutlinedArrowDownTray)
                 ->color('gray')
+                ->requiresConfirmation()
+                ->modalHeading('Ekspor semua inquiry?')
+                ->modalDescription('File berisi nama, nomor WhatsApp, email, dan pesan semua pengirim. Simpan seperlunya dan jangan bagikan tanpa kebutuhan.')
+                ->modalSubmitActionLabel('Ekspor CSV')
                 ->disabled(fn (): bool => ! Inquiry::query()->exists())
                 ->action(function (): StreamedResponse {
                     $inquiries = Inquiry::query()

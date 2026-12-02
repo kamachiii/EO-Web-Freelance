@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SeasonalSegments\Schemas;
 
+use App\Filament\Support\FormFields;
 use App\Models\Service;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
@@ -63,14 +64,7 @@ class SeasonalSegmentForm
                             ->label('Label periode')
                             ->maxLength(120)
                             ->helperText('Kosongkan untuk memakai rentang tanggal otomatis, misalnya "08 Feb 2027 – 09 Mar 2027".'),
-                        TextInput::make('sort_order')
-                            ->label('Urutan')
-                            ->numeric()
-                            ->integer()
-                            ->minValue(0)
-                            ->default(0)
-                            ->required()
-                            ->helperText('Musim dengan urutan lebih kecil tampil lebih dulu di tabel.'),
+                        FormFields::sortOrder('Musim dengan urutan lebih kecil tampil lebih dulu di tabel.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),

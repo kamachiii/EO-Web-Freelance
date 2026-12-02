@@ -3,14 +3,19 @@
 namespace App\Filament\Resources\Inquiries\Tables;
 
 use App\Models\Inquiry;
+use App\Support\WhatsApp;
+use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
 class InquiriesTable
@@ -31,7 +36,7 @@ class InquiriesTable
                     ->width('210px'),
                 TextColumn::make('service.name')
                     ->label('Layanan')
-                    ->placeholder('—')
+                    ->placeholder('-')
                     ->limit(20)
                     ->grow(false)
                     ->width('140px'),
@@ -63,12 +68,26 @@ class InquiriesTable
                 ViewAction::make()
                     ->iconButton()
                     ->tooltip('Lihat'),
+                Action::make('whatsapp')
+                    ->label('Hubungi via WhatsApp')
+                    ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+                    ->iconButton()
+                    ->tooltip('Hubungi via WhatsApp')
+                    ->url(fn (Inquiry $record): string => WhatsApp::linkTo(
+                        $record->whatsapp,
+                        'Halo '.$record->name.', kami dari MR Global Events & Solutions menanggapi pesan Anda di website.',
+                    ), shouldOpenInNewTab: true),
                 DeleteAction::make()
                     ->iconButton()
                     ->tooltip('Hapus'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('markContacted')
+                        ->label('Tandai sudah dihubungi')
+                        ->icon(Heroicon::OutlinedCheckCircle)
+                        ->action(fn (Collection $records) => $records->each->update(['status' => Inquiry::STATUS_CONTACTED]))
+                        ->deselectRecordsAfterCompletion(),
                     DeleteBulkAction::make(),
                 ]),
             ])

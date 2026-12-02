@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Testimonials\Schemas;
 
+use App\Filament\Support\FormFields;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -42,11 +43,11 @@ class TestimonialForm
                         Select::make('rating')
                             ->label('Penilaian')
                             ->options([
-                                5 => '5 — Sangat puas',
-                                4 => '4 — Puas',
-                                3 => '3 — Cukup',
-                                2 => '2 — Kurang',
-                                1 => '1 — Tidak puas',
+                                5 => '5 - Sangat puas',
+                                4 => '4 - Puas',
+                                3 => '3 - Cukup',
+                                2 => '2 - Kurang',
+                                1 => '1 - Tidak puas',
                             ])
                             ->placeholder('Belum dinilai')
                             ->helperText('Kosongkan jika klien tidak memberi penilaian.'),
@@ -63,13 +64,7 @@ class TestimonialForm
                             ->label('Tampilkan di situs')
                             ->default(false)
                             ->helperText('Aktifkan hanya setelah klien menyetujui teks dan namanya.'),
-                        TextInput::make('sort_order')
-                            ->label('Urutan')
-                            ->numeric()
-                            ->integer()
-                            ->minValue(0)
-                            ->default(0)
-                            ->required(),
+                        FormFields::sortOrder(),
                     ])
                     ->columns(3)
                     ->columnSpanFull(),

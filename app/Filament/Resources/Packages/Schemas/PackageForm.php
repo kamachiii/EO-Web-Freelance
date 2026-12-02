@@ -2,14 +2,13 @@
 
 namespace App\Filament\Resources\Packages\Schemas;
 
+use App\Filament\Support\FormFields;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class PackageForm
 {
@@ -24,18 +23,8 @@ class PackageForm
                             ->required()
                             ->maxLength(120)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(function (string $operation, ?string $state, Set $set): void {
-                                if ($operation === 'create') {
-                                    $set('slug', Str::slug((string) $state));
-                                }
-                            }),
-                        TextInput::make('slug')
-                            ->label('Slug URL')
-                            ->required()
-                            ->maxLength(160)
-                            ->alphaDash()
-                            ->unique(ignoreRecord: true)
-                            ->helperText('Dipakai di /paket/{slug}.'),
+                            ->afterStateUpdated(FormFields::autoSlug()),
+                        FormFields::slug(160, 'Dipakai di /paket/{slug}.'),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->rows(3)
@@ -68,13 +57,7 @@ class PackageForm
                             ->label('Tampilkan di situs')
                             ->default(false)
                             ->helperText('Paket nonaktif tetap tersimpan tapi tidak tampil di situs.'),
-                        TextInput::make('sort_order')
-                            ->label('Urutan')
-                            ->numeric()
-                            ->integer()
-                            ->minValue(0)
-                            ->default(0)
-                            ->required(),
+                        FormFields::sortOrder(),
                     ])
                     ->columns(3)
                     ->columnSpanFull(),

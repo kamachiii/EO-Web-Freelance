@@ -2,11 +2,8 @@
 
 namespace App\Filament\Resources\Testimonials\Tables;
 
+use App\Filament\Support\ResourceTable;
 use App\Models\Testimonial;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -31,8 +28,8 @@ class TestimonialsTable
                     ->visibleFrom('lg'),
                 TextColumn::make('rating')
                     ->label('Nilai')
-                    ->placeholder('—')
-                    ->formatStateUsing(fn (?int $state): string => $state ? $state.'/5' : '—')
+                    ->placeholder('-')
+                    ->formatStateUsing(fn (?int $state): string => $state ? $state.'/5' : '-')
                     ->badge()
                     ->color(fn (?int $state): string => match (true) {
                         $state === null => 'gray',
@@ -62,16 +59,8 @@ class TestimonialsTable
                     ->falseLabel('Disembunyikan'),
             ])
             ->recordUrl(null)
-            ->recordActions([
-                EditAction::make()
-                    ->modal()
-                    ->modalWidth(Width::FiveExtraLarge),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
+            ->recordActions(ResourceTable::recordActions())
+            ->toolbarActions(ResourceTable::toolbarActions())
             ->emptyStateHeading('Belum ada testimoni')
             ->emptyStateDescription('Tambahkan kutipan asli dari klien setelah mereka menyetujui namanya tampil.')
             ->emptyStateIcon(Heroicon::OutlinedChatBubbleLeftRight);

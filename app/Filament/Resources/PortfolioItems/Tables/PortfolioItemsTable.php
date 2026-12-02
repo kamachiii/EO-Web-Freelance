@@ -2,11 +2,8 @@
 
 namespace App\Filament\Resources\PortfolioItems\Tables;
 
+use App\Filament\Support\ResourceTable;
 use App\Models\PortfolioItem;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -65,16 +62,8 @@ class PortfolioItemsTable
                     ->falseLabel('Disembunyikan'),
             ])
             ->recordUrl(null)
-            ->recordActions([
-                EditAction::make()
-                    ->modal()
-                    ->modalWidth(Width::FiveExtraLarge),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
+            ->recordActions(ResourceTable::recordActions())
+            ->toolbarActions(ResourceTable::toolbarActions())
             ->emptyStateHeading('Belum ada portofolio')
             ->emptyStateDescription('Tambahkan event pertama setelah foto dan izin klien tersedia.')
             ->emptyStateIcon(Heroicon::OutlinedSquares2x2);

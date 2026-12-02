@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Inquiries\Schemas;
 
 use App\Models\Inquiry;
+use App\Support\WhatsApp;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -19,20 +20,22 @@ class InquiryInfolist
                             ->label('Nama'),
                         TextEntry::make('whatsapp')
                             ->label('WhatsApp')
+                            ->url(fn (Inquiry $record): string => WhatsApp::linkTo($record->whatsapp), shouldOpenInNewTab: true)
                             ->copyable(),
                         TextEntry::make('email')
                             ->label('Email')
-                            ->placeholder('—')
+                            ->placeholder('Tidak diisi')
                             ->copyable(),
                         TextEntry::make('service.name')
                             ->label('Layanan')
-                            ->placeholder('—'),
+                            ->placeholder('Tidak dipilih'),
                     ])
                     ->columns(2),
                 Section::make('Pesan')
                     ->schema([
                         TextEntry::make('message')
                             ->label('Isi pesan')
+                            ->extraAttributes(['class' => 'whitespace-pre-line'])
                             ->columnSpanFull(),
                     ]),
                 Section::make('Tindak lanjut')
