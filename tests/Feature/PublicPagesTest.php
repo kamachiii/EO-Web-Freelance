@@ -232,6 +232,8 @@ class PublicPagesTest extends TestCase
             'sort_order' => 0,
         ]);
 
+        config(['site.features.testimonials' => false]);
+
         $this->get('/')->assertDontSee('Kutipan asli klien.');
 
         config(['site.features.testimonials' => true]);

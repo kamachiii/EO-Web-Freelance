@@ -3,6 +3,7 @@
 
 @php
     $footerMenu = PublicNavigation::footer();
+    $socialLinks = \App\Models\SocialLink::query()->active()->get();
 @endphp
 
 {{--
@@ -69,6 +70,24 @@
                         <dt class="text-small text-mist">Basecamp</dt>
                         <dd class="flex min-h-11 items-center text-body text-white">{{ config('site.basecamp') }}</dd>
                     </div>
+
+                    @if ($socialLinks->isNotEmpty())
+                        <div class="grid gap-1 py-3 sm:grid-cols-[5rem_1fr] sm:items-center sm:gap-3 lg:py-4">
+                            <dt class="text-small text-mist">Ikuti kami</dt>
+                            <dd>
+                                <ul class="flex flex-wrap gap-x-5">
+                                    @foreach ($socialLinks as $link)
+                                        <li>
+                                            <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer"
+                                               class="inline-flex min-h-11 items-center text-body font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors duration-150 hover:decoration-white">
+                                                {{ $link->platformLabel() }} <span class="sr-only"> (buka di tab baru)</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </dd>
+                        </div>
+                    @endif
                 </dl>
             </div>
 

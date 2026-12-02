@@ -21,6 +21,13 @@
         ],
     ];
 
+    // Akun sosial media resmi yang diisi admin; tanpa baris aktif, sameAs tidak dikirim.
+    $sameAs = \App\Models\SocialLink::query()->active()->pluck('url')->all();
+
+    if ($sameAs !== []) {
+        $organization['sameAs'] = $sameAs;
+    }
+
     if (config('site.features.schema_email', true)) {
         $organization['email'] = config('site.email');
     }

@@ -59,10 +59,13 @@ retensi data pengunjung di sisi situs.
 
 - Teks situs berasal dari klien; jangan mengarang testimoni, harga, nama klien,
   atau angka.
-- Section yang datanya belum ada disembunyikan lewat flag di `config/site.php`
-  (`testimonials`, `portfolio`, `packages`, `blog`, `map`, `social_media`).
-- Halaman publik portofolio, artikel, dan paket hanya aktif jika flag menyala
-  **dan** ada konten aktif. Tautan navigasi mengikuti kondisi yang sama.
+- Testimoni, portofolio, paket, dan artikel diisi admin dari panel. Section dan
+  menunya muncul otomatis begitu ada isi yang aktif, dan tersembunyi selama
+  kosong. Flag di `config/site.php` (`features`) hanya tombol darurat untuk
+  mematikan satu fitur; `map` tetap mati sampai alamat basecamp ada.
+- Akun sosial media diisi admin di menu **Sosial media**. Baris yang aktif tampil
+  di footer dan dikirim sebagai `sameAs` di structured data; tanpa baris, tidak
+  ada yang tampil.
 - Musim berjalan diatur dari **Kalender Musiman** di panel. Hanya satu musim
   aktif yang tampil; prioritas tertinggi menang. Pratinjau admin memakai
   `/?preview={id}` dan diberi `noindex`.

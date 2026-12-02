@@ -199,15 +199,16 @@ return [
         ],
     ],
 
-    // Section yang isinya belum ada dari klien disembunyikan sampai datanya masuk.
+    // Halaman dan section konten tampil otomatis begitu admin menambah dan
+    // mengaktifkan isinya; tanpa isi aktif, menu dan halamannya tersembunyi.
+    // Flag ini hanya tombol darurat untuk mematikannya.
     'features' => [
-        'testimonials' => false,
-        'portfolio' => false,
-        'packages' => false,
-        'blog' => false,
+        'testimonials' => true,
+        'portfolio' => true,
+        'packages' => true,
+        'blog' => true,
         'seasonal_spotlight' => true,
         'map' => false,          // alamat lengkap basecamp belum ada
-        'social_media' => false, // Instagram dan sosmed lain belum ada
         'schema_email' => true,  // email sudah dikonfirmasi klien
     ],
 ];
