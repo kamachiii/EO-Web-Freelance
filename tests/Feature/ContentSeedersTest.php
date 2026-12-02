@@ -120,7 +120,14 @@ class ContentSeedersTest extends TestCase
 
     public function test_site_copy_matches_the_official_text_in_content_md(): void
     {
-        $content = (string) file_get_contents(base_path('docs/CONTENT.md'));
+        $path = base_path('docs/CONTENT.md');
+
+        // Folder docs tidak dilacak git, jadi di clone bersih (atau CI) tesnya dilewati.
+        if (! is_file($path)) {
+            $this->markTestSkipped('docs/CONTENT.md tidak ada di checkout ini.');
+        }
+
+        $content = (string) file_get_contents($path);
         $site = config('site');
 
         $official = [
