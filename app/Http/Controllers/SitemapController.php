@@ -19,7 +19,7 @@ use Illuminate\Support\Carbon;
 class SitemapController extends Controller
 {
     /**
-     * Sitemap XML untuk halaman pengunjung (docs/AGENTS.md bagian 10).
+     * Sitemap XML untuk halaman pengunjung.
      * Halaman noindex seperti Penanganan Data sengaja tidak dimasukkan.
      */
     public function __invoke(): Response

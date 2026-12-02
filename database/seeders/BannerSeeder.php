@@ -9,8 +9,8 @@ class BannerSeeder extends Seeder
 {
     /**
      * Satu banner aktif untuk peluncuran. Foto hero belum ada dari klien,
-     * jadi kolom gambar dibiarkan kosong dan beranda menampilkan panel logo
-     * (docs/DESIGN.md bagian 8). Hanya membuat banner yang belum ada, supaya
+     * jadi kolom gambar dibiarkan kosong dan beranda menampilkan panel logo.
+     * Hanya membuat banner yang belum ada, supaya
      * foto dan teks yang sudah diganti klien di admin tidak ditimpa.
      */
     public function run(): void

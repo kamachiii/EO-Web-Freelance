@@ -165,7 +165,7 @@ class SeasonalSegment extends Model
 
     /**
      * Deskripsi band sorotan. Hanya memakai kolom publik; catatan internal
-     * tidak pernah menjadi fallback (docs/AGENTS.md bagian 8).
+     * tidak pernah menjadi fallback.
      */
     public function spotlightDescription(): ?string
     {

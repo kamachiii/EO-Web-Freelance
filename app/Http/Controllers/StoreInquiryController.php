@@ -25,8 +25,7 @@ class StoreInquiryController extends Controller
     /**
      * Simpan permintaan dari form Kontak, lalu tampilkan konfirmasi berisi
      * tombol WhatsApp dengan pesan yang sudah terisi. Inquiry disimpan lebih
-     * dulu supaya percakapan yang gagal dibuka tidak menghilangkan data
-     * (docs/AGENTS.md bagian 11).
+     * dulu supaya percakapan yang gagal dibuka tidak menghilangkan data.
      *
      * Redirect langsung ke wa.me tidak dipakai karena kebijakan CSP
      * `form-action` memblokir perpindahan dari submit form ke domain lain.

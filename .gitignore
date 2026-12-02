@@ -41,6 +41,3 @@ Homestead.yaml
 Thumbs.db
 
 /public/css/filament
-
-# Dokumen kerja lokal; tidak ikut repository.
-/docs/

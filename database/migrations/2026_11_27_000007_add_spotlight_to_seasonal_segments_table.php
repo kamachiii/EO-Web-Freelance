@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Konten sorotan musim untuk beranda publik (docs/SEASONAL.md bagian 8).
+     * Konten sorotan musim untuk beranda publik.
      */
     public function up(): void
     {

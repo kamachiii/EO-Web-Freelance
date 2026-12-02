@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class SupportingServiceSeeder extends Seeder
 {
     /**
-     * Kategori add-on dan itemnya diambil dari docs/CONTENT.md
+     * Kategori add-on dan itemnya diambil dari teks klien
      * (bagian "Add-on dan layanan pendukung acara"). Baris yang sudah ada
      * tidak ditimpa saat seeder dijalankan ulang.
      */

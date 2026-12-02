@@ -1,9 +1,9 @@
 <?php
 
 /*
- * Data situs yang jarang berubah (docs/AGENTS.md bagian 5).
- * Teks diambil dari docs/CONTENT.md. Jangan menambah klaim, angka, nama klien,
- * testimoni, atau sertifikasi yang tidak ada di sana (docs/AGENTS.md bagian 8).
+ * Data situs yang jarang berubah.
+ * Teks berasal dari klien. Jangan menambah klaim, angka, nama klien,
+ * testimoni, atau sertifikasi yang tidak berasal dari klien.
  * Konten yang akan dikelola klien (layanan, segmen, banner) tersimpan di database.
  */
 return [
@@ -20,7 +20,7 @@ return [
         'default_message' => 'Halo, saya ingin berkonsultasi mengenai acara yang saya rencanakan.',
     ],
 
-    // Email sudah dikonfirmasi klien (docs/CONTENT.md bagian kontak).
+    // Email sudah dikonfirmasi klien.
     'email' => 'mrayaglobal@gmail.com',
 
     // Basecamp di Bogor; alamat lengkap belum ada dari klien.
@@ -55,7 +55,7 @@ return [
     ],
 
     /*
-     * Foto stok sementara sampai foto klien tersedia (docs/IMAGE-CREDITS.md).
+     * Foto stok sementara sampai foto klien tersedia.
      * Banner di database tetap menang atas nilai ini, sehingga klien bisa
      * mengganti foto hero dari dashboard di Fase 3.
      */
@@ -116,7 +116,7 @@ return [
     'about' => [
         // Intro memakai "Mitra Raya Global Events & Solutions" tanpa "PT".
         // Frasa "di bawah naungan PT Mitra Raya Global" tidak dipakai sampai
-        // klien mengonfirmasi badan hukum (docs/CONTENT.md, catatan Tentang Kami).
+        // klien mengonfirmasi badan hukum.
         'intro' => [
             'Mitra Raya Global Events & Solutions hadir sebagai perusahaan event organizer (full-service) terpercaya yang siap menangani berbagai kebutuhan acara Anda: mulai dari corporate gathering, outbound, team building, hingga MICE berskala nasional.',
             'Kami percaya bahwa sebuah acara yang sukses tidak hanya diukur dari kemeriahannya di atas kertas, melainkan dari kejujuran, transparansi, dan eksekusi yang bisa diandalkan. Lebih dari sekadar menyelenggarakan acara, kami berkomitmen untuk menghadirkan pengalaman berkesan yang tertata, aman, dan sesuai tujuan Anda.',
@@ -156,7 +156,7 @@ return [
         ],
     ],
 
-    // Judul dan deskripsi meta tiap halaman (docs/AGENTS.md bagian 10).
+    // Judul dan deskripsi meta tiap halaman.
     'seo' => [
         'home' => [
             'title' => 'MR Global Events & Solutions | Outbound & Team Building Bogor',

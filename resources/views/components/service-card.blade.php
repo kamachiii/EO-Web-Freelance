@@ -10,7 +10,7 @@
     $number = $position ? str_pad((string) $position, 2, '0', STR_PAD_LEFT) : null;
 @endphp
 
-{{-- Teaser layanan berfoto untuk "Layanan lainnya" (docs/DESIGN.md bagian 6). --}}
+{{-- Teaser layanan berfoto untuk "Layanan lainnya". --}}
 <article class="group relative">
     <a href="{{ route('services.show', $service) }}" class="block">
         @if ($imageUrl)

@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Font lokal: cukup bobot yang dipakai (docs/DESIGN.md bagian 4). */
+/* Font lokal: cukup bobot yang dipakai. */
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-500.css';
 @import '@fontsource/inter/latin-600.css';
@@ -11,7 +11,7 @@
 @config '../../tailwind.config.js';
 
 /*
- * Gerak (docs/DESIGN.md bagian 8). Dua peran:
+ * Gerak. Dua peran:
  * 1. hero-rise: urutan baca hero saat halaman dibuka (fade dan geser).
  * 2. hero-slide: hanya geser, tanpa opacity, untuk elemen LCP (H1 cover dan
  *    beranda). Elemen yang mulai dari opacity 0 baru dihitung sebagai LCP
@@ -52,7 +52,7 @@
     }
 
     /* Fokus keyboard: cincin 3 px navy dengan jarak 2 px; putih di atas latar navy
-       lewat kelas .focus-light (docs/DESIGN.md bagian 9). */
+       lewat kelas .focus-light. */
     :focus-visible {
         @apply outline-[3px] outline-offset-2 outline-navy;
     }
@@ -84,7 +84,7 @@
         color: #14305b;
     }
 
-    /* Hormati prefers-reduced-motion (docs/DESIGN.md bagian 8). */
+    /* Hormati prefers-reduced-motion. */
     @media (prefers-reduced-motion: reduce) {
         *,
         ::before,

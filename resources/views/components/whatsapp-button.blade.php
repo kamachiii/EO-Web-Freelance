@@ -2,7 +2,7 @@
 
 {{--
     Tombol WhatsApp mengambang: lingkaran signal 56 px, ikon navy, kanan bawah,
-    tampil di semua halaman (docs/DESIGN.md bagian 7).
+    tampil di semua halaman.
     Fokus memakai dua warna supaya terlihat di atas latar terang maupun navy.
 --}}
 <a href="{{ WhatsApp::link() }}"

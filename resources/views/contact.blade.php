@@ -7,7 +7,7 @@
     $fieldBorder = 'border-navy/60';
     $fieldError = 'border-navy ring-2 ring-navy/30';
 
-    // Hanya fakta yang sudah ada di docs/CONTENT.md dan config/site.php.
+    // Hanya fakta yang sudah ada di teks klien dan config/site.php.
     $faqs = [
         [
             'question' => 'Apakah konsultasi dikenakan biaya?',
@@ -77,7 +77,7 @@
 
     <x-section tone="mist" aria-label="Formulir dan informasi kontak">
         <x-container class="grid gap-12 lg:grid-cols-12 lg:gap-10">
-            {{-- Info kontak: tampil setelah form di mobile (docs/DESIGN.md bagian 6). --}}
+            {{-- Info kontak: tampil setelah form di mobile. --}}
             <div class="order-2 border-t-2 border-navy pt-6 lg:order-1 lg:col-span-4" data-reveal>
                 <h2 class="font-display text-chapter font-bold tracking-heading text-navy">Hubungi kami</h2>
                 <p class="mt-3 max-w-sm text-body text-charcoal">
@@ -240,7 +240,7 @@
                                 @endif
                             </div>
 
-                            {{-- Honeypot: disembunyikan dari pengunjung, diisi bot (docs/AGENTS.md bagian 11). --}}
+                            {{-- Honeypot: disembunyikan dari pengunjung, diisi bot. --}}
                             <div class="hidden" aria-hidden="true">
                                 <label for="website">Website</label>
                                 <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">

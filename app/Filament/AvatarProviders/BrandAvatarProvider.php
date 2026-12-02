@@ -10,7 +10,7 @@ class BrandAvatarProvider implements AvatarProvider
 {
     /**
      * Avatar bawaan berupa SVG lokal, bukan layanan pihak ketiga.
-     * Warna mengikuti docs/DESIGN.md: navy, mist, dan aksen signal.
+     * Warna mengikuti palet situs: navy, mist, dan aksen signal.
      */
     public function get(Model $record): string
     {

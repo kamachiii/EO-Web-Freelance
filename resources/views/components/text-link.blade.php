@@ -3,7 +3,7 @@
     'arrow' => false,
 ])
 
-{{-- Tautan teks: navy, digarisbawahi (docs/DESIGN.md bagian 7). --}}
+{{-- Tautan teks: navy, digarisbawahi. --}}
 <a {{ $attributes->merge(['class' => 'inline-flex min-h-11 items-center gap-2 text-body font-semibold text-navy underline underline-offset-4 transition-colors duration-150 hover:decoration-2']) }}
    href="{{ $href }}">
     {{ $slot }}

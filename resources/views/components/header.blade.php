@@ -7,7 +7,7 @@
 
 {{--
     Header sticky: putih, border bawah. Padding menyusut dan bayangan muncul
-    saat halaman digulir (docs/DESIGN.md bagian 6). Menu mobile memakai
+    saat halaman digulir. Menu mobile memakai
     <details> supaya tetap bisa dibuka tanpa JavaScript.
 --}}
 <header class="site-header sticky top-0 z-40 border-b border-line bg-white transition-shadow duration-300 ease-editorial">

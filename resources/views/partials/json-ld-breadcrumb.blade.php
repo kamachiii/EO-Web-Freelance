@@ -1,5 +1,5 @@
 @php
-    // BreadcrumbList hanya berisi halaman yang benar-benar ada (docs/AGENTS.md bagian 10).
+    // BreadcrumbList hanya berisi halaman yang benar-benar ada.
     $breadcrumbList = [
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',

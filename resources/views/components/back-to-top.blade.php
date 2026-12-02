@@ -1,7 +1,7 @@
 {{--
     Tombol kembali ke atas: lingkaran putih 48 px, kanan bawah.
     Muncul setelah 400 px; di mobile berada di atas tombol WhatsApp.
-    (docs/DESIGN.md bagian 6)
+
 --}}
 <a href="#top"
    aria-label="Kembali ke atas"

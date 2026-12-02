@@ -11,7 +11,7 @@ use Throwable;
 
 /**
  * Permintaan dari form Kontak. Hanya disimpan seperlunya dan tidak pernah
- * ditampilkan ke publik (docs/AGENTS.md bagian 11).
+ * ditampilkan ke publik.
  */
 #[Fillable(['name', 'whatsapp', 'email', 'service_id', 'message', 'status'])]
 class Inquiry extends Model

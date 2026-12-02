@@ -9,7 +9,7 @@ use App\Models\Post;
 /**
  * Menentukan tautan publik yang layak ditampilkan. Fitur hanya muncul jika
  * flag di config aktif dan datanya benar-benar ada, sehingga tidak ada tautan
- * ke halaman kosong (docs/AGENTS.md bagian 8).
+ * ke halaman kosong.
  */
 final class PublicNavigation
 {

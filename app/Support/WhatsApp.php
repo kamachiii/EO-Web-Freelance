@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * Satu-satunya tempat menyusun link WhatsApp (docs/AGENTS.md bagian 5).
+ * Satu-satunya tempat menyusun link WhatsApp.
  */
 final class WhatsApp
 {

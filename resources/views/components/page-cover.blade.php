@@ -8,7 +8,7 @@
 ])
 
 @php
-    // Konten cover diletakkan vertikal tengah (docs/DESIGN.md bagian 6).
+    // Konten cover diletakkan vertikal tengah.
     $sectionClass = 'page-cover flex min-h-[calc(100svh_-_4.8125rem)] flex-col bg-white sm:min-h-[calc(100svh_-_5.3125rem)]';
 @endphp
 

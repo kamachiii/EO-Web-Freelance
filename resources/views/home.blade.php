@@ -54,7 +54,7 @@
                 </div>
             </div>
 
-            {{-- Foto stok sementara: Pexels. Kredit lengkap di docs/IMAGE-CREDITS.md. --}}
+            {{-- Foto stok sementara dari Pexels; kreditnya dicatat internal, tidak ditampilkan. --}}
             <figure class="lg:col-span-6">
                 <div class="overflow-hidden bg-mist">
                     <picture>

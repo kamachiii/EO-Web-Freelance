@@ -20,7 +20,7 @@ document.querySelectorAll('[data-mobile-menu]').forEach((menu) => {
 });
 
 /*
- * Reveal section sekali saat masuk viewport (docs/DESIGN.md bagian 8).
+ * Reveal section sekali saat masuk viewport.
  * Tanpa IntersectionObserver, semua konten langsung terlihat.
  */
 const revealItems = document.querySelectorAll('[data-reveal]');
@@ -61,7 +61,7 @@ if (revealItems.length > 0) {
 }
 
 /*
- * State scroll untuk header sticky dan tombol WhatsApp (docs/DESIGN.md bagian 8).
+ * State scroll untuk header sticky dan tombol WhatsApp.
  * Satu listener pasif + requestAnimationFrame, bukan listener Alpine per event.
  */
 const root = document.documentElement;

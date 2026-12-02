@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 class ServiceSeeder extends Seeder
 {
     /**
-     * Nama, slug, dan deskripsi diambil dari docs/CONTENT.md
+     * Nama, slug, dan deskripsi diambil dari teks klien
      * (excerpt = ringkasan untuk kartu, description = deskripsi klien).
      * Layanan yang sudah ada dibiarkan, jadi perubahan klien di admin
      * (teks, urutan, nonaktif) tidak ditimpa saat seeder dijalankan ulang.

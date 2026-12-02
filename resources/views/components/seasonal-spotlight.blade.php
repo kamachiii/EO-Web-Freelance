@@ -5,7 +5,7 @@
     'services',
 ])
 
-{{-- Band sorotan musim (docs/SEASONAL.md bagian 6.3): hanya muncul saat ada kampanye aktif. --}}
+{{-- Band sorotan musim: hanya muncul saat ada kampanye aktif. --}}
 <section id="sorotan-musim"
          aria-labelledby="judul-sorotan-musim"
          class="border-y border-line bg-mist"

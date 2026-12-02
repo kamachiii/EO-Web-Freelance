@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Panel admin tidak boleh diindeks mesin pencari (docs/AGENTS.md bagian 11).
+ * Panel admin tidak boleh diindeks mesin pencari.
  */
 class NoIndex
 {

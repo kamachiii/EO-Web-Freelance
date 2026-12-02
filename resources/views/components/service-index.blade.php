@@ -4,7 +4,7 @@
 ])
 
 {{--
-    Katalog program (docs/DESIGN.md bagian 6): program pertama menjadi pembuka
+    Katalog program: program pertama menjadi pembuka
     lebar, program berikutnya disusun grid dua kolom pada layar lebar. Seluruh
     kartu adalah satu tautan asli, bukan lapisan pseudo-element, supaya area
     klik tetap utuh di semua browser.

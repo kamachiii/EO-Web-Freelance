@@ -14,7 +14,7 @@
 {{--
     Halaman ini sengaja hanya memuat praktik yang benar-benar dijalankan situs.
     Jangan menambahkan janji legal, durasi retensi, atau klaim kepatuhan sebelum
-    teks final disetujui klien (docs/CLIENT-QUESTIONS.md bagian H).
+    teks final disetujui klien.
 --}}
 <x-layout :title="$seo['title']" :description="$seo['description']" :noindex="true">
     <section class="border-b border-line bg-mist" aria-labelledby="judul-privasi">

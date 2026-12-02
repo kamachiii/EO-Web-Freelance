@@ -8,8 +8,7 @@ class RobotstxtController extends Controller
 {
     /**
      * robots.txt memakai route agar alamat sitemap mengikuti domain situs.
-     * Di produksi alamatnya dikunci ke APP_URL oleh AppServiceProvider
-     * (docs/AGENTS.md bagian 2 dan 10).
+     * Di produksi alamatnya dikunci ke APP_URL oleh AppServiceProvider.
      */
     public function __invoke(): Response
     {

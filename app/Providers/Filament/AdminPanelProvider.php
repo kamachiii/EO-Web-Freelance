@@ -46,7 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon.svg'))
             ->colors([
-                // Palet penuh supaya warna panel sama persis dengan docs/DESIGN.md,
+                // Palet penuh supaya warna panel sama persis dengan palet situs,
                 // bukan turunan hue bawaan Filament.
                 'primary' => [
                     50 => '#EEF3FA',

@@ -1,5 +1,5 @@
 @php
-    // Structured data hanya berisi data yang sudah dikonfirmasi (docs/AGENTS.md bagian 10).
+    // Structured data hanya berisi data yang sudah dikonfirmasi.
     // Email mrayaglobal@gmail.com sudah dikonfirmasi klien.
     $organization = [
         '@context' => 'https://schema.org',

@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     /*
-     * Satu-satunya sumber token (docs/DESIGN.md bagian 4, 5, dan 6).
+     * Satu-satunya sumber token.
      * Dipakai lewat arahan @config di resources/css/app.css.
      */
     theme: {
@@ -42,7 +42,7 @@ export default {
                 editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',
             },
 
-            // Skala tipografi (docs/DESIGN.md bagian 5): mobile, lalu desktop lewat prefiks lg:.
+            // Skala tipografi: mobile, lalu desktop lewat prefiks lg:.
             fontSize: {
                 // Skala editorial. clamp() membuat judul ikut lebar layar tanpa lompatan.
                 display: ['clamp(2.5rem, 5.6vw, 4.5rem)', { lineHeight: '0.98' }],
@@ -60,14 +60,14 @@ export default {
                 tiny: ['0.8125rem', { lineHeight: '1.5' }], // kecil 13 px
             },
 
-            // Radius (docs/DESIGN.md bagian 6).
+            // Radius.
             borderRadius: {
                 button: '10px',
                 card: '14px',
                 cta: '20px',
             },
 
-            // Wadah maksimum 1184 px (docs/DESIGN.md bagian 6).
+            // Wadah maksimum 1184 px.
             maxWidth: {
                 shell: '1184px',
             },

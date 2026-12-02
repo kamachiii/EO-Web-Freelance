@@ -17,7 +17,7 @@ class HomeController extends Controller
         $isSpotlightPreview = false;
         $previewId = $request->integer('preview');
 
-        // Pratinjau hanya untuk admin atau lingkungan lokal (docs/SEASONAL.md bagian 5).
+        // Pratinjau hanya untuk admin atau lingkungan lokal.
         if ($previewId > 0 && (app()->environment('local') || $request->user()?->is_admin)) {
             $spotlight = SeasonalSegment::find($previewId);
             $isSpotlightPreview = $spotlight !== null;

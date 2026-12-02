@@ -75,8 +75,8 @@ diekspor ke CSV. File CSV berisi data pribadi; simpan dan bagikan seperlunya.
 
 ## Konten dan fitur
 
-- Teks resmi ada di `docs/CONTENT.md`; jangan mengarang testimoni, harga, nama
-  klien, atau angka.
+- Teks situs berasal dari klien; jangan mengarang testimoni, harga, nama klien,
+  atau angka.
 - Section yang datanya belum ada disembunyikan lewat flag di `config/site.php`
   (`testimonials`, `portfolio`, `packages`, `blog`, `map`, `social_media`).
 - Halaman publik portofolio, artikel, dan paket hanya aktif jika flag menyala
@@ -128,19 +128,27 @@ Server wajib memakai PHP 8.4 (cPanel MultiPHP Manager); dengan PHP 8.3
 7. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
 8. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.
 9. Pastikan `public/images/hero` dan `public/images/media` writable.
-10. Tambahkan cron `php artisan schedule:run` dan backup sesuai `docs/BACKUP.md`.
-10. Ikuti `docs/DEPLOY-CHECKLIST.md` untuk pemeriksaan setelah deploy.
+10. Tambahkan cron `php artisan schedule:run` dan jadwalkan backup database serta
+    folder unggahan (lihat catatan produksi di bawah).
 
 `public/build` dilacak git. Aset Filament tidak dilacak, jadi langkah
 `filament:assets` wajib dijalankan di server.
 
-## Dokumentasi
+## Catatan produksi
 
-- `docs/AGENTS.md` — aturan kerja, konten pasti, dan larangan mengarang konten.
-- `docs/DESIGN.md` — sumber kebenaran visual.
-- `docs/CONTENT.md` — teks resmi dari klien.
-- `docs/SEASONAL.md` — aturan musim dan kalender.
-- `docs/CLIENT-QUESTIONS.md` — hal yang masih menunggu klien.
-- `docs/CONTENT-KIT.md` — panduan pengumpulan foto, testimoni, dan paket.
-- `docs/DEPLOY-CHECKLIST.md` — checklist peluncuran ke hosting.
-- `docs/BACKUP.md` — prosedur backup dan uji restore.
+- PHP 8.4 wajib. Di cPanel pakai path PHP absolut untuk cron dan perintah
+  `artisan` (mis. `/opt/cpanel/ea-php84/root/usr/bin/php`), karena `php` biasa
+  sering menunjuk ke versi lama.
+- Isi `TRUSTED_PROXIES` bila di belakang Cloudflare atau proxy. Tanpa ini semua
+  pengunjung tampak berasal dari satu IP dan batas form kontak berlaku untuk
+  seluruh situs.
+- Setelah akun admin dibuat, kosongkan `ADMIN_PASSWORD` di `.env`, lalu
+  `php artisan config:clear` dan cache ulang. Rotasi berikutnya lewat
+  `php artisan admin:password`.
+- `MAIL_FROM_ADDRESS` memakai alamat di domain situs. Pengirim `gmail.com` lewat
+  SMTP hosting gagal SPF/DKIM/DMARC dan masuk spam.
+- `APP_URL` harus sama persis dengan host kanonik; canonical, sitemap, robots, dan
+  tautan reset password memakainya. Arahkan host lain dengan redirect 301.
+- Backup: setiap entri cron harus satu baris (crontab tidak mendukung penyambung
+  baris). Simpan kredensial MySQL di `~/.my.cnf` dengan `chmod 600`, jangan di
+  argumen `-p`. Simpan backup di luar `public_html` dan uji restore berkala.

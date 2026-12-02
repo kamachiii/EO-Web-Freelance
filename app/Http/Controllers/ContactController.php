@@ -11,7 +11,7 @@ class ContactController extends Controller
     public function __invoke(Request $request): View
     {
         // Halaman detail layanan menautkan ke form dengan ?service=slug,
-        // supaya pilihan layanan langsung terisi (docs/DESIGN.md bagian 6).
+        // supaya pilihan layanan langsung terisi.
         $slug = $request->query('service');
         $selectedService = is_string($slug)
             ? Service::active()->where('slug', $slug)->first()

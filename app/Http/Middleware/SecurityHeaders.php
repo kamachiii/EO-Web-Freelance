@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SecurityHeaders
 {
     /**
-     * Header keamanan untuk semua respons (docs/AGENTS.md bagian 11).
+     * Header keamanan untuk semua respons.
      *
      * Panel admin memakai Livewire/Alpine sehingga CSP-nya sengaja hanya
      * membatasi frame. Halaman publik memakai nonce per request untuk script

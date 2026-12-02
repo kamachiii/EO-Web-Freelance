@@ -23,7 +23,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     use HasFactory, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
 
     /**
-     * Hanya akun admin yang boleh masuk panel (docs/AGENTS.md bagian 11).
+     * Hanya akun admin yang boleh masuk panel.
      */
     public function canAccessPanel(Panel $panel): bool
     {

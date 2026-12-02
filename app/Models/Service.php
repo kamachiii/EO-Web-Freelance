@@ -92,7 +92,7 @@ class Service extends Model
     }
 
     /**
-     * URL detail layanan memakai slug (docs/AGENTS.md bagian 10).
+     * URL detail layanan memakai slug.
      */
     public function getRouteKeyName(): string
     {

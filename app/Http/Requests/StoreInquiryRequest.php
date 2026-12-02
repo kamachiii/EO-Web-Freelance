@@ -22,7 +22,7 @@ class StoreInquiryRequest extends FormRequest
 
     /**
      * Validasi form Kontak. Pesan dalam bahasa Indonesia karena ditampilkan
-     * langsung ke pengunjung (docs/AGENTS.md bagian 8).
+     * langsung ke pengunjung.
      */
     public function rules(): array
     {

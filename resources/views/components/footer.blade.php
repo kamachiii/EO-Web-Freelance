@@ -6,8 +6,7 @@
 @endphp
 
 {{--
-    Footer navy: identitas, halaman, kontak, dan area layanan bertingkat
-    (docs/DESIGN.md bagian 6).
+    Footer navy: identitas, halaman, kontak, dan area layanan bertingkat.
 --}}
 <footer class="border-t border-white/25 bg-navy text-mist focus-light" data-wa-hide>
     <x-container class="py-14 lg:py-20">

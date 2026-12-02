@@ -7,7 +7,7 @@
     'href' => null,
 ])
 
-{{-- Panel CTA navy: judul kiri, tombol kanan (docs/DESIGN.md bagian 6). --}}
+{{-- Panel CTA navy: judul kiri, tombol kanan. --}}
 <div class="rounded-cta bg-navy px-6 py-8 text-white focus-light lg:px-10 lg:py-10" data-wa-hide>
     <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-8">

@@ -7,7 +7,7 @@
 
 @php
     $variants = [
-        // Tombol utama: latar signal, teks navy, hover signal-hover (docs/DESIGN.md bagian 7).
+        // Tombol utama: latar signal, teks navy, hover signal-hover.
         'primary' => 'bg-signal text-navy hover:bg-signal-hover',
         // Tombol sekunder untuk latar navy: garis putih 2 px, teks putih.
         'secondary' => 'border-2 border-white text-white hover:bg-white/10',

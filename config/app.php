@@ -61,7 +61,7 @@ return [
     |
     | Operasional, jadwal musim, dan seluruh teks tanggal memakai waktu
     | Indonesia bagian barat. Jangan kembali ke UTC tanpa menyesuaikan
-    | resolver musim dan test batas hari (docs/SEASONAL.md bagian 5).
+    | resolver musim dan test batas hari.
     |
     */
 

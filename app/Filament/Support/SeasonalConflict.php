@@ -6,7 +6,7 @@ use App\Models\SeasonalSegment;
 use Filament\Notifications\Notification;
 
 /**
- * Peringatan jadwal musim yang bertumpuk (docs/SEASONAL.md bagian 5).
+ * Peringatan jadwal musim yang bertumpuk.
  * Dipakai oleh halaman create/edit dan oleh aksi modal di tabel, karena
  * form musim dibuka sebagai modal, bukan halaman penuh.
  */

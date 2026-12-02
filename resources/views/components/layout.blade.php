@@ -17,7 +17,7 @@
         <meta name="robots" content="noindex, nofollow">
     @endif
 
-    {{-- Konten reveal hanya disembunyikan kalau JavaScript aktif (docs/DESIGN.md bagian 9). --}}
+    {{-- Konten reveal hanya disembunyikan kalau JavaScript aktif. --}}
     <script nonce="{{ request()->attributes->get('csp_nonce') }}">document.documentElement.classList.add('js');</script>
 
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">

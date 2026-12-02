@@ -52,7 +52,7 @@
 
                 <div class="lg:col-span-6">
                     @if ($imageUrl)
-                        {{-- Foto stok sementara: Pexels. Kredit lengkap di docs/IMAGE-CREDITS.md. --}}
+                        {{-- Foto stok sementara dari Pexels; kreditnya dicatat internal, tidak ditampilkan. --}}
                         <figure>
                             <div class="overflow-hidden bg-mist">
                                 <img src="{{ $imageUrl }}"

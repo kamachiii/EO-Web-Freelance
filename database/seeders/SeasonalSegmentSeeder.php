@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class SeasonalSegmentSeeder extends Seeder
 {
     /**
-     * Segmen musiman dari docs/CONTENT.md. Target Ramadan belum ada dari klien,
+     * Segmen musiman dari teks klien. Target Ramadan belum ada dari klien,
      * jadi segmen itu disimpan tanpa deskripsi dan tidak ditampilkan.
      * Tanggal dan konten sorotan di bawah adalah contoh untuk mencoba kalender
      * dan band musiman, bukan kalender final dari klien. Segmen yang sudah
