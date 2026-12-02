@@ -33,6 +33,15 @@
                 />
                 <x-filament::button
                     tag="a"
+                    href="{{ \App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource::getUrl('index') }}"
+                    icon="heroicon-o-list-bullet"
+                    color="gray"
+                    size="sm"
+                >
+                    Daftar
+                </x-filament::button>
+                <x-filament::button
+                    tag="a"
                     href="{{ \App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource::getUrl('create') }}"
                     icon="heroicon-o-plus"
                     size="sm"

@@ -27,7 +27,7 @@ class AdminMfaTest extends TestCase
 
         $this->get('/admin/profile')
             ->assertOk()
-            ->assertSee('Autentikasi dua faktor (2FA)')
+            ->assertSee('Keamanan login')
             ->assertSee('Aplikasi authenticator');
     }
 

@@ -8,17 +8,14 @@ use Carbon\CarbonImmutable;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Livewire\Attributes\Url;
-use UnitEnum;
 
 class SeasonalCalendar extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
-    protected static ?string $navigationLabel = 'Kalender Musiman';
-
-    protected static string|UnitEnum|null $navigationGroup = 'Konten';
-
-    protected static ?int $navigationSort = 4;
+    // Tidak punya menu sendiri: dibuka dari tombol "Kalender" di daftar Musim,
+    // dan halaman ini punya tombol "Daftar" untuk kembali.
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static ?string $title = 'Kalender Musiman';
 

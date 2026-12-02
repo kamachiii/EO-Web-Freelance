@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Auth\Login;
 use App\Filament\AvatarProviders\BrandAvatarProvider;
+use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Pages\Dashboard;
 use App\Http\Middleware\NoIndex;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -34,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->defaultAvatarProvider(BrandAvatarProvider::class)
             ->login(Login::class)
-            ->profile()
+            ->profile(EditProfile::class, isSimple: false)
             ->passwordReset()
             ->multiFactorAuthentication(
                 providers: [AppAuthentication::make()->recoverable()->brandName(config('site.name'))],
