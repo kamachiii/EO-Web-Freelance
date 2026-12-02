@@ -23,6 +23,12 @@ class AdminUserSeeder extends Seeder
             return;
         }
 
+        if (mb_strlen((string) $password) < 12) {
+            $this->command?->error('ADMIN_PASSWORD minimal 12 karakter, sama seperti admin:password; akun admin dilewati.');
+
+            return;
+        }
+
         $user = User::updateOrCreate(
             ['email' => $email],
             [

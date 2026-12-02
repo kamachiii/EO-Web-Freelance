@@ -5,6 +5,12 @@
 
     RewriteEngine On
 
+    # Paksa HTTPS supaya satu alamat saja yang diindeks. X-Forwarded-Proto ikut
+    # diperiksa agar tidak terjadi loop redirect di belakang Cloudflare/proxy.
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

@@ -34,34 +34,89 @@ class AdminPasswordTest extends TestCase
         $this->assertFalse(Hash::check('kata-sandi-pertama', $user->password));
     }
 
-    public function test_command_updates_an_admin_password(): void
+    public function test_seeder_skips_a_password_shorter_than_twelve_characters(): void
+    {
+        config([
+            'admin.email' => 'pendek-seed@example.test',
+            'admin.password' => 'pendek',
+        ]);
+
+        $this->seed(AdminUserSeeder::class);
+
+        $this->assertSame(0, User::where('email', 'pendek-seed@example.test')->count());
+    }
+
+    public function test_command_updates_an_admin_password_after_confirmation(): void
     {
         $user = User::factory()->create([
             'email' => 'command@example.test',
             'password' => 'kata-sandi-lama',
-            'is_admin' => false,
+            'is_admin' => true,
         ]);
 
-        $this->artisan('admin:password', [
-            'email' => 'command@example.test',
-            '--password' => 'kata-sandi-baru-yang-kuat',
-        ])->assertSuccessful();
+        $this->artisan('admin:password', ['email' => 'command@example.test'])
+            ->expectsQuestion('Password baru (minimal 12 karakter)', 'kata-sandi-baru-yang-kuat')
+            ->expectsQuestion('Ulangi password baru', 'kata-sandi-baru-yang-kuat')
+            ->assertSuccessful();
 
-        $user->refresh();
+        $this->assertTrue(Hash::check('kata-sandi-baru-yang-kuat', $user->fresh()->password));
+    }
 
-        $this->assertTrue($user->is_admin);
-        $this->assertTrue(Hash::check('kata-sandi-baru-yang-kuat', $user->password));
+    public function test_command_rejects_a_mismatched_confirmation(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'beda@example.test',
+            'password' => 'kata-sandi-lama',
+            'is_admin' => true,
+        ]);
+
+        $this->artisan('admin:password', ['email' => 'beda@example.test'])
+            ->expectsQuestion('Password baru (minimal 12 karakter)', 'kata-sandi-baru-yang-kuat')
+            ->expectsQuestion('Ulangi password baru', 'salah-ketik-konfirmasi')
+            ->assertFailed();
+
+        $this->assertTrue(Hash::check('kata-sandi-lama', $user->fresh()->password));
     }
 
     public function test_command_rejects_a_short_password(): void
     {
         User::factory()->create([
             'email' => 'pendek@example.test',
+            'is_admin' => true,
         ]);
 
-        $this->artisan('admin:password', [
-            'email' => 'pendek@example.test',
-            '--password' => 'pendek',
-        ])->assertFailed();
+        $this->artisan('admin:password', ['email' => 'pendek@example.test'])
+            ->expectsQuestion('Password baru (minimal 12 karakter)', 'pendek')
+            ->expectsQuestion('Ulangi password baru', 'pendek')
+            ->assertFailed();
+    }
+
+    public function test_command_does_not_promote_a_regular_user_without_grant(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'biasa@example.test',
+            'password' => 'kata-sandi-lama',
+            'is_admin' => false,
+        ]);
+
+        $this->artisan('admin:password', ['email' => 'biasa@example.test'])->assertFailed();
+
+        $this->assertFalse($user->fresh()->is_admin);
+        $this->assertTrue(Hash::check('kata-sandi-lama', $user->fresh()->password));
+    }
+
+    public function test_command_promotes_a_regular_user_only_with_grant(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'grant@example.test',
+            'is_admin' => false,
+        ]);
+
+        $this->artisan('admin:password', ['email' => 'grant@example.test', '--grant' => true])
+            ->expectsQuestion('Password baru (minimal 12 karakter)', 'kata-sandi-baru-yang-kuat')
+            ->expectsQuestion('Ulangi password baru', 'kata-sandi-baru-yang-kuat')
+            ->assertSuccessful();
+
+        $this->assertTrue($user->fresh()->is_admin);
     }
 }

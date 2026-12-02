@@ -120,8 +120,9 @@ Server wajib memakai PHP 8.4 (cPanel MultiPHP Manager); dengan PHP 8.3
 4. `php artisan db:seed --class=AdminUserSeeder --force`
 5. `php artisan db:seed --class=LaunchContentSeeder --force` (layanan, layanan
    pendukung, dan banner awal; hanya membuat baris yang belum ada, jadi aman
-   diulang). Jangan menjalankan `db:seed` tanpa `--class` di produksi: itu ikut
-   membuat data contoh (testimoni, paket, portofolio, artikel, musim).
+   diulang). `db:seed` tanpa `--class` di produksi juga hanya menjalankan seeder ini
+   (data contoh hanya dibuat di lokal dan tes), tetapi tetap pakai perintah
+   eksplisit.
 6. `php artisan filament:assets`
 7. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
 8. Pastikan `public/build` sudah diunggah dan document root mengarah ke `public`.

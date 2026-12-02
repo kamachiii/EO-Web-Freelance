@@ -14,6 +14,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Produksi hanya mendapat konten nyata. Data contoh (testimoni, paket,
+        // portofolio, artikel, musim) hanya untuk lokal dan tes, karena satu
+        // klik "aktif" di admin akan menampilkannya ke pengunjung.
+        if (app()->isProduction()) {
+            $this->call(LaunchContentSeeder::class);
+
+            return;
+        }
+
         $this->call([
             ServiceSeeder::class,
             SupportingServiceSeeder::class,
