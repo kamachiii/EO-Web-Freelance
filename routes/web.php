@@ -15,7 +15,13 @@ use App\Http\Controllers\ServiceDetailController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StoreInquiryController;
 use App\Http\Controllers\SupportingServiceController;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 // URL pendek, huruf kecil, kata dipisah tanda hubung (docs/AGENTS.md bagian 10).
 Route::get('/', HomeController::class)->name('home');
@@ -36,5 +42,20 @@ Route::post('/kontak', StoreInquiryController::class)
     ->middleware('throttle:5,10')
     ->name('contact.store');
 
-Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
-Route::get('/robots.txt', RobotstxtController::class)->name('robots');
+// Crawler tidak butuh sesi: tanpa middleware ini setiap kunjungan bot menulis
+// satu baris ke tabel sessions dan menerima dua cookie.
+$withoutSession = [
+    EncryptCookies::class,
+    AddQueuedCookiesToResponse::class,
+    StartSession::class,
+    ShareErrorsFromSession::class,
+    PreventRequestForgery::class,
+    ValidateCsrfToken::class,
+];
+
+Route::get('/sitemap.xml', SitemapController::class)
+    ->withoutMiddleware($withoutSession)
+    ->name('sitemap');
+Route::get('/robots.txt', RobotstxtController::class)
+    ->withoutMiddleware($withoutSession)
+    ->name('robots');

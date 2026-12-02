@@ -76,6 +76,17 @@ class ServiceImageTest extends TestCase
         );
     }
 
+    public function test_every_configured_srcset_variant_exists_on_disk(): void
+    {
+        foreach (config('site.service_images') as $slug => $image) {
+            foreach ($image['variants'] ?? [] as $width) {
+                $variant = substr($image['file'], 0, -5)."-{$width}.webp";
+
+                $this->assertFileExists(public_path($variant), "Varian {$width}w untuk {$slug} tidak ada di disk.");
+            }
+        }
+    }
+
     public function test_uploaded_image_has_no_srcset(): void
     {
         $service = Service::create([

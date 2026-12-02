@@ -8,7 +8,7 @@
         'headline' => $post->title,
         'description' => $post->excerpt
             ? str($post->excerpt)->squish()->limit(155)->toString()
-            : str(strip_tags($post->body))->squish()->limit(155)->toString(),
+            : str($post->plainText())->limit(155)->toString(),
         'datePublished' => $post->published_at->toIso8601String(),
         'dateModified' => $post->updated_at->toIso8601String(),
         'mainEntityOfPage' => [

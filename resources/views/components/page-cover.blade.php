@@ -22,7 +22,7 @@
         <div class="grid w-full gap-8 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-6 lg:self-center">
                 <x-eyebrow class="animate-hero-rise">{{ $eyebrow }}</x-eyebrow>
-                <h1 id="{{ $titleId }}" class="mt-5 animate-hero-rise font-display text-display font-bold tracking-display text-navy" style="animation-delay: 80ms">
+                <h1 id="{{ $titleId }}" class="mt-5 animate-hero-slide font-display text-display font-bold tracking-display text-navy" style="animation-delay: 80ms">
                     {{ $title }}
                 </h1>
             </div>

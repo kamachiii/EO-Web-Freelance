@@ -7,6 +7,7 @@ use App\Models\Service;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Tests\TestCase;
 
 class InquiryNotificationTest extends TestCase
@@ -47,6 +48,29 @@ class InquiryNotificationTest extends TestCase
             return $mail->hasTo('admin@example.test')
                 && $mail->hasReplyTo('andi@example.com')
                 && $mail->inquiry->name === 'Andi Saputra';
+        });
+    }
+
+    public function test_a_failing_mailer_does_not_cancel_the_inquiry(): void
+    {
+        config(['site.inquiry_notification_email' => 'admin@example.test']);
+        Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('SMTP tidak bisa dihubungi'));
+
+        $this->post('/kontak', $this->validPayload())
+            ->assertRedirect(route('contact').'#formulir');
+
+        $this->assertDatabaseHas('inquiries', ['name' => 'Andi Saputra']);
+    }
+
+    public function test_notification_links_to_the_inquiry_in_the_admin_panel(): void
+    {
+        Mail::fake();
+        config(['site.inquiry_notification_email' => 'admin@example.test']);
+
+        $this->post('/kontak', $this->validPayload());
+
+        Mail::assertSent(InquiryReceived::class, function (InquiryReceived $mail): bool {
+            return str_contains($mail->render(), '/admin/inquiries/'.$mail->inquiry->getKey());
         });
     }
 

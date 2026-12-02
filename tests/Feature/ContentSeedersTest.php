@@ -103,6 +103,38 @@ class ContentSeedersTest extends TestCase
         $this->assertSame(0, Post::count());
     }
 
+    public function test_database_seeder_adds_no_sample_data_in_production(): void
+    {
+        $this->app['env'] = 'production';
+
+        // db:seed menolak jalan di produksi tanpa --force, jadi seeder dipanggil langsung.
+        $this->app->make(DatabaseSeeder::class)->setContainer($this->app)->run();
+
+        $this->assertSame(7, Service::count());
+        $this->assertSame(0, SeasonalSegment::count());
+        $this->assertSame(0, Testimonial::count());
+        $this->assertSame(0, Package::count());
+        $this->assertSame(0, PortfolioItem::count());
+        $this->assertSame(0, Post::count());
+    }
+
+    public function test_site_copy_matches_the_official_text_in_content_md(): void
+    {
+        $content = (string) file_get_contents(base_path('docs/CONTENT.md'));
+        $site = config('site');
+
+        $official = [
+            ...$site['about']['intro'],
+            $site['vision'],
+            ...array_column($site['mission'], 'text'),
+            ...array_column($site['pillars'], 'text'),
+        ];
+
+        foreach ($official as $text) {
+            $this->assertStringContainsString($text, $content, 'Teks tidak sama dengan docs/CONTENT.md: '.$text);
+        }
+    }
+
     public function test_site_copy_contains_no_unconfirmed_claims(): void
     {
         $site = config('site');

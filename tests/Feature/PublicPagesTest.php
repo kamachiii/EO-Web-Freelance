@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Banner;
 use App\Models\Package;
 use App\Models\PortfolioItem;
 use App\Models\Post;
 use App\Models\Testimonial;
+use App\Support\HeroImage;
+use App\Support\PublicNavigation;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -33,6 +36,20 @@ class PublicPagesTest extends TestCase
             $icon[0],
             'Kelas hidden permanen membuat tombol menu kosong saat menu terbuka.',
         );
+    }
+
+    public function test_a_post_marked_published_without_a_date_gets_one(): void
+    {
+        $post = Post::create([
+            'title' => 'Artikel Tanpa Tanggal',
+            'slug' => 'artikel-tanpa-tanggal',
+            'body' => 'Isi artikel.',
+            'is_published' => true,
+            'published_at' => null,
+        ]);
+
+        $this->assertNotNull($post->fresh()->published_at);
+        $this->assertTrue(Post::published()->whereKey($post->getKey())->exists());
     }
 
     public function test_audience_strip_is_focusable_so_keyboard_users_can_stop_it(): void
@@ -104,6 +121,71 @@ class PublicPagesTest extends TestCase
             ->assertSee('"@type":"BreadcrumbList"', false);
 
         $this->get('/artikel/draf-tersembunyi')->assertNotFound();
+    }
+
+    public function test_blog_renders_markdown_and_strips_unsafe_html(): void
+    {
+        config(['site.features.blog' => true]);
+
+        $post = Post::create([
+            'title' => 'Panduan Markdown',
+            'slug' => 'panduan-markdown',
+            'body' => "## Subjudul Penting\n\nIsi dengan [tautan](https://contoh.test) dan **huruf tebal**.\n\n- Butir satu\n- Butir dua\n\n<script>alert('x')</script>\n\n[jahat](javascript:alert(1))",
+            'published_at' => now()->subDay(),
+            'is_published' => true,
+        ]);
+
+        $html = $this->get(route('posts.show', $post->slug))->assertOk()->getContent();
+
+        $this->assertStringContainsString('<h2>Subjudul Penting</h2>', $html);
+        $this->assertStringContainsString('<a href="https://contoh.test">tautan</a>', $html);
+        $this->assertStringContainsString('<strong>huruf tebal</strong>', $html);
+        $this->assertStringContainsString('<li>Butir satu</li>', $html);
+        $this->assertStringNotContainsString("<script>alert('x')</script>", $html);
+        $this->assertStringNotContainsString('href="javascript:', $html);
+        $this->assertStringNotContainsString('##', $post->plainText());
+        $this->assertStringContainsString('Subjudul Penting', $post->plainText());
+    }
+
+    public function test_whatsapp_links_open_in_a_new_tab(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        preg_match_all('/<a\b[^>]*href="https:\/\/wa\.me\/[^"]*"[^>]*>/', $html, $links);
+
+        $this->assertNotEmpty($links[0]);
+
+        foreach ($links[0] as $link) {
+            $this->assertStringContainsString('target="_blank"', $link);
+            $this->assertStringContainsString('rel="noopener"', $link);
+        }
+    }
+
+    public function test_header_and_footer_menus_come_from_one_definition(): void
+    {
+        $header = array_column(PublicNavigation::header(), 'label');
+        $footer = array_column(PublicNavigation::footer(), 'label');
+
+        $this->assertSame(['Beranda', 'Tentang', 'Layanan', 'Kontak'], $header);
+        $this->assertSame(['Beranda', 'Tentang', 'Layanan', 'Layanan Pendukung', 'Kontak'], $footer);
+
+        $this->get('/tentang')->assertSee('aria-current="page"', false);
+    }
+
+    public function test_hero_image_prefers_banner_uploads_over_the_bundled_photo(): void
+    {
+        $bundled = HeroImage::resolve(null);
+
+        $this->assertStringContainsString('hero-mobile-720.webp 720w', $bundled['mobile_srcset']);
+        $this->assertStringEndsWith('images/hero/hero-desktop.webp', $bundled['desktop']);
+
+        $banner = new Banner(['image_desktop' => 'unggahan.webp', 'image_alt' => 'Alt khusus']);
+        $custom = HeroImage::resolve($banner);
+
+        $this->assertStringEndsWith('images/hero/unggahan.webp', $custom['desktop']);
+        $this->assertStringEndsWith('images/hero/unggahan.webp', $custom['mobile']);
+        $this->assertNull($custom['desktop_srcset']);
+        $this->assertSame('Alt khusus', $custom['alt']);
     }
 
     public function test_packages_page_lists_active_packages_without_inventing_prices(): void

@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\DeletesReplacedFiles;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Portofolio event. Data contoh disimpan nonaktif sampai konten asli masuk.
@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Storage;
 #[Fillable(['title', 'slug', 'client_name', 'event_date', 'location', 'description', 'image', 'is_featured', 'is_active', 'sort_order'])]
 class PortfolioItem extends Model
 {
+    use DeletesReplacedFiles;
+
     /**
      * Portofolio yang boleh tampil di situs publik.
      */
@@ -29,24 +31,9 @@ class PortfolioItem extends Model
         return 'slug';
     }
 
-    /**
-     * Hapus foto lama saat diganti atau portofolio dihapus.
-     */
-    protected static function booted(): void
+    protected static function fileFields(): array
     {
-        static::updated(function (PortfolioItem $item): void {
-            $old = $item->getOriginal('image');
-
-            if ($old && $old !== $item->image) {
-                Storage::disk('media')->delete($old);
-            }
-        });
-
-        static::deleted(function (PortfolioItem $item): void {
-            if ($item->image) {
-                Storage::disk('media')->delete($item->image);
-            }
-        });
+        return ['image' => 'media'];
     }
 
     /**

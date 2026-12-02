@@ -38,7 +38,7 @@ class ServiceDetailTest extends TestCase
         $response = $this->get(route('services.show', $service));
 
         $response->assertOk();
-        $response->assertSee('<title>'.e($service->name.' | MR Global').'</title>', false);
+        $response->assertSee('<title>'.e($service->name.' | EO Bogor | MR Global').'</title>', false);
         $response->assertSee('<meta name="description" content="'.e($service->description), false);
         $response->assertSee('<link rel="canonical"', false);
         $response->assertSee('https://wa.me/6285771239861', false);

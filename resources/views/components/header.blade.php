@@ -2,21 +2,7 @@
 @use('App\Support\PublicNavigation')
 
 @php
-    $menu = [
-        ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
-        ['label' => 'Tentang', 'route' => 'about', 'active' => request()->routeIs('about')],
-        ['label' => 'Layanan', 'route' => 'services.index', 'active' => request()->routeIs('services.*')],
-    ];
-
-    if (PublicNavigation::portfolio()) {
-        $menu[] = ['label' => 'Portofolio', 'route' => 'portfolio.index', 'active' => request()->routeIs('portfolio.*')];
-    }
-
-    if (PublicNavigation::posts()) {
-        $menu[] = ['label' => 'Artikel', 'route' => 'posts.index', 'active' => request()->routeIs('posts.*')];
-    }
-
-    $menu[] = ['label' => 'Kontak', 'route' => 'contact', 'active' => request()->routeIs('contact*')];
+    $menu = PublicNavigation::header();
 @endphp
 
 {{--

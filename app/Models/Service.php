@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\DeletesReplacedFiles;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -10,25 +11,19 @@ use Illuminate\Support\Facades\Storage;
 #[Fillable(['name', 'slug', 'excerpt', 'description', 'image_path', 'image_alt', 'sort_order', 'is_active'])]
 class Service extends Model
 {
-    /**
-     * Hapus foto unggahan lama saat diganti atau layanan dihapus. Foto bawaan
-     * di public/images/services tidak disentuh.
-     */
-    protected static function booted(): void
+    use DeletesReplacedFiles;
+
+    protected static function fileFields(): array
     {
-        static::updated(function (Service $service): void {
-            $old = $service->getOriginal('image_path');
+        return ['image_path' => 'media'];
+    }
 
-            if ($old && $old !== $service->image_path && ! str_starts_with($old, 'images/')) {
-                Storage::disk('media')->delete($old);
-            }
-        });
-
-        static::deleted(function (Service $service): void {
-            if ($service->image_path && ! str_starts_with($service->image_path, 'images/')) {
-                Storage::disk('media')->delete($service->image_path);
-            }
-        });
+    /**
+     * Foto bawaan di public/images/services diawali "images/" dan tidak disentuh.
+     */
+    protected static function isReplaceableFile(string $field, string $path): bool
+    {
+        return ! str_starts_with($path, 'images/');
     }
 
     /**
@@ -48,8 +43,10 @@ class Service extends Model
     }
 
     /**
-     * Srcset hanya untuk foto bawaan yang punya varian lebih kecil. Foto
-     * unggahan admin dipakai apa adanya supaya tidak menunjuk file yang tidak ada.
+     * Srcset hanya untuk foto bawaan yang punya varian lebih kecil. Lebar
+     * variannya dicatat di config('site.service_images') supaya disk tidak
+     * diperiksa di setiap render. Foto unggahan admin dipakai apa adanya
+     * supaya tidak menunjuk file yang tidak ada.
      */
     public function imageSrcset(): ?string
     {
@@ -59,19 +56,16 @@ class Service extends Model
         }
 
         $file = $this->image_path ?: config('site.service_images.'.$this->slug.'.file');
+        $widths = config('site.service_images.'.$this->slug.'.variants', []);
 
-        if (! $file || ! str_ends_with($file, '.webp')) {
+        if (! $file || ! str_ends_with($file, '.webp') || $widths === []) {
             return null;
         }
 
         $candidates = [];
 
-        foreach (['-480' => 480, '-720' => 720] as $suffix => $width) {
-            $variant = preg_replace('/\.webp$/', $suffix.'.webp', $file);
-
-            if (is_string($variant) && file_exists(public_path($variant))) {
-                $candidates[] = asset($variant).' '.$width.'w';
-            }
+        foreach ($widths as $width) {
+            $candidates[] = asset(substr($file, 0, -5)."-{$width}.webp").' '.$width.'w';
         }
 
         $candidates[] = asset($file).' 800w';

@@ -48,7 +48,7 @@
 
         <x-slot:aside>
             <div class="page-cover-aside mt-8">
-                <a href="{{ WhatsApp::link() }}"
+                <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                    class="group flex min-h-14 items-center justify-between gap-4 border-b border-line pb-3 text-navy no-underline transition-colors duration-150 hover:border-navy">
                     <span class="min-w-0">
                         <span class="block text-label font-semibold uppercase tracking-label text-charcoal">WhatsApp</span>
@@ -88,7 +88,7 @@
                     <div class="border-b border-line py-5">
                         <dt class="text-label font-semibold uppercase tracking-label text-charcoal">WhatsApp</dt>
                         <dd class="mt-2">
-                            <a href="{{ WhatsApp::link() }}"
+                            <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                                class="inline-flex min-h-11 items-center text-card-lg font-semibold text-navy underline decoration-navy/30 underline-offset-4 transition-colors duration-150 hover:decoration-navy">
                                 {{ WhatsApp::display() }}
                             </a>
@@ -144,7 +144,7 @@
                         @endif
                     </div>
                 @else
-                    <form action="{{ route('contact.store') }}" method="POST" class="border-t-2 border-navy pt-6">
+                    <form action="{{ route('contact.store') }}" method="POST" class="border-t-2 border-navy pt-6" data-submit-once>
                         @csrf
 
                         <h2 class="font-display text-chapter font-bold tracking-heading text-navy">Isi formulir, lanjut ke WhatsApp</h2>
@@ -243,7 +243,7 @@
                                 <x-button type="submit" class="w-full sm:w-auto">Kirim &amp; Lanjut ke WhatsApp</x-button>
                                 <p class="mt-3 text-small text-charcoal">
                                     Ingin langsung chat?
-                                    <a href="{{ WhatsApp::link() }}"
+                                    <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                                        class="font-semibold text-navy underline decoration-navy/30 underline-offset-4 transition-colors duration-150 hover:decoration-navy">
                                         Buka WhatsApp
                                     </a>.

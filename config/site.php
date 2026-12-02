@@ -72,30 +72,37 @@ return [
     'service_images' => [
         'outbound-fun-games-team-building' => [
             'file' => 'images/services/outbound-fun-games-team-building.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi peserta berbagi tawa saat mengikuti permainan tim di taman.',
         ],
         'capacity-building' => [
             'file' => 'images/services/capacity-building.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi peserta workshop berdiri di depan layar presentasi.',
         ],
         'inflatable-games' => [
             'file' => 'images/services/inflatable-games.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi peserta bermain bowling dengan pin balon raksasa di lapangan rumput.',
         ],
         'amazing-race-treasure-hunt' => [
             'file' => 'images/services/amazing-race-treasure-hunt.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi kelompok peserta membaca peta saat menyusuri hutan.',
         ],
         'trekking-hiking' => [
             'file' => 'images/services/trekking-hiking.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi pendaki berjalan di punggung bukit menghadap pegunungan.',
         ],
         'extreme-water-adventure' => [
             'file' => 'images/services/extreme-water-adventure.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi peserta rafting mengayuh perahu kuning di sungai berjeram.',
         ],
         'special-program-custom-event-mice' => [
             'file' => 'images/services/special-program-custom-event-mice.webp',
+            'variants' => [480, 720],
             'alt' => 'Ilustrasi pembicara di atas panggung menghadap peserta konferensi.',
         ],
     ],
@@ -112,11 +119,11 @@ return [
         // klien mengonfirmasi badan hukum (docs/CONTENT.md, catatan Tentang Kami).
         'intro' => [
             'Mitra Raya Global Events & Solutions hadir sebagai perusahaan event organizer (full-service) terpercaya yang siap menangani berbagai kebutuhan acara Anda: mulai dari corporate gathering, outbound, team building, hingga MICE berskala nasional.',
-            'Kami percaya acara yang sukses tidak hanya diukur dari kemegahannya, tetapi juga dari kejujuran, transparansi, dan eksekusi yang bisa diandalkan. Lebih dari sekadar menyelenggarakan acara, kami berkomitmen menghadirkan pengalaman berkesan yang tertata, aman, dan sesuai tujuan Anda.',
+            'Kami percaya bahwa sebuah acara yang sukses tidak hanya diukur dari kemeriahannya di atas kertas, melainkan dari kejujuran, transparansi, dan eksekusi yang bisa diandalkan. Lebih dari sekadar menyelenggarakan acara, kami berkomitmen untuk menghadirkan pengalaman berkesan yang tertata, aman, dan sesuai tujuan Anda.',
         ],
     ],
 
-    'vision' => 'Menjadi perusahaan event organizer pilihan utama yang jujur, terpercaya, dan profesional melalui penyelenggaraan acara berstandar tinggi.',
+    'vision' => 'Menjadi perusahaan Event Organizer pilihan utama yang jujur, terpercaya, dan profesional melalui penyelenggaraan event berstandar tinggi.',
 
     'mission' => [
         [
@@ -137,22 +144,22 @@ return [
     'pillars' => [
         [
             'title' => 'Personnel',
-            'text' => 'Didukung tim, fasilitator, game master, dan kru lapangan yang berpengalaman mengelola dinamika kelompok serta keselamatan peserta.',
+            'text' => 'Didukung oleh tim, fasilitator, game master, dan kru lapangan berpengalaman yang ahli dalam mengelola dinamika kelompok dan keselamatan peserta.',
         ],
         [
             'title' => 'Program',
-            'text' => 'Konsep kegiatan yang fleksibel dan dapat disesuaikan: outbound, team building, fun games, offroad, rafting, hingga MICE korporat.',
+            'text' => 'Konsep kegiatan yang fleksibel dan dapat disesuaikan, mulai dari outbound, team building, fun games, offroad, rafting, hingga MICE korporat.',
         ],
         [
             'title' => 'Prices',
-            'text' => 'Estimasi biaya yang transparan dan kompetitif, disusun mengikuti kebutuhan, jumlah peserta, fasilitas, dan anggaran perusahaan Anda.',
+            'text' => 'Estimasi biaya transparan dan kompetitif yang disusun mengikuti kebutuhan, jumlah peserta, fasilitas, serta anggaran perusahaan Anda.',
         ],
     ],
 
     // Judul dan deskripsi meta tiap halaman (docs/AGENTS.md bagian 10).
     'seo' => [
         'home' => [
-            'title' => 'MR Global Events & Solutions | Outbound & Team Building',
+            'title' => 'MR Global Events & Solutions | Outbound & Team Building Bogor',
             'description' => 'Event organizer outbound, team building, adventure, dan MICE. Berbasis di Bogor & Puncak; acara dapat digelar di Jabodetabek, Sukabumi, Bandung, dan seluruh Indonesia.',
         ],
         'about' => [
@@ -160,7 +167,7 @@ return [
             'description' => 'Siapa kami, visi, dan misi MR Global Events & Solutions, event organizer full-service untuk acara perusahaan, instansi, komunitas, dan sekolah.',
         ],
         'services' => [
-            'title' => 'Layanan Outbound & Team Building | MR Global',
+            'title' => 'Layanan Outbound & Team Building Bogor | MR Global',
             'description' => 'Outbound, team building, capacity building, inflatable games, amazing race, trekking, water adventure, hingga MICE. Minta penawaran.',
         ],
         'supporting_services' => [

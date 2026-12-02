@@ -76,11 +76,5 @@
         </x-container>
     </x-section>
 
-    <x-section>
-        <x-container class="pb-10" data-reveal>
-            <x-cta-card
-                title="Lengkapi acara Anda"
-                text="Sampaikan kebutuhan tambahan Anda, kami bantu sesuaikan dengan konsep dan anggaran acara." />
-        </x-container>
-    </x-section>
+    <x-cta-section title="Lengkapi acara Anda" text="Sampaikan kebutuhan tambahan Anda, kami bantu sesuaikan dengan konsep dan anggaran acara." />
 </x-layout>

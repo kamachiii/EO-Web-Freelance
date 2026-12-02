@@ -19,7 +19,7 @@ class PostDetailController extends Controller
                 'title' => $post->title.' | Artikel MR Global',
                 'description' => $post->excerpt
                     ? str($post->excerpt)->squish()->limit(155)->toString()
-                    : str(strip_tags($post->body))->squish()->limit(155)->toString(),
+                    : str($post->plainText())->limit(155)->toString(),
             ],
         ]);
     }

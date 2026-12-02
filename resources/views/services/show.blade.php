@@ -5,6 +5,7 @@
     $whatsappMessage = 'Halo, saya ingin minta penawaran untuk '.$service->name.'.';
     $imageUrl = $service->imageUrl();
     $imageAlt = $service->imageAlt();
+    $imageSrcset = $service->imageSrcset();
     $contactLink = route('contact', ['service' => $service->slug]);
 @endphp
 
@@ -55,6 +56,7 @@
                         <figure>
                             <div class="overflow-hidden bg-mist">
                                 <img src="{{ $imageUrl }}"
+                                     @if ($imageSrcset) srcset="{{ $imageSrcset }}" sizes="(min-width: 1280px) 524px, (min-width: 1024px) calc(50vw - 3rem), calc(100vw - 2.5rem)" @endif
                                      alt="{{ $imageAlt }}"
                                      width="800" height="500"
                                      fetchpriority="high" loading="eager" decoding="async"
@@ -121,11 +123,5 @@
         </x-section>
     @endif
 
-    <x-section>
-        <x-container class="pb-10" data-reveal>
-            <x-cta-card
-                title="Konsultasikan acara Anda"
-                text="Tim kami siap membantu merencanakan konsep acara Anda tanpa biaya tambahan." />
-        </x-container>
-    </x-section>
+    <x-cta-section />
 </x-layout>

@@ -1,3 +1,5 @@
+@use('App\Support\FontPreload')
+
 @props([
     'title' => null,
     'description' => null,
@@ -21,6 +23,10 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon-32.png') }}" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+
+    @foreach (FontPreload::urls() as $font)
+        <link rel="preload" as="font" type="font/woff2" href="{{ $font }}" crossorigin>
+    @endforeach
 
     <title>{{ $title ?? config('site.name') }}</title>
 

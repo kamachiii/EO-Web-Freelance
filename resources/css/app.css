@@ -10,17 +10,16 @@
 /* Token warna, font, tipografi, dan radius: tailwind.config.js (sumber tunggal). */
 @config '../../tailwind.config.js';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-
 /*
  * Gerak (docs/DESIGN.md bagian 8). Dua peran:
- * 1. hero-rise: urutan baca hero saat halaman dibuka.
- * 2. media-in: foto hero muncul tanpa menggeser layout.
+ * 1. hero-rise: urutan baca hero saat halaman dibuka (fade dan geser).
+ * 2. hero-slide: hanya geser, tanpa opacity, untuk elemen LCP (H1 cover dan
+ *    beranda). Elemen yang mulai dari opacity 0 baru dihitung sebagai LCP
+ *    setelah terlihat, sehingga LCP tertunda sepanjang animasinya.
  */
 @theme {
     --animate-hero-rise: hero-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    --animate-media-in: media-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-hero-slide: hero-slide 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 
     @keyframes hero-rise {
         from {
@@ -34,13 +33,13 @@
         }
     }
 
-    @keyframes media-in {
+    @keyframes hero-slide {
         from {
-            opacity: 0;
+            transform: translateY(16px);
         }
 
         to {
-            opacity: 1;
+            transform: translateY(0);
         }
     }
 }
@@ -207,6 +206,48 @@ html.js[data-scrolled-past='true'] .back-to-top {
    Menu tetap terlihat karena x-show tidak diproses. */
 html:not(.js) [data-menu-toggle] {
     display: none;
+}
+
+/*
+ * Isi artikel dari Markdown (Post::bodyHtml). Tailwind preflight mengosongkan
+ * gaya elemen, jadi subjudul, daftar, dan tautan diberi gaya di sini.
+ */
+@layer components {
+    .post-body {
+        @apply max-w-prose text-body-lg text-charcoal;
+    }
+
+    .post-body > * + * {
+        @apply mt-4;
+    }
+
+    .post-body h2 {
+        @apply mt-10 font-display text-card-lg font-bold tracking-heading text-navy;
+    }
+
+    .post-body h3 {
+        @apply mt-8 font-display text-card font-bold text-navy;
+    }
+
+    .post-body ul {
+        @apply list-disc pl-6;
+    }
+
+    .post-body ol {
+        @apply list-decimal pl-6;
+    }
+
+    .post-body li + li {
+        @apply mt-1;
+    }
+
+    .post-body a {
+        @apply font-semibold text-navy underline underline-offset-4 hover:decoration-2;
+    }
+
+    .post-body blockquote {
+        @apply border-l-2 border-navy pl-5 font-display text-quote font-medium text-navy;
+    }
 }
 
 /*

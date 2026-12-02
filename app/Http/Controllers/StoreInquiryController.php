@@ -21,10 +21,17 @@ class StoreInquiryController extends Controller
      */
     public function __invoke(StoreInquiryRequest $request): RedirectResponse
     {
-        $inquiry = Inquiry::create([
-            ...$request->safe()->except(['website']),
-            'status' => Inquiry::STATUS_NEW,
-        ]);
+        $data = $request->safe()->except(['website']);
+
+        // Klik ganda atau kirim ulang dalam dua menit memakai data yang sama
+        // tidak membuat inquiry kedua dan tidak mengirim email kedua.
+        $inquiry = Inquiry::query()
+            ->where('name', $data['name'])
+            ->where('whatsapp', $data['whatsapp'])
+            ->where('message', $data['message'])
+            ->where('created_at', '>=', now()->subMinutes(2))
+            ->first()
+            ?? Inquiry::create([...$data, 'status' => Inquiry::STATUS_NEW]);
 
         $whatsappUrl = WhatsApp::number() !== ''
             ? InquiryWhatsApp::url($inquiry)

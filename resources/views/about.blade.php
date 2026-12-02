@@ -61,11 +61,5 @@
         </x-container>
     </x-section>
 
-    <x-section tone="mist">
-        <x-container class="pb-10" data-reveal>
-            <x-cta-card
-                title="Konsultasikan acara Anda"
-                text="Tim kami siap membantu merencanakan konsep acara Anda tanpa biaya tambahan." />
-        </x-container>
-    </x-section>
+    <x-cta-section tone="mist" />
 </x-layout>

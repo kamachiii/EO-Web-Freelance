@@ -34,6 +34,33 @@ class ContactFormTest extends TestCase
         ], $overrides);
     }
 
+    public function test_double_submit_stores_a_single_inquiry(): void
+    {
+        $first = $this->post('/kontak', $this->validPayload());
+        $second = $this->post('/kontak', $this->validPayload());
+
+        $this->assertSame(1, Inquiry::count());
+        $second->assertRedirect(route('contact').'#formulir');
+        $this->assertNotNull($first->getSession()->get('whatsapp_url'));
+        $this->assertNotNull($second->getSession()->get('whatsapp_url'));
+    }
+
+    public function test_the_same_message_after_two_minutes_is_stored_again(): void
+    {
+        $this->post('/kontak', $this->validPayload());
+
+        $this->travel(3)->minutes();
+
+        $this->post('/kontak', $this->validPayload());
+
+        $this->assertSame(2, Inquiry::count());
+    }
+
+    public function test_form_disables_its_submit_button_after_the_first_submit(): void
+    {
+        $this->get('/kontak')->assertSee('data-submit-once', false);
+    }
+
     public function test_valid_inquiry_is_stored_and_shows_whatsapp_confirmation(): void
     {
         $service = Service::first();

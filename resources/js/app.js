@@ -115,3 +115,32 @@ if (waHideTargets.length > 0 && 'IntersectionObserver' in window) {
 
     waHideTargets.forEach((target) => waObserver.observe(target));
 }
+
+/*
+ * Cegah kirim ganda: tombol kirim pada form bertanda data-submit-once
+ * dinonaktifkan setelah submit pertama. pageshow memulihkannya saat
+ * pengunjung kembali lewat tombol back dan halaman diambil dari cache.
+ */
+document.querySelectorAll('form[data-submit-once]').forEach((form) => {
+    const button = form.querySelector('button[type="submit"]');
+
+    if (!button) {
+        return;
+    }
+
+    const label = button.textContent;
+
+    form.addEventListener('submit', () => {
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        button.textContent = 'Mengirim...';
+    });
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
+            button.textContent = label;
+        }
+    });
+});

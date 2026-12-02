@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Filament\Resources\Inquiries\InquiryResource;
 use App\Models\Inquiry;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -34,7 +35,7 @@ class InquiryReceived extends Mailable
             view: 'mail.inquiry-received',
             with: [
                 'inquiry' => $this->inquiry->loadMissing('service'),
-                'adminUrl' => url('/admin/inquiries/'.$this->inquiry->getKey()),
+                'adminUrl' => InquiryResource::getUrl('view', ['record' => $this->inquiry]),
             ],
         );
     }

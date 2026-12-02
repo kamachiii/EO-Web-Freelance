@@ -75,4 +75,14 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('Disallow: /admin', $content);
         $this->assertStringContainsString('Sitemap: '.route('sitemap'), $content);
     }
+
+    public function test_crawler_routes_do_not_start_a_session_or_set_cookies(): void
+    {
+        foreach (['/sitemap.xml', '/robots.txt'] as $path) {
+            $response = $this->get($path)->assertOk();
+
+            $this->assertSame([], $response->headers->getCookies(), "{$path} tidak boleh menyetel cookie.");
+            $this->assertStringContainsString('public', $response->headers->get('Cache-Control'));
+        }
+    }
 }

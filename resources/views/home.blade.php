@@ -1,27 +1,8 @@
+@use('App\Support\HeroImage')
 @use('App\Support\WhatsApp')
 
 @php
-    $hero = config('site.hero_image');
-    $heroIsCustom = (bool) ($banner?->image_desktop || $banner?->image_mobile);
-
-    $heroImage = [
-        'desktop' => $banner?->image_desktop
-            ? asset('images/hero/'.$banner->image_desktop)
-            : asset($hero['desktop']),
-        'mobile' => $banner?->image_mobile
-            ? asset('images/hero/'.$banner->image_mobile)
-            : ($banner?->image_desktop
-                ? asset('images/hero/'.$banner->image_desktop)
-                : asset($hero['mobile'])),
-        // Varian 720 px hanya ada untuk foto bawaan; foto unggahan admin dipakai apa adanya.
-        'desktop_srcset' => $heroIsCustom ? null : asset('images/hero/hero-desktop-720.webp').' 720w, '.asset($hero['desktop']).' 960w',
-        'mobile_srcset' => $heroIsCustom ? null : asset('images/hero/hero-mobile-720.webp').' 720w, '.asset($hero['mobile']).' 900w',
-        'alt' => $banner?->image_alt ?: $hero['alt'],
-        'width' => $banner?->image_desktop ? 1200 : $hero['width'],
-        'height' => $banner?->image_desktop ? 1000 : $hero['height'],
-        'mobile_width' => $banner?->image_mobile ? 1050 : ($banner?->image_desktop ? 1200 : $hero['mobile_width']),
-        'mobile_height' => $banner?->image_mobile ? 600 : ($banner?->image_desktop ? 1000 : $hero['mobile_height']),
-    ];
+    $heroImage = HeroImage::resolve($banner);
 @endphp
 
 <x-layout :title="$seo['title']" :description="$seo['description']">
@@ -51,7 +32,7 @@
                 @endif
 
                 <h1 id="judul-hero"
-                    class="max-w-[15ch] animate-hero-rise font-display text-display font-bold tracking-display"
+                    class="max-w-[15ch] animate-hero-slide font-display text-display font-bold tracking-display"
                     style="animation-delay: 80ms">
                     {{ config('site.headline') }}<span class="text-signal">.</span>
                 </h1>
@@ -75,7 +56,7 @@
 
             {{-- Foto stok sementara: Pexels. Kredit lengkap di docs/IMAGE-CREDITS.md. --}}
             <figure class="lg:col-span-6">
-                <div class="animate-media-in overflow-hidden bg-mist" style="animation-delay: 120ms">
+                <div class="overflow-hidden bg-mist">
                     <picture>
                         <source media="(min-width: 1024px)"
                                 srcset="{{ $heroImage['desktop_srcset'] ?: $heroImage['desktop'] }}"
@@ -292,7 +273,7 @@
             <div class="flex flex-col justify-end gap-6 border-t border-white/20 pt-6 lg:col-span-4 lg:col-start-9" data-reveal style="--reveal-delay: 100ms">
                 <div>
                     <p class="text-label font-semibold uppercase tracking-label text-mist">WhatsApp</p>
-                    <a href="{{ WhatsApp::link() }}"
+                    <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                        class="mt-1 inline-flex min-h-11 items-center text-lead font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors duration-150 hover:decoration-white">
                         {{ WhatsApp::display() }}
                     </a>

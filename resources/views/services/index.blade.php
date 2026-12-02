@@ -55,12 +55,5 @@
         </x-container>
     </x-section>
 
-    <x-section>
-        <x-container class="pb-10" data-reveal>
-            <x-cta-card
-                title="Konsultasikan acara Anda"
-                text="Tim kami siap membantu merencanakan konsep acara Anda tanpa biaya tambahan."
-                button-label="Minta Penawaran" />
-        </x-container>
-    </x-section>
+    <x-cta-section button-label="Minta Penawaran" />
 </x-layout>

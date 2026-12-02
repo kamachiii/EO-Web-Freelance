@@ -7,7 +7,8 @@ use Illuminate\Http\Response;
 class RobotstxtController extends Controller
 {
     /**
-     * robots.txt memakai route agar alamat sitemap mengikuti APP_URL
+     * robots.txt memakai route agar alamat sitemap mengikuti domain situs.
+     * Di produksi alamatnya dikunci ke APP_URL oleh AppServiceProvider
      * (docs/AGENTS.md bagian 2 dan 10).
      */
     public function __invoke(): Response
@@ -20,6 +21,9 @@ class RobotstxtController extends Controller
             '',
         ];
 
-        return response(implode("\n", $lines), 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        return response(implode("\n", $lines), 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
     }
 }

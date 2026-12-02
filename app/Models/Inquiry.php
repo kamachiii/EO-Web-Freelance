@@ -29,8 +29,10 @@ class Inquiry extends Model
     ];
 
     /**
-     * Kirim notifikasi ke admin bila penerima sudah dikonfigurasi. Kegagalan
-     * email tidak boleh membatalkan inquiry yang sudah tersimpan.
+     * Kirim notifikasi ke admin bila penerima sudah dikonfigurasi. Email
+     * dikirim setelah respons sampai ke pengunjung, supaya SMTP yang lambat
+     * tidak menahan form. Kegagalan email tidak boleh membatalkan inquiry
+     * yang sudah tersimpan.
      */
     protected static function booted(): void
     {
@@ -41,11 +43,13 @@ class Inquiry extends Model
                 return;
             }
 
-            try {
-                Mail::to($recipient)->send(new InquiryReceived($inquiry));
-            } catch (Throwable $exception) {
-                report($exception);
-            }
+            app()->terminating(function () use ($inquiry, $recipient): void {
+                try {
+                    Mail::to($recipient)->send(new InquiryReceived($inquiry));
+                } catch (Throwable $exception) {
+                    report($exception);
+                }
+            });
         });
     }
 

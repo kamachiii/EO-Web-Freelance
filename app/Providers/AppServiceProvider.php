@@ -2,23 +2,34 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
+    public function boot(): void
     {
-        //
+        $this->lockPublicUrl();
     }
 
     /**
-     * Bootstrap any application services.
+     * Di produksi, canonical, sitemap, robots.txt, dan tautan reset password
+     * memakai APP_URL, bukan header Host dari request. Tanpa ini, Host palsu
+     * atau alamat lain yang menunjuk ke hosting (www, IP, domain sementara)
+     * membuat canonical dan sitemap menunjuk ke alamat itu.
      */
-    public function boot(): void
+    private function lockPublicUrl(): void
     {
-        //
+        $url = config('app.url');
+
+        if (! $this->app->isProduction() || blank($url)) {
+            return;
+        }
+
+        URL::forceRootUrl($url);
+
+        if (str_starts_with($url, 'https://')) {
+            URL::forceScheme('https');
+        }
     }
 }

@@ -75,12 +75,5 @@
         </x-container>
     </x-section>
 
-    <x-section tone="mist">
-        <x-container class="pb-10" data-reveal>
-            <x-cta-card
-                title="Belum yakin pilih paket?"
-                text="Ceritakan kebutuhan acara Anda. Kami bantu memilih cakupan yang paling sesuai."
-                button-label="Konsultasi Gratis" />
-        </x-container>
-    </x-section>
+    <x-cta-section tone="mist" title="Belum yakin pilih paket?" text="Ceritakan kebutuhan acara Anda. Kami bantu memilih cakupan yang paling sesuai." button-label="Konsultasi Gratis" />
 </x-layout>

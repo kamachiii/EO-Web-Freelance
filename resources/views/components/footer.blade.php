@@ -2,26 +2,7 @@
 @use('App\Support\PublicNavigation')
 
 @php
-    $footerMenu = [
-        ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
-        ['label' => 'Tentang', 'route' => 'about', 'active' => request()->routeIs('about')],
-        ['label' => 'Layanan', 'route' => 'services.index', 'active' => request()->routeIs('services.*')],
-        ['label' => 'Layanan Pendukung', 'route' => 'supporting-services.index', 'active' => request()->routeIs('supporting-services.*')],
-    ];
-
-    if (PublicNavigation::portfolio()) {
-        $footerMenu[] = ['label' => 'Portofolio', 'route' => 'portfolio.index', 'active' => request()->routeIs('portfolio.*')];
-    }
-
-    if (PublicNavigation::posts()) {
-        $footerMenu[] = ['label' => 'Artikel', 'route' => 'posts.index', 'active' => request()->routeIs('posts.*')];
-    }
-
-    if (PublicNavigation::packages()) {
-        $footerMenu[] = ['label' => 'Paket', 'route' => 'packages.index', 'active' => request()->routeIs('packages.*')];
-    }
-
-    $footerMenu[] = ['label' => 'Kontak', 'route' => 'contact', 'active' => request()->routeIs('contact*')];
+    $footerMenu = PublicNavigation::footer();
 @endphp
 
 {{--

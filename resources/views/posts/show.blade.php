@@ -1,9 +1,5 @@
 @use('Illuminate\Support\Facades\Storage')
 
-@php
-    $paragraphs = preg_split('/\R{2,}/', trim($post->body)) ?: [];
-@endphp
-
 <x-layout :title="$seo['title']" :description="$seo['description']">
     <x-slot name="head">
         @include('partials.json-ld-breadcrumb', ['items' => [
@@ -54,11 +50,8 @@
                 </figure>
             @endif
 
-            <div class="mt-10 max-w-prose">
-                @foreach ($paragraphs as $paragraph)
-                    <p class="mt-4 text-body-lg text-charcoal first:mt-0">{!! nl2br(e($paragraph)) !!}</p>
-                @endforeach
-            </div>
+            {{-- bodyHtml() membuang HTML mentah dan tautan berbahaya, jadi aman tanpa escape. --}}
+            <div class="post-body mt-10">{!! $post->bodyHtml() !!}</div>
 
             <div class="mt-12 max-w-prose border-t border-line pt-8">
                 <x-cta-card

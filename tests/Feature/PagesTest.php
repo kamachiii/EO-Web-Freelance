@@ -28,7 +28,7 @@ class PagesTest extends TestCase
             'beranda' => [
                 'uri' => '/',
                 'h1' => 'Push Your Limits, Build Your Team',
-                'title' => 'MR Global Events &amp; Solutions | Outbound &amp; Team Building',
+                'title' => 'MR Global Events &amp; Solutions | Outbound &amp; Team Building Bogor',
                 'sees' => [
                     'Kami melayani',
                     'Mengapa Memilih Kami',
@@ -53,7 +53,7 @@ class PagesTest extends TestCase
             'layanan' => [
                 'uri' => '/layanan',
                 'h1' => 'Layanan',
-                'title' => 'Layanan Outbound &amp; Team Building | MR Global',
+                'title' => 'Layanan Outbound &amp; Team Building Bogor | MR Global',
                 'sees' => [
                     'Layanan utama',
                     'Minta Penawaran',
@@ -65,7 +65,7 @@ class PagesTest extends TestCase
             'layanan detail' => [
                 'uri' => '/layanan/outbound-fun-games-team-building',
                 'h1' => 'Outbound Fun Games &amp; Team Building',
-                'title' => 'Outbound Fun Games &amp; Team Building | MR Global',
+                'title' => 'Outbound Fun Games &amp; Team Building | EO Bogor | MR Global',
                 'sees' => [
                     'Program pencairan kebekuan (ice breaking) dan penguatan komunikasi kelompok.',
                     'Minta Penawaran',
