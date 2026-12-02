@@ -52,11 +52,17 @@ class PublicPagesTest extends TestCase
         $this->assertTrue(Post::published()->whereKey($post->getKey())->exists());
     }
 
-    public function test_audience_strip_is_focusable_so_keyboard_users_can_stop_it(): void
+    public function test_audience_strip_scrolls_and_pauses_on_hover(): void
     {
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('class="audience-marquee min-w-0 flex-1" tabindex="0" role="region"', false);
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('class="audience-marquee min-w-0 flex-1"', $html);
+        $this->assertStringContainsString('audience-track', $html);
+
+        $css = (string) file_get_contents(resource_path('css/app.css'));
+
+        $this->assertStringContainsString('.audience-marquee:hover .audience-track', $css);
+        $this->assertStringContainsString('animation-play-state: paused', $css);
     }
 
     public function test_catalog_pages_are_hidden_while_features_are_off(): void

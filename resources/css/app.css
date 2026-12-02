@@ -241,9 +241,8 @@ html.js[data-scrolled-past='true'] .back-to-top {
 
 /*
  * Strip audiens berjalan: dua salinan daftar yang sama, digeser setengah
- * lebar track agar loop mulus. Berhenti saat kursor di atasnya atau saat
- * menerima fokus (Tab atau ketuk), dan menjadi daftar statis yang membungkus
- * saat pengguna meminta reduced motion.
+ * lebar track agar loop mulus. Berhenti saat kursor di atasnya dan menjadi
+ * daftar statis yang membungkus saat pengguna meminta reduced motion.
  */
 .audience-marquee {
     overflow: hidden;
@@ -271,8 +270,7 @@ html.js[data-scrolled-past='true'] .back-to-top {
         animation: audience-marquee 34s linear infinite;
     }
 
-    .audience-marquee:hover .audience-track,
-    .audience-marquee:focus .audience-track {
+    .audience-marquee:hover .audience-track {
         animation-play-state: paused;
     }
 }

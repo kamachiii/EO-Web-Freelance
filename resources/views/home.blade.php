@@ -74,12 +74,12 @@
         </x-container>
     </section>
 
-    {{-- Strip audiens: satu baris berjalan, berhenti saat kursor di atasnya atau saat menerima fokus. --}}
+    {{-- Strip audiens: satu baris berjalan, berhenti saat kursor di atasnya. --}}
     <div class="border-y border-line bg-white">
         <x-container class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-8">
             <p class="shrink-0 text-label font-semibold uppercase tracking-label text-charcoal">Kami melayani</p>
 
-            <div class="audience-marquee min-w-0 flex-1" tabindex="0" role="region" aria-label="Segmen yang kami layani">
+            <div class="audience-marquee min-w-0 flex-1">
                 <div class="audience-track items-center">
                     @foreach ([0, 1] as $copy)
                         <ul class="flex shrink-0 items-center gap-8 pr-8" @if ($copy === 1) aria-hidden="true" @endif>
