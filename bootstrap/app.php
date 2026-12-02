@@ -1,10 +1,11 @@
 <?php
 
+use App\Http\Middleware\ConfiguredTrustProxies;
 use App\Http\Middleware\SecurityHeaders;
-use App\Support\TrustedProxies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -14,12 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // bootstrap berjalan sebelum config tersedia; baca env langsung.
-        $proxies = TrustedProxies::parse(env('TRUSTED_PROXIES'));
-
-        if ($proxies !== null) {
-            $middleware->trustProxies(at: $proxies);
-        }
+        $middleware->replace(TrustProxies::class, ConfiguredTrustProxies::class);
 
         $middleware->append(SecurityHeaders::class);
     })

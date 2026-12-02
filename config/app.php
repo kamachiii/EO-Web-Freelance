@@ -55,6 +55,13 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
+     | Alamat proxy atau CDN yang boleh menentukan skema dan host request
+     | (header X-Forwarded-*). Pisahkan dengan koma, atau "*" bila origin
+     | hanya bisa dijangkau lewat proxy.
+     */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
