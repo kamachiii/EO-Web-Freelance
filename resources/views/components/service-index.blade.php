@@ -25,7 +25,7 @@
         ])>
             @if ($loop->first)
                 <a href="{{ route('services.show', $service) }}"
-                   aria-label="Lihat detail {{ $service->name }}"
+                   aria-labelledby="judul-layanan-{{ $service->id }}"
                    class="group relative grid gap-8 px-4 py-8 transition-colors duration-300 ease-editorial hover:bg-mist focus-visible:bg-mist md:grid-cols-12 md:items-center md:gap-10 md:px-6 md:py-10">
                     <div class="md:col-span-6">
                         <p class="flex items-center gap-3 text-label font-semibold uppercase tracking-label text-charcoal">
@@ -34,7 +34,7 @@
                             <span>Program</span>
                         </p>
 
-                        <h3 class="mt-5 text-pretty font-display text-chapter font-bold tracking-heading text-navy">
+                        <h3 id="judul-layanan-{{ $service->id }}" class="mt-5 text-pretty font-display text-chapter font-bold tracking-heading text-navy">
                             <x-service-name :name="$service->name" />
                         </h3>
 
@@ -63,12 +63,12 @@
                 </a>
             @else
                 <a href="{{ route('services.show', $service) }}"
-                   aria-label="Lihat detail {{ $service->name }}"
+                   aria-labelledby="judul-layanan-{{ $service->id }}"
                    class="group relative grid h-full grid-cols-12 gap-4 px-4 py-6 transition-colors duration-300 ease-editorial hover:bg-mist focus-visible:bg-mist lg:gap-6 lg:px-6 lg:py-7">
                     <div class="col-span-12 flex flex-col md:col-span-9 lg:col-span-7">
                         <div class="flex items-baseline gap-3">
                             <span class="text-label font-semibold tabular-nums text-charcoal" aria-hidden="true">{{ $number }}</span>
-                            <h3 class="text-pretty font-display text-card-lg font-bold tracking-heading text-navy transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5">
+                            <h3 id="judul-layanan-{{ $service->id }}" class="text-pretty font-display text-card-lg font-bold tracking-heading text-navy transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5">
                                 <x-service-name :name="$service->name" />
                             </h3>
                         </div>

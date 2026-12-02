@@ -53,25 +53,25 @@
                             <x-policy-section id="data-yang-dikirim" number="01" title="Data yang dikirim">
                                 <p>Saat Anda mengisi formulir kontak, kami menerima data yang Anda isi sendiri.</p>
 
-                                <ul class="mt-5 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
+                                <ul class="mt-5 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
-                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         Nama
                                     </li>
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
-                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         Nomor WhatsApp
                                     </li>
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
-                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         Email (opsional)
                                     </li>
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body">
-                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         Layanan (opsional)
                                     </li>
                                     <li class="flex items-center gap-3 bg-mist px-5 py-4 text-body sm:col-span-2">
-                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                                        <span class="h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         Pesan
                                     </li>
                                 </ul>
@@ -152,7 +152,7 @@
                                     <dd class="mt-1">
                                         <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                                            class="inline-flex min-h-11 items-center break-all text-body font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:decoration-white">
-                                            {{ WhatsApp::display() }}
+                                            {{ WhatsApp::display() }} <span class="sr-only"> (buka di tab baru)</span>
                                         </a>
                                     </dd>
                                 </div>

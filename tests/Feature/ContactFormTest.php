@@ -146,6 +146,17 @@ class ContactFormTest extends TestCase
             ->assertSee('Kirim email');
     }
 
+    public function test_a_filled_honeypot_explains_what_to_do_instead_of_an_empty_error_list(): void
+    {
+        $this->followingRedirects()
+            ->from(route('contact'))
+            ->post('/kontak', $this->validPayload(['website' => 'http://spam.example']))
+            ->assertSee('1 isian perlu diperbaiki')
+            ->assertSee('Muat ulang halaman lalu coba lagi');
+
+        $this->assertDatabaseCount('inquiries', 0);
+    }
+
     public function test_filled_honeypot_rejects_submission(): void
     {
         $response = $this->post('/kontak', $this->validPayload([
@@ -190,6 +201,37 @@ class ContactFormTest extends TestCase
             ])
             ->assertSee('value="Budi"', false)
             ->assertSee('pesan yang cukup panjang untuk lolos validasi.');
+    }
+
+    public function test_failed_validation_does_not_use_up_the_allowance(): void
+    {
+        foreach (range(1, 8) as $attempt) {
+            $this->post('/kontak', $this->validPayload(['message' => 'pendek']))
+                ->assertSessionHasErrors('message');
+        }
+
+        foreach (range(1, 5) as $i) {
+            $this->post('/kontak', $this->validPayload(['name' => 'Pengirim '.$i]))
+                ->assertRedirect(route('contact').'#formulir');
+        }
+
+        $this->assertDatabaseCount('inquiries', 5);
+    }
+
+    public function test_a_double_submit_does_not_use_up_the_allowance(): void
+    {
+        foreach (range(1, 4) as $i) {
+            $this->post('/kontak', $this->validPayload());
+        }
+
+        $this->assertDatabaseCount('inquiries', 1);
+
+        foreach (range(1, 4) as $i) {
+            $this->post('/kontak', $this->validPayload(['name' => 'Pengirim '.$i]))
+                ->assertRedirect(route('contact').'#formulir');
+        }
+
+        $this->assertDatabaseCount('inquiries', 5);
     }
 
     public function test_too_many_submissions_are_throttled(): void

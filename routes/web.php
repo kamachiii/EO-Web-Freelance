@@ -37,9 +37,11 @@ Route::get('/paket', PackageController::class)->name('packages.index');
 Route::get('/kontak', ContactController::class)->name('contact');
 Route::get('/kebijakan-privasi', PrivacyController::class)->name('privacy');
 
-// Batasi spam dari form Kontak (docs/AGENTS.md bagian 11).
+// Batasi spam dari form Kontak (docs/AGENTS.md bagian 11). Middleware ini
+// membatasi percobaan mentah; jatah inquiry tersimpan (5 per 10 menit per IP)
+// dihitung di StoreInquiryController supaya salah isi tidak mengunci pengunjung.
 Route::post('/kontak', StoreInquiryController::class)
-    ->middleware('throttle:5,10')
+    ->middleware('throttle:30,10')
     ->name('contact.store');
 
 // Crawler tidak butuh sesi: tanpa middleware ini setiap kunjungan bot menulis

@@ -10,7 +10,7 @@
     saat halaman digulir (docs/DESIGN.md bagian 6). Menu mobile memakai
     <details> supaya tetap bisa dibuka tanpa JavaScript.
 --}}
-<header class="site-header relative sticky top-0 z-40 border-b border-line bg-white transition-shadow duration-300 ease-editorial">
+<header class="site-header sticky top-0 z-40 border-b border-line bg-white transition-shadow duration-300 ease-editorial">
     <x-container class="site-header-inner flex items-center justify-between gap-4 py-4 transition-[padding] duration-300 ease-editorial">
         <a href="{{ route('home') }}" class="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-button">
             <img src="{{ asset('images/brand/logo-icon.svg') }}" width="40" height="40" alt="" class="h-10 w-10">
@@ -42,7 +42,7 @@
             </div>
 
             <details class="mobile-menu lg:hidden" data-mobile-menu>
-                <summary class="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-button text-navy transition-colors duration-150 hover:bg-mist [&::-webkit-details-marker]:hidden"
+                <summary class="inline-flex h-11 w-11 list-none items-center justify-center rounded-button text-navy transition-colors duration-150 hover:bg-mist [&::-webkit-details-marker]:hidden"
                          aria-label="Menu">
                     <x-site-icon name="bars-3" class="h-6 w-6" data-menu-icon-open />
                     <x-site-icon name="x-mark" class="h-6 w-6" data-menu-icon-close />

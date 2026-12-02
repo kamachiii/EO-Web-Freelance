@@ -23,10 +23,6 @@
 
             <div class="admin-hero-meta">
                 <span class="admin-hero-date">{{ $todayLabel }}</span>
-                <span class="admin-hero-pill">
-                    <span class="admin-live-dot"></span>
-                    Panel aktif
-                </span>
             </div>
         </section>
 
@@ -62,7 +58,7 @@
                 <span class="admin-kpi-body">
                     <span class="admin-kpi-label">Banner aktif</span>
                     <strong class="admin-kpi-value">{{ $stats['active_banners'] }}</strong>
-                    <span class="admin-kpi-note">tampil di beranda</span>
+                    <span class="admin-kpi-note">hanya yang pertama tampil di beranda</span>
                 </span>
                 <x-filament::icon icon="heroicon-o-arrow-up-right" class="admin-kpi-arrow" />
             </a>

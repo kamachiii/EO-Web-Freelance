@@ -52,10 +52,6 @@ export default {
                 lead: ['clamp(1.0625rem, 1.2vw, 1.25rem)', { lineHeight: '1.6' }],
                 label: ['0.6875rem', { lineHeight: '1.4' }],
 
-                hero: ['2.125rem', { lineHeight: '1.15' }], // H1 34 px
-                'hero-lg': ['3.5rem', { lineHeight: '1.1' }], // H1 56 px
-                section: ['1.625rem', { lineHeight: '1.25' }], // H2 26 px
-                'section-lg': ['2rem', { lineHeight: '1.25' }], // H2 32 px
                 card: ['1rem', { lineHeight: '1.3' }], // H3 16 px
                 'card-lg': ['1.25rem', { lineHeight: '1.3' }], // H3 20 px
                 body: ['0.9375rem', { lineHeight: '1.6' }], // isi 15 px
@@ -69,7 +65,6 @@ export default {
                 button: '10px',
                 card: '14px',
                 cta: '20px',
-                hero: '18px',
             },
 
             // Wadah maksimum 1184 px (docs/DESIGN.md bagian 6).

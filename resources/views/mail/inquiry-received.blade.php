@@ -14,7 +14,7 @@
             <h1 style="margin:8px 0 0;color:#FFFFFF;font-size:24px;line-height:1.3;">Inquiry baru</h1>
         </div>
 
-        <div style="background:#FFFFFF;padding:24px;border:1px solid #D8E2EF;border-top:4px solid #F5821F;">
+        <div style="background:#FFFFFF;padding:24px;border:1px solid #D3DEEC;border-top:4px solid #F5821F;">
             <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">
                 Ada permintaan baru dari formulir kontak website.
             </p>
@@ -38,7 +38,7 @@
                 </tr>
                 <tr>
                     <td style="padding:8px 0;vertical-align:top;"><strong>Masuk</strong></td>
-                    <td style="padding:8px 0;vertical-align:top;">{{ $inquiry->created_at?->timezone(config('app.timezone'))->format('d M Y H:i') }} WIB</td>
+                    <td style="padding:8px 0;vertical-align:top;">{{ $inquiry->created_at?->timezone(config('app.timezone'))->translatedFormat('d F Y H:i') }} WIB</td>
                 </tr>
             </table>
 

@@ -55,11 +55,10 @@
 
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <x-button href="{{ WhatsApp::link($campaign->whatsapp_message) }}"
-                          :wrap="true"
-                          data-cta="whatsapp">
+                          :wrap="true">
                     {{ $campaign->ctaLabel() }}
                 </x-button>
-                <x-button href="{{ route('services.index') }}" variant="outline" data-cta="services">
+                <x-button href="{{ route('services.index') }}" variant="outline">
                     Lihat Program Kami
                 </x-button>
             </div>

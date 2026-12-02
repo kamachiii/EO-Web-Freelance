@@ -34,7 +34,7 @@
                 @foreach ($packages as $package)
                     <li @class([
                         'flex h-full flex-col border bg-white p-6 lg:p-8',
-                        'border-signal ring-1 ring-signal' => $package->is_featured,
+                        'border-navy ring-1 ring-navy' => $package->is_featured,
                         'border-line' => ! $package->is_featured,
                     ])>
                         @if ($package->is_featured)
@@ -57,7 +57,7 @@
                             <ul class="mt-6 divide-y divide-line border-y border-line">
                                 @foreach ($package->features as $feature)
                                     <li class="flex items-start gap-3 py-3 text-small text-charcoal">
-                                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                                        <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-navy" aria-hidden="true"></span>
                                         <span>{{ $feature }}</span>
                                     </li>
                                 @endforeach

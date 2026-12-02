@@ -52,7 +52,7 @@ class StoreInquiryRequest extends FormRequest
             'message.required' => 'Pesan wajib diisi.',
             'message.min' => 'Pesan terlalu pendek; ceritakan singkat jenis acara Anda.',
             'message.max' => 'Pesan terlalu panjang (maksimal :max karakter).',
-            'website.prohibited' => 'Pesan tidak dapat dikirim.',
+            'website.prohibited' => 'Pesan tidak dapat dikirim. Muat ulang halaman lalu coba lagi tanpa mengisi kolom tersembunyi.',
         ];
     }
 

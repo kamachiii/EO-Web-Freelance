@@ -131,9 +131,9 @@ class PagesTest extends TestCase
         $this->assertStringContainsString($h1, $content);
         $this->assertStringContainsString($title, $content);
         $this->assertStringContainsString('<meta name="description" content="', $content);
-        $this->assertStringContainsString('<link rel="canonical"', $content);
+        $this->assertStringContainsString('<link rel="canonical" href="'.url($uri).'">', $content);
         $this->assertStringContainsString('<meta property="og:title"', $content);
-        $this->assertStringContainsString('aria-label="Chat WhatsApp"', $content);
+        $this->assertStringContainsString('aria-label="Chat WhatsApp (buka di tab baru)"', $content);
 
         foreach ($sees as $needle) {
             $this->assertStringContainsString($needle, $content);
@@ -150,7 +150,7 @@ class PagesTest extends TestCase
         libxml_clear_errors();
 
         $xpath = new \DOMXPath($dom);
-        $cards = $xpath->query('//ul[contains(concat(" ", normalize-space(@class), " "), " border-t-2 ")]/li/a[starts-with(@aria-label, "Lihat detail ")]');
+        $cards = $xpath->query('//ul[contains(concat(" ", normalize-space(@class), " "), " border-t-2 ")]/li/a[starts-with(@aria-labelledby, "judul-layanan-")]');
 
         $this->assertCount(Service::active()->count(), $cards);
 

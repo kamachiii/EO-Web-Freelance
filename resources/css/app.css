@@ -96,11 +96,6 @@
         }
     }
 
-    /* Elemen yang dikendalikan Alpine disembunyikan sampai siap; tanpa JS tetap terlihat. */
-    html.js [x-cloak] {
-        display: none !important;
-    }
-
     /* Menu mobile native <details>: tukar ikon tanpa JavaScript. */
     .mobile-menu[open] [data-menu-icon-open],
     .mobile-menu:not([open]) [data-menu-icon-close] {
@@ -200,12 +195,6 @@ html.js[data-scrolled-past='true'] .back-to-top {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
-}
-
-/* Tanpa JavaScript: tombol menu mobile disembunyikan karena tidak bisa berfungsi.
-   Menu tetap terlihat karena x-show tidak diproses. */
-html:not(.js) [data-menu-toggle] {
-    display: none;
 }
 
 /*

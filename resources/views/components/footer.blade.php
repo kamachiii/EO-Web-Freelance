@@ -51,7 +51,7 @@
                         <dd>
                             <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                                class="inline-flex min-h-11 items-center break-all text-body font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors duration-150 hover:decoration-white">
-                                {{ WhatsApp::display() }}
+                                {{ WhatsApp::display() }} <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </dd>
                     </div>

@@ -50,7 +50,8 @@ class SeasonalSpotlightTest extends TestCase
         $response->assertSee('Sub-headline musim uji.');
         $response->assertSee('Sorotan Musim Uji');
         $response->assertSee('Deskripsi sorotan uji.');
-        $response->assertDontSee('Deskripsi internal uji.', 'Catatan internal tidak boleh bocor ke halaman publik.');
+        // assertDontSee tidak punya argumen pesan; argumen kedua adalah flag escape.
+        $this->assertStringNotContainsString('Deskripsi internal uji.', $response->getContent(), 'Catatan internal tidak boleh bocor ke halaman publik.');
         $response->assertSee('Minta Proposal Uji');
         $response->assertSee(rawurlencode('Halo musim uji'), false);
 

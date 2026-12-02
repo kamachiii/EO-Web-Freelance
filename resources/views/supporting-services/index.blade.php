@@ -1,8 +1,8 @@
 <x-layout :title="$seo['title']" :description="$seo['description']">
-    <x-page-cover eyebrow="Add-on"
+    <x-page-cover eyebrow="Tambahan"
                   title="Layanan Pendukung"
                   title-id="judul-pendukung"
-                  intro="Add-on untuk melengkapi acara Anda, dari perlengkapan dan panggung hingga konsumsi dan dokumentasi."
+                  intro="Layanan tambahan untuk melengkapi acara Anda, dari perlengkapan dan panggung hingga konsumsi dan dokumentasi."
                   action-label="Lihat kategori"
                   action-href="#judul-kategori">
         <x-slot:meta>

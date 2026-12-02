@@ -42,10 +42,10 @@
                 </p>
 
                 <div class="mt-8 flex animate-hero-rise flex-col gap-3 sm:flex-row sm:gap-4" style="animation-delay: 240ms">
-                    <x-button href="{{ WhatsApp::link($spotlight?->whatsapp_message) }}" data-cta="whatsapp">
+                    <x-button href="{{ WhatsApp::link($spotlight?->whatsapp_message) }}">
                         {{ $spotlight ? $spotlight->ctaLabel() : 'Konsultasi Gratis Sekarang' }}
                     </x-button>
-                    <x-button href="{{ route('services.index') }}" variant="secondary" data-cta="services">Lihat Program Kami</x-button>
+                    <x-button href="{{ route('services.index') }}" variant="secondary">Lihat Program Kami</x-button>
                 </div>
 
                 <div class="mt-10 animate-hero-rise border-t border-white/20 pt-5" style="animation-delay: 320ms">
@@ -275,7 +275,7 @@
                     <p class="text-label font-semibold uppercase tracking-label text-mist">WhatsApp</p>
                     <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                        class="mt-1 inline-flex min-h-11 items-center text-lead font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors duration-150 hover:decoration-white">
-                        {{ WhatsApp::display() }}
+                        {{ WhatsApp::display() }} <span class="sr-only"> (buka di tab baru)</span>
                     </a>
                 </div>
                 <div>

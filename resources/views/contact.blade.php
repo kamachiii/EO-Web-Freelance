@@ -3,7 +3,7 @@
 @php
     // Kolom form memakai garis navy, teks navy, dan outline fokus global 3 px.
     // Outline global tidak dimatikan supaya pengguna keyboard tetap melihat posisi fokus.
-    $fieldBase = 'w-full rounded-[4px] border bg-white px-4 text-body text-navy transition-colors duration-150 placeholder:text-charcoal/60 hover:border-navy/80 focus:border-navy';
+    $fieldBase = 'w-full rounded-[4px] border bg-white px-4 text-body text-navy transition-colors duration-150 placeholder:text-charcoal/70 hover:border-navy/80 focus:border-navy';
     $fieldBorder = 'border-navy/60';
     $fieldError = 'border-navy ring-2 ring-navy/30';
 
@@ -54,7 +54,7 @@
                         <span class="block text-label font-semibold uppercase tracking-label text-charcoal">WhatsApp</span>
                         <span class="mt-1 block whitespace-nowrap text-body font-semibold sm:text-card-lg">{{ WhatsApp::display() }}</span>
                     </span>
-                    <x-site-icon name="arrow-up-right" class="h-5 w-5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <x-site-icon name="arrow-up-right" class="h-5 w-5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /> <span class="sr-only"> (buka di tab baru)</span>
                 </a>
 
                 <div class="page-cover-email mt-4">
@@ -90,7 +90,7 @@
                         <dd class="mt-2">
                             <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                                class="inline-flex min-h-11 items-center text-card-lg font-semibold text-navy underline decoration-navy/30 underline-offset-4 transition-colors duration-150 hover:decoration-navy">
-                                {{ WhatsApp::display() }}
+                                {{ WhatsApp::display() }} <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                             <p class="text-small text-charcoal">Konsultasi gratis</p>
                         </dd>
@@ -156,9 +156,16 @@
                             <div id="form-errors" class="mt-8 border-2 border-navy bg-white p-6" tabindex="-1">
                                 <h3 class="font-display text-card-lg font-bold text-navy">{{ $errors->count() }} isian perlu diperbaiki</h3>
                                 <ul class="mt-3 list-inside space-y-1 text-body text-charcoal">
-                                    @foreach (['name' => 'nama', 'whatsapp' => 'nomor WhatsApp', 'email' => 'email', 'service_id' => 'layanan', 'message' => 'pesan'] as $field => $label)
+                                    @foreach (['name', 'whatsapp', 'email', 'service_id', 'message', 'website'] as $field)
                                         @if ($errors->has($field))
-                                            <li><a href="#{{ $field }}" class="text-navy underline underline-offset-4">{{ $errors->first($field) }}</a></li>
+                                            <li>
+                                                @if ($field === 'website')
+                                                    {{-- Honeypot: tidak ada kolom terlihat untuk ditautkan. --}}
+                                                    {{ $errors->first($field) }}
+                                                @else
+                                                    <a href="#{{ $field }}" class="text-navy underline underline-offset-4">{{ $errors->first($field) }}</a>
+                                                @endif
+                                            </li>
                                         @endif
                                     @endforeach
                                 </ul>
@@ -169,22 +176,22 @@
                         <div class="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2">
                             <div>
                                 <label for="name" class="block text-small font-semibold text-navy">Nama <span aria-hidden="true">*</span><span class="sr-only">(wajib)</span></label>
-                                <input id="name" name="name" type="text" required autocomplete="name" value="{{ old('name') }}"
+                                <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" value="{{ old('name') }}"
                                        @if ($errors->has('name')) aria-invalid="true" aria-describedby="name-error" @endif
                                        class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('name') ? $fieldError : $fieldBorder }}">
                                 @if ($errors->has('name'))
-                                    <p id="name-error" class="mt-2 text-small font-semibold text-navy" role="alert">{{ $errors->first('name') }}</p>
+                                    <p id="name-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('name') }}</p>
                                 @endif
                             </div>
 
                             <div>
                                 <label for="whatsapp" class="block text-small font-semibold text-navy">Nomor WhatsApp <span aria-hidden="true">*</span><span class="sr-only">(wajib)</span></label>
-                                <input id="whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" value="{{ old('whatsapp') }}"
+                                <input id="whatsapp" name="whatsapp" type="tel" required maxlength="40" inputmode="tel" autocomplete="tel" value="{{ old('whatsapp') }}"
                                        aria-describedby="whatsapp-hint{{ $errors->has('whatsapp') ? ' whatsapp-error' : '' }}"
                                        @if ($errors->has('whatsapp')) aria-invalid="true" @endif
                                        class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('whatsapp') ? $fieldError : $fieldBorder }}">
                                 @if ($errors->has('whatsapp'))
-                                    <p id="whatsapp-error" class="mt-2 text-small font-semibold text-navy" role="alert">{{ $errors->first('whatsapp') }}</p>
+                                    <p id="whatsapp-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('whatsapp') }}</p>
                                 @else
                                     <p id="whatsapp-hint" class="mt-2 text-tiny text-charcoal">Nomor yang bisa kami hubungi, contoh: 0812 3456 7890.</p>
                                 @endif
@@ -192,11 +199,11 @@
 
                             <div>
                                 <label for="email" class="block text-small font-semibold text-navy">Email <span class="font-normal text-charcoal/70">(opsional)</span></label>
-                                <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}"
+                                <input id="email" name="email" type="email" maxlength="160" autocomplete="email" value="{{ old('email') }}"
                                        @if ($errors->has('email')) aria-invalid="true" aria-describedby="email-error" @endif
                                        class="mt-2 h-12 {{ $fieldBase }} {{ $errors->has('email') ? $fieldError : $fieldBorder }}">
                                 @if ($errors->has('email'))
-                                    <p id="email-error" class="mt-2 text-small font-semibold text-navy" role="alert">{{ $errors->first('email') }}</p>
+                                    <p id="email-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('email') }}</p>
                                 @endif
                             </div>
 
@@ -216,18 +223,18 @@
                                     <x-site-icon name="chevron-down" class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy" />
                                 </div>
                                 @if ($errors->has('service_id'))
-                                    <p id="service_id-error" class="mt-2 text-small font-semibold text-navy" role="alert">{{ $errors->first('service_id') }}</p>
+                                    <p id="service_id-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('service_id') }}</p>
                                 @endif
                             </div>
 
                             <div class="sm:col-span-2">
                                 <label for="message" class="block text-small font-semibold text-navy">Pesan <span aria-hidden="true">*</span><span class="sr-only">(wajib)</span></label>
-                                <textarea id="message" name="message" rows="3" required
+                                <textarea id="message" name="message" rows="3" required maxlength="2000"
                                           aria-describedby="message-hint{{ $errors->has('message') ? ' message-error' : '' }}"
                                           @if ($errors->has('message')) aria-invalid="true" @endif
                                           class="mt-2 resize-y py-3 {{ $fieldBase }} {{ $errors->has('message') ? $fieldError : $fieldBorder }}">{{ old('message') }}</textarea>
                                 @if ($errors->has('message'))
-                                    <p id="message-error" class="mt-2 text-small font-semibold text-navy" role="alert">{{ $errors->first('message') }}</p>
+                                    <p id="message-error" class="mt-2 text-small font-semibold text-navy">{{ $errors->first('message') }}</p>
                                 @else
                                     <p id="message-hint" class="mt-2 text-tiny text-charcoal">Ceritakan jenis acara, perkiraan jumlah peserta, dan tanggal bila sudah ada.</p>
                                 @endif
@@ -245,7 +252,7 @@
                                     Ingin langsung chat?
                                     <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener"
                                        class="font-semibold text-navy underline decoration-navy/30 underline-offset-4 transition-colors duration-150 hover:decoration-navy">
-                                        Buka WhatsApp
+                                        Buka WhatsApp <span class="sr-only"> (buka di tab baru)</span>
                                     </a>.
                                 </p>
                                 <p class="mt-4 text-tiny text-charcoal">

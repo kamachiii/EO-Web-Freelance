@@ -28,7 +28,7 @@
                         </li>
                         <li>
                             <a href="{{ WhatsApp::link() }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
-                                Chat WhatsApp
+                                Chat WhatsApp <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </li>
                     </ul>

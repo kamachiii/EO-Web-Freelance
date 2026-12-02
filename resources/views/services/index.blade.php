@@ -16,7 +16,7 @@
         <x-container>
             <div class="grid gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
                 <div class="lg:col-span-7">
-                    <x-eyebrow>Index</x-eyebrow>
+                    <x-eyebrow>Daftar</x-eyebrow>
                     <h2 id="judul-program" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
                         Layanan utama
                     </h2>
@@ -37,7 +37,7 @@
     <x-section tone="mist" aria-labelledby="judul-pendukung">
         <x-container class="grid gap-8 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-6" data-reveal>
-                <x-eyebrow>Add-on</x-eyebrow>
+                <x-eyebrow>Tambahan</x-eyebrow>
                 <h2 id="judul-pendukung" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
                     Lengkapi acara Anda
                 </h2>
@@ -46,7 +46,7 @@
             <div class="lg:col-span-6" data-reveal style="--reveal-delay: 100ms">
                 <p class="max-w-prose text-lead text-charcoal">{{ config('site.supporting_summary') }}</p>
                 <p class="mt-4 max-w-prose text-body text-charcoal">
-                    Tersedia sebagai add-on, mengikuti kebutuhan dan lokasi acara.
+                    Tersedia sebagai tambahan, mengikuti kebutuhan dan lokasi acara.
                 </p>
                 <div class="mt-4">
                     <x-text-link href="{{ route('supporting-services.index') }}" arrow>Lihat layanan pendukung</x-text-link>

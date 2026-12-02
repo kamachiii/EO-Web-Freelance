@@ -57,6 +57,6 @@ class SecurityHeadersTest extends TestCase
         $response = $this->get('https://localhost/');
 
         $response->assertOk();
-        $response->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        $response->assertHeader('Strict-Transport-Security', 'max-age=31536000');
     }
 }

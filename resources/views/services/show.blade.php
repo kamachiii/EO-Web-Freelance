@@ -82,7 +82,7 @@
                                    target="_blank"
                                    rel="noopener"
                                    class="inline-flex min-h-11 items-center font-semibold text-navy underline decoration-navy/30 underline-offset-4 transition-colors duration-150 hover:decoration-navy">
-                                    WhatsApp: {{ WhatsApp::display() }}
+                                    WhatsApp: {{ WhatsApp::display() }} <span class="sr-only"> (buka di tab baru)</span>
                                 </a>
                             </li>
                             <li>
