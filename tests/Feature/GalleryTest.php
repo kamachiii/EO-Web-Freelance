@@ -118,6 +118,12 @@ class GalleryTest extends TestCase
 
         $this->assertDatabaseCount('gallery_photos', 2);
         $this->assertDatabaseHas('gallery_photos', ['caption' => 'Gathering', 'is_active' => true]);
+
+        // Unggahan dikompres: tersimpan sebagai WebP, bukan berkas asli.
+        GalleryPhoto::all()->each(function (GalleryPhoto $photo): void {
+            $this->assertStringEndsWith('.webp', $photo->image);
+            Storage::disk('media')->assertExists($photo->image);
+        });
     }
 
     public function test_admin_form_rejects_a_photo_that_is_too_small(): void

@@ -21,7 +21,7 @@ class GalleryPhotoForm
                     ->description('Gunakan foto kegiatan asli klien atau foto stok berlisensi. Jangan memakai foto dari situs perusahaan lain.')
                     ->schema([
                         // Saat membuat: boleh banyak foto sekaligus, tiap foto jadi satu baris.
-                        FileUpload::make('images')
+                        FormFields::compress(FileUpload::make('images')
                             ->label('Foto (boleh banyak sekaligus)')
                             ->multiple()
                             ->maxFiles(30)
@@ -35,9 +35,9 @@ class GalleryPhotoForm
                             ->required()
                             ->visibleOn('create')
                             ->columnSpanFull()
-                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 4 MB per foto, sampai 30 foto sekali unggah. Foto ditampilkan dengan rasio 4:3, jadi bagian tepinya bisa terpotong.'),
+                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 10 MB per foto, sampai 30 foto sekali unggah. Foto otomatis dikecilkan dan dikompres. Foto ditampilkan dengan rasio 4:3, jadi bagian tepinya bisa terpotong.')),
 
-                        FileUpload::make('image')
+                        FormFields::compress(FileUpload::make('image')
                             ->label('Foto')
                             ->image()
                             ->disk('media')
@@ -49,7 +49,7 @@ class GalleryPhotoForm
                             ->required()
                             ->visibleOn('edit')
                             ->columnSpanFull()
-                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 4 MB.'),
+                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 10 MB. Foto otomatis dikecilkan dan dikompres.')),
                     ])
                     ->columnSpanFull(),
 

@@ -2,11 +2,13 @@
 
 namespace App\Filament\Support;
 
+use App\Support\ImageOptimizer;
 use Closure;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
  * Isian formulir admin yang dipakai berulang. Satu tempat supaya batas
@@ -14,7 +16,8 @@ use Illuminate\Support\Str;
  */
 final class FormFields
 {
-    public const IMAGE_MAX_KB = 4096;
+    /** Batas unggahan mentah; foto dikompres otomatis sebelum disimpan. */
+    public const IMAGE_MAX_KB = 10240;
 
     /**
      * Unggah foto WebP/JPEG/PNG dengan rasio terkunci dan dimensi minimum.
@@ -43,10 +46,32 @@ final class FormFields
             ->rules(["dimensions:min_width={$minWidth},min_height={$minHeight}"])
             ->helperText(trim(
                 "Rasio {$ratio}, minimal {$minWidth}x{$minHeight} px. Foto dipotong otomatis ke {$ratio}. "
-                .'WebP/JPEG/PNG, maksimal '.(self::IMAGE_MAX_KB / 1024).' MB. '.$note
+                .'WebP/JPEG/PNG, maksimal '.(self::IMAGE_MAX_KB / 1024).' MB; otomatis dikecilkan dan dikompres. '.$note
             ));
 
-        return $directory === null ? $upload : $upload->directory($directory);
+        $upload = $directory === null ? $upload : $upload->directory($directory);
+
+        return self::compress($upload);
+    }
+
+    /**
+     * Simpan foto sebagai WebP yang sudah dikecilkan (sisi terpanjang maksimal
+     * ImageOptimizer::MAX_EDGE). Bila foto tidak bisa diproses, foto asli disimpan.
+     */
+    public static function compress(FileUpload $upload): FileUpload
+    {
+        return $upload->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file): ?string {
+            $webp = $file->exists() ? ImageOptimizer::optimize((string) $file->get()) : null;
+
+            if ($webp === null) {
+                return $component->saveUploadedFile($file);
+            }
+
+            $path = trim($component->getDirectory().'/'.Str::random(40).'.webp', '/');
+            $component->getDisk()->put($path, $webp, $component->getVisibility() === 'public' ? 'public' : []);
+
+            return $path;
+        });
     }
 
     public static function slug(int $maxLength, string $helperText): TextInput

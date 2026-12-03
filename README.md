@@ -70,6 +70,7 @@ retensi data pengunjung di sisi situs.
   aktif yang tampil; prioritas tertinggi menang. Pratinjau admin memakai
   `/?preview={id}` dan diberi `noindex`.
 - Foto dokumentasi diisi admin di menu **Galeri foto** (boleh banyak foto sekali unggah). Foto bisa dikaitkan ke satu layanan (tampil juga di halaman layanan itu) dan ditandai "Tampilkan di beranda" untuk strip beranda. Halaman `/galeri` dan menunya tersembunyi selama belum ada foto aktif. Beberapa banner aktif berfoto bergantian di hero beranda.
+- Foto unggahan otomatis dikecilkan (sisi terpanjang 1600 px) dan disimpan sebagai WebP, jadi foto ponsel 5-8 MB menjadi sekitar 150-400 KB. Batas unggah mentah 10 MB. Untuk foto yang sudah terlanjur diunggah, jalankan `php artisan images:optimize --dry-run` untuk melihat perkiraan hemat, lalu `php artisan images:optimize`. Butuh ekstensi `php-gd` dengan WebP.
 - Foto banner, layanan, portofolio, dan artikel disimpan di
   `public/images/hero` dan `public/images/media` tanpa `storage:link`.
 
@@ -103,9 +104,10 @@ cukup Nginx, PHP 8.4 FPM, dan Composer.
 7. `php artisan filament:assets`
 8. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
 9. Document root Nginx mengarah ke `public`; `public/build` ikut ter-deploy.
-10. Pastikan `public/images/hero`, `public/images/media`, `storage`, dan
+10. Naikkan batas unggah: PHP `upload_max_filesize=12M` dan `post_max_size=14M`, Nginx `client_max_body_size 14m;`. Tanpa ini unggahan foto di atas 1-2 MB ditolak server.
+11. Pastikan `public/images/hero`, `public/images/media`, `storage`, dan
     `bootstrap/cache` writable oleh user PHP-FPM.
-11. Jadwalkan backup (lihat di bawah). Tidak perlu cron Laravel atau queue worker.
+12. Jadwalkan backup (lihat di bawah). Tidak perlu cron Laravel atau queue worker.
 
 `public/build` dilacak git. Aset Filament tidak dilacak, jadi langkah
 `filament:assets` wajib dijalankan di server.
