@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Banner;
+use App\Models\GalleryPhoto;
 use App\Models\Package;
 use App\Models\PortfolioItem;
 use App\Models\Post;
@@ -45,6 +46,10 @@ class SitemapController extends Controller
             $homeDates[] = PortfolioItem::query()->where('is_active', true)->max('updated_at');
         }
 
+        if (PublicNavigation::gallery()) {
+            $homeDates[] = GalleryPhoto::query()->where('is_active', true)->max('updated_at');
+        }
+
         if (PublicNavigation::posts()) {
             $homeDates[] = Post::query()->where('is_published', true)->max('updated_at');
         }
@@ -73,6 +78,10 @@ class SitemapController extends Controller
             foreach (PortfolioItem::active()->get() as $item) {
                 $add(route('portfolio.show', $item->slug), $item->updated_at?->toAtomString());
             }
+        }
+
+        if (PublicNavigation::gallery()) {
+            $add(route('gallery.index'), $this->latest([GalleryPhoto::query()->where('is_active', true)->max('updated_at')]));
         }
 
         if (PublicNavigation::posts()) {

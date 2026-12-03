@@ -3,6 +3,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PortfolioController;
@@ -29,6 +30,7 @@ Route::get('/tentang', AboutController::class)->name('about');
 Route::get('/layanan', ServiceController::class)->name('services.index');
 Route::get('/layanan/{service}', ServiceDetailController::class)->name('services.show');
 Route::get('/layanan-pendukung', SupportingServiceController::class)->name('supporting-services.index');
+Route::get('/galeri', GalleryController::class)->name('gallery.index');
 Route::get('/portofolio', PortfolioController::class)->name('portfolio.index');
 Route::get('/portofolio/{slug}', PortfolioDetailController::class)->name('portfolio.show');
 Route::get('/artikel', PostController::class)->name('posts.index');

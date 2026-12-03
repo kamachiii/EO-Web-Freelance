@@ -48,7 +48,7 @@ class BannerForm
                         Toggle::make('is_active')
                             ->label('Aktif')
                             ->default(true)
-                            ->helperText('Hanya banner aktif dengan urutan terkecil yang tampil di beranda.'),
+                            ->helperText('Banner aktif yang berfoto bergantian di beranda (maksimal 6, sesuai urutan). Teks dan label hero memakai banner dengan urutan terkecil.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),

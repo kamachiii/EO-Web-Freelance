@@ -6,6 +6,7 @@ use App\Models\Concerns\DeletesReplacedFiles;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['name', 'slug', 'excerpt', 'description', 'activities', 'duration', 'capacity', 'location', 'image_path', 'image_alt', 'sort_order', 'is_active'])]
@@ -16,6 +17,11 @@ class Service extends Model
     protected static function fileFields(): array
     {
         return ['image_path' => 'media'];
+    }
+
+    public function galleryPhotos(): HasMany
+    {
+        return $this->hasMany(GalleryPhoto::class);
     }
 
     /**

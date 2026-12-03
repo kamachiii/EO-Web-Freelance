@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Banner;
+use App\Models\GalleryPhoto;
 use App\Models\SeasonalSegment;
 use App\Models\Service;
 use App\Models\Testimonial;
@@ -27,8 +28,14 @@ class HomeController extends Controller
             $spotlight = SeasonalSegment::current()->first();
         }
 
+        $banners = Banner::active()->get();
+
         return view('home', [
-            'banner' => Banner::active()->first(),
+            'banner' => $banners->first(),
+            'banners' => $banners,
+            'galleryPhotos' => config('site.features.gallery')
+                ? GalleryPhoto::active()->where('is_featured', true)->limit(6)->get()
+                : collect(),
             'services' => Service::active()->get(),
             'spotlight' => $spotlight,
             'spotlightServices' => $spotlight?->featuredServices() ?? collect(),

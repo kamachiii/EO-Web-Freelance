@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Filament\Resources\GalleryPhotos\Schemas;
+
+use App\Filament\Support\FormFields;
+use App\Models\Service;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+
+class GalleryPhotoForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Section::make('Foto')
+                    ->description('Gunakan foto kegiatan asli klien atau foto stok berlisensi. Jangan memakai foto dari situs perusahaan lain.')
+                    ->schema([
+                        // Saat membuat: boleh banyak foto sekaligus, tiap foto jadi satu baris.
+                        FileUpload::make('images')
+                            ->label('Foto (boleh banyak sekaligus)')
+                            ->multiple()
+                            ->maxFiles(30)
+                            ->reorderable()
+                            ->image()
+                            ->disk('media')
+                            ->visibility('public')
+                            ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
+                            ->maxSize(FormFields::IMAGE_MAX_KB)
+                            ->rules(['dimensions:min_width=800,min_height=600'])
+                            ->required()
+                            ->visibleOn('create')
+                            ->columnSpanFull()
+                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 4 MB per foto, sampai 30 foto sekali unggah. Foto ditampilkan dengan rasio 4:3, jadi bagian tepinya bisa terpotong.'),
+
+                        FileUpload::make('image')
+                            ->label('Foto')
+                            ->image()
+                            ->disk('media')
+                            ->visibility('public')
+                            ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
+                            ->maxSize(FormFields::IMAGE_MAX_KB)
+                            ->imageEditor()
+                            ->rules(['dimensions:min_width=800,min_height=600'])
+                            ->required()
+                            ->visibleOn('edit')
+                            ->columnSpanFull()
+                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 4 MB.'),
+                    ])
+                    ->columnSpanFull(),
+
+                Section::make('Keterangan dan tampilan')
+                    ->description('Saat mengunggah banyak foto, keterangan dan pilihan di bawah berlaku untuk semuanya. Bisa diubah per foto setelahnya.')
+                    ->schema([
+                        TextInput::make('caption')
+                            ->label('Keterangan singkat')
+                            ->maxLength(160)
+                            ->helperText('Contoh: Outbound karyawan di Puncak, Maret 2026. Tampil di bawah foto.'),
+                        TextInput::make('alt')
+                            ->label('Teks alternatif')
+                            ->maxLength(255)
+                            ->helperText('Jelaskan isi foto untuk pembaca layar dan Google. Kosong = memakai keterangan.'),
+                        Select::make('service_id')
+                            ->label('Layanan terkait')
+                            ->options(fn (): array => Service::query()->orderBy('sort_order')->pluck('name', 'id')->all())
+                            ->native(false)
+                            ->placeholder('Tidak terkait layanan tertentu')
+                            ->helperText('Foto tampil juga di halaman layanan ini dan bisa difilter di galeri.'),
+                        FormFields::sortOrder('Angka kecil tampil lebih dulu.'),
+                        Toggle::make('is_featured')
+                            ->label('Tampilkan di beranda')
+                            ->helperText('Foto bertanda ini masuk strip dokumentasi di beranda.'),
+                        Toggle::make('is_active')
+                            ->label('Tampilkan di situs')
+                            ->default(true),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
+            ]);
+    }
+}

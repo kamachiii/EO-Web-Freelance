@@ -48,7 +48,7 @@
     "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-R-PGad9i.css",
+    "file": "assets/app-Dhf7qxzx.css",
     "name": "app",
     "names": [
       "app.css"
@@ -84,7 +84,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-6H1yjWNY.js",
+    "file": "assets/app-BoO2uxFa.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

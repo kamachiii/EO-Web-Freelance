@@ -69,6 +69,7 @@ retensi data pengunjung di sisi situs.
 - Musim berjalan diatur dari **Kalender Musiman** di panel. Hanya satu musim
   aktif yang tampil; prioritas tertinggi menang. Pratinjau admin memakai
   `/?preview={id}` dan diberi `noindex`.
+- Foto dokumentasi diisi admin di menu **Galeri foto** (boleh banyak foto sekali unggah). Foto bisa dikaitkan ke satu layanan (tampil juga di halaman layanan itu) dan ditandai "Tampilkan di beranda" untuk strip beranda. Halaman `/galeri` dan menunya tersembunyi selama belum ada foto aktif. Beberapa banner aktif berfoto bergantian di hero beranda.
 - Foto banner, layanan, portofolio, dan artikel disimpan di
   `public/images/hero` dan `public/images/media` tanpa `storage:link`.
 

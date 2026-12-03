@@ -2,7 +2,18 @@
 @use('App\Support\WhatsApp')
 
 @php
-    $heroImage = HeroImage::resolve($banner);
+    // Beberapa banner aktif berfoto bergantian sebagai slide; teks hero memakai banner pertama.
+    $slides = $banners
+        ->filter(fn ($item) => $item->image_desktop || $item->image_mobile)
+        ->take(6)
+        ->map(fn ($item) => HeroImage::resolve($item))
+        ->values();
+
+    if ($slides->isEmpty()) {
+        $slides = collect([HeroImage::resolve($banner)]);
+    }
+
+    $heroImage = $slides->first();
 @endphp
 
 <x-layout :title="$seo['title']" :description="$seo['description']">
@@ -55,20 +66,35 @@
             </div>
 
             {{-- Foto stok sementara dari Pexels; kreditnya dicatat internal, tidak ditampilkan. --}}
-            <figure class="lg:col-span-6">
-                <div class="overflow-hidden bg-mist">
-                    <picture>
-                        <source media="(min-width: 1024px)"
-                                srcset="{{ $heroImage['desktop_srcset'] ?: $heroImage['desktop'] }}"
-                                sizes="(min-width: 1280px) 544px, calc(50vw - 3rem)">
-                        <img src="{{ $heroImage['mobile'] }}"
-                             @if ($heroImage['mobile_srcset']) srcset="{{ $heroImage['mobile_srcset'] }}" sizes="calc(100vw - 2.5rem)" @endif
-                             width="{{ $heroImage['mobile_width'] }}"
-                             height="{{ $heroImage['mobile_height'] }}"
-                             alt="{{ $heroImage['alt'] }}"
-                             fetchpriority="high" loading="eager" decoding="async"
-                             class="aspect-[7/4] w-full object-cover lg:aspect-[6/5]">
-                    </picture>
+            <figure class="lg:col-span-6" @if ($slides->count() > 1) data-hero-slider @endif>
+                <div class="relative grid overflow-hidden bg-mist">
+                    @foreach ($slides as $slide)
+                        <picture @class(['hero-slide [grid-area:1/1]', 'is-active' => $loop->first])
+                                 @if (! $loop->first) aria-hidden="true" @endif>
+                            <source media="(min-width: 1024px)"
+                                    srcset="{{ $slide['desktop_srcset'] ?: $slide['desktop'] }}"
+                                    sizes="(min-width: 1280px) 544px, calc(50vw - 3rem)">
+                            <img src="{{ $slide['mobile'] }}"
+                                 @if ($slide['mobile_srcset']) srcset="{{ $slide['mobile_srcset'] }}" sizes="calc(100vw - 2.5rem)" @endif
+                                 width="{{ $slide['mobile_width'] }}"
+                                 height="{{ $slide['mobile_height'] }}"
+                                 alt="{{ $loop->first ? $slide['alt'] : '' }}"
+                                 @if ($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif
+                                 decoding="async"
+                                 class="aspect-[7/4] h-full w-full object-cover lg:aspect-[6/5]">
+                        </picture>
+                    @endforeach
+
+                    @if ($slides->count() > 1)
+                        <div class="absolute bottom-3 left-3 flex gap-2" role="group" aria-label="Pilih foto">
+                            @foreach ($slides as $slide)
+                                <button type="button" data-hero-dot
+                                        class="hero-dot"
+                                        aria-label="Foto {{ $loop->iteration }}"
+                                        @if ($loop->first) aria-current="true" @endif></button>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </figure>
         </x-container>
@@ -207,6 +233,27 @@
             </div>
         </x-container>
     </x-section>
+
+    {{-- Strip dokumentasi: foto bertanda "Tampilkan di beranda"; tersembunyi selama kosong. --}}
+    @if ($galleryPhotos->isNotEmpty())
+        <x-section tone="mist" aria-labelledby="judul-dokumentasi">
+            <x-container>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+                    <div>
+                        <x-eyebrow>Dokumentasi</x-eyebrow>
+                        <h2 id="judul-dokumentasi" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
+                            Momen dari lapangan
+                        </h2>
+                    </div>
+                    @if (\App\Support\PublicNavigation::gallery())
+                        <x-text-link href="{{ route('gallery.index') }}" arrow>Lihat semua foto</x-text-link>
+                    @endif
+                </div>
+
+                <x-photo-grid :photos="$galleryPhotos" group="beranda" class="mt-10" data-reveal style="--reveal-delay: 100ms" />
+            </x-container>
+        </x-section>
+    @endif
 
     @if ($testimonials->isNotEmpty())
         <x-section tone="mist" aria-labelledby="judul-testimoni">

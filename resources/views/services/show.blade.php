@@ -170,6 +170,21 @@
         </x-container>
     </x-section>
 
+    @if ($galleryPhotos->isNotEmpty())
+        <x-section aria-labelledby="judul-foto-layanan">
+            <x-container>
+                <div data-reveal>
+                    <x-eyebrow>Dokumentasi</x-eyebrow>
+                    <h2 id="judul-foto-layanan" class="mt-4 font-display text-chapter font-bold tracking-heading text-navy">
+                        Foto kegiatan
+                    </h2>
+                </div>
+
+                <x-photo-grid :photos="$galleryPhotos" :group="'layanan'" class="mt-10" data-reveal style="--reveal-delay: 100ms" />
+            </x-container>
+        </x-section>
+    @endif
+
     @if ($otherServices->isNotEmpty())
         <x-section aria-labelledby="judul-layanan-lain">
             <x-container>

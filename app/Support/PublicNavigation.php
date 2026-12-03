@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\GalleryPhoto;
 use App\Models\Package;
 use App\Models\PortfolioItem;
 use App\Models\Post;
@@ -17,6 +18,12 @@ final class PublicNavigation
     {
         return (bool) config('site.features.portfolio')
             && PortfolioItem::query()->active()->exists();
+    }
+
+    public static function gallery(): bool
+    {
+        return (bool) config('site.features.gallery')
+            && GalleryPhoto::query()->active()->exists();
     }
 
     public static function posts(): bool
@@ -68,6 +75,10 @@ final class PublicNavigation
 
         if (self::portfolio()) {
             $items[] = ['label' => 'Portofolio', 'route' => 'portfolio.index', 'pattern' => 'portfolio.*'];
+        }
+
+        if (self::gallery()) {
+            $items[] = ['label' => 'Galeri', 'route' => 'gallery.index', 'pattern' => 'gallery.*'];
         }
 
         if (self::posts()) {

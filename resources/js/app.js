@@ -144,3 +144,101 @@ document.querySelectorAll('form[data-submit-once]').forEach((form) => {
         }
     });
 });
+
+/*
+ * Lightbox foto memakai <dialog> native: Escape dan fokus ditangani peramban.
+ * JavaScript hanya mengisi gambar dan memindahkan foto sebelum/berikutnya
+ * di dalam kelompok yang sama.
+ */
+const lightbox = document.querySelector('[data-lightbox-dialog]');
+
+if (lightbox && typeof lightbox.showModal === 'function') {
+    const image = lightbox.querySelector('[data-lightbox-image]');
+    const caption = lightbox.querySelector('[data-lightbox-caption]');
+    const count = lightbox.querySelector('[data-lightbox-count]');
+    let items = [];
+    let index = 0;
+    let opener = null;
+
+    const show = (next) => {
+        index = (next + items.length) % items.length;
+        const item = items[index];
+
+        image.src = item.dataset.full;
+        image.alt = item.dataset.alt || '';
+        caption.textContent = item.dataset.caption || '';
+        count.textContent = `${index + 1} / ${items.length}`;
+    };
+
+    document.querySelectorAll('[data-lightbox]').forEach((button) => {
+        button.addEventListener('click', () => {
+            opener = button;
+            items = [...document.querySelectorAll(`[data-lightbox="${button.dataset.lightbox}"]`)];
+            show(items.indexOf(button));
+            lightbox.querySelectorAll('[data-lightbox-prev], [data-lightbox-next]').forEach((control) => {
+                control.hidden = items.length < 2;
+            });
+            lightbox.showModal();
+        });
+    });
+
+    lightbox.querySelector('[data-lightbox-prev]').addEventListener('click', () => show(index - 1));
+    lightbox.querySelector('[data-lightbox-next]').addEventListener('click', () => show(index + 1));
+    lightbox.querySelector('[data-lightbox-close]').addEventListener('click', () => lightbox.close());
+
+    // Klik di area gelap menutup; klik pada foto atau tombol tidak.
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            lightbox.close();
+        }
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            show(index - 1);
+        } else if (event.key === 'ArrowRight') {
+            show(index + 1);
+        }
+    });
+
+    lightbox.addEventListener('close', () => {
+        image.src = '';
+        opener?.focus();
+    });
+}
+
+/*
+ * Slide hero: ganti foto tiap 5 detik. Berhenti saat kursor atau fokus di atasnya,
+ * saat tab tersembunyi, dan tidak jalan otomatis bila pengguna memilih gerak minimal.
+ * Tanpa JavaScript, foto pertama tetap tampil.
+ */
+document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
+    const slides = [...slider.querySelectorAll('.hero-slide')];
+    const dots = [...slider.querySelectorAll('[data-hero-dot]')];
+    let current = 0;
+    let paused = false;
+
+    const go = (next) => {
+        current = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('is-active', i === current);
+            slide.toggleAttribute('aria-hidden', i !== current);
+        });
+        dots.forEach((dot, i) => (i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    };
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+    slider.addEventListener('mouseenter', () => (paused = true));
+    slider.addEventListener('mouseleave', () => (paused = false));
+    slider.addEventListener('focusin', () => (paused = true));
+    slider.addEventListener('focusout', () => (paused = false));
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(() => {
+            if (!paused && !document.hidden) {
+                go(current + 1);
+            }
+        }, 5000);
+    }
+});

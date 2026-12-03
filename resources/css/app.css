@@ -335,3 +335,32 @@ html.js[data-scrolled-past='true'] .back-to-top {
         display: none;
     }
 }
+
+/* Slide hero beranda: semua foto bertumpuk, hanya yang aktif terlihat. */
+.hero-slide {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+.hero-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid #ffffff;
+    background: transparent;
+    box-shadow: 0 0 0 1px rgba(15, 37, 71, 0.4);
+    cursor: pointer;
+}
+
+.hero-dot[aria-current="true"] {
+    background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        transition: none;
+    }
+}

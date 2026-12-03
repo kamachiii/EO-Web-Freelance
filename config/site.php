@@ -181,6 +181,10 @@ return [
             'title' => 'Kontak dan Konsultasi Gratis | MR Global Events & Solutions',
             'description' => 'Konsultasi gratis via WhatsApp, atau kirim pesan untuk meminta penawaran acara perusahaan, instansi, komunitas, dan sekolah.',
         ],
+        'gallery' => [
+            'title' => 'Galeri Foto Kegiatan | MR Global Events & Solutions',
+            'description' => 'Foto dokumentasi kegiatan outbound, team building, adventure, dan MICE bersama MR Global Events & Solutions.',
+        ],
         'portfolio' => [
             'title' => 'Portofolio Event | MR Global Events & Solutions',
             'description' => 'Dokumentasi dan cerita event yang ditangani MR Global Events & Solutions, dari outbound dan team building hingga MICE.',
@@ -205,6 +209,7 @@ return [
     'features' => [
         'testimonials' => true,
         'portfolio' => true,
+        'gallery' => true,
         'packages' => true,
         'blog' => true,
         'seasonal_spotlight' => true,
