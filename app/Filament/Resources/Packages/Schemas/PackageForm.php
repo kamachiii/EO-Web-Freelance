@@ -3,12 +3,13 @@
 namespace App\Filament\Resources\Packages\Schemas;
 
 use App\Filament\Support\FormFields;
+use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class PackageForm
 {
@@ -16,8 +17,8 @@ class PackageForm
     {
         return $schema
             ->components([
-                Section::make('Identitas paket')
-                    ->schema([
+                FormLayout::tabs([
+                    FormLayout::tab('Identitas', Heroicon::OutlinedIdentification, [
                         TextInput::make('name')
                             ->label('Nama paket')
                             ->required()
@@ -33,34 +34,29 @@ class PackageForm
                         TextInput::make('price_label')
                             ->label('Label harga')
                             ->maxLength(80)
-                            ->helperText('Isi teks seperti “Hubungi kami” selama harga resmi belum ada. Jangan mengarang angka.'),
-                    ])
-                    ->columns(2)
-                    ->columnSpanFull(),
+                            ->columnSpanFull()
+                            ->helperText('Isi teks seperti "Hubungi kami" selama harga resmi belum ada. Jangan mengarang angka.'),
+                    ]),
 
-                Section::make('Isi paket')
-                    ->schema([
+                    FormLayout::tab('Isi paket', Heroicon::OutlinedListBullet, [
                         TagsInput::make('features')
                             ->label('Poin layanan')
                             ->placeholder('Tambah poin, lalu tekan Enter')
                             ->helperText('Tekan Enter setelah setiap poin. Contoh: Dokumentasi foto dan video.')
                             ->columnSpanFull(),
-                    ])
-                    ->columnSpanFull(),
+                    ], null, 1),
 
-                Section::make('Status')
-                    ->schema([
-                        Toggle::make('is_featured')
-                            ->label('Sorot di beranda')
-                            ->default(false),
+                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
                         Toggle::make('is_active')
                             ->label('Tampilkan di situs')
                             ->default(false)
                             ->helperText('Paket nonaktif tetap tersimpan tapi tidak tampil di situs.'),
+                        Toggle::make('is_featured')
+                            ->label('Sorot di beranda')
+                            ->default(false),
                         FormFields::sortOrder(),
-                    ])
-                    ->columns(3)
-                    ->columnSpanFull(),
+                    ]),
+                ]),
             ]);
     }
 }

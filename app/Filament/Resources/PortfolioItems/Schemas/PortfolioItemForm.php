@@ -3,12 +3,13 @@
 namespace App\Filament\Resources\PortfolioItems\Schemas;
 
 use App\Filament\Support\FormFields;
+use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class PortfolioItemForm
 {
@@ -16,9 +17,8 @@ class PortfolioItemForm
     {
         return $schema
             ->components([
-                Section::make('Informasi event')
-                    ->description('Data ini dipakai di galeri portofolio. Kosongkan bagian yang belum diketahui.')
-                    ->schema([
+                FormLayout::tabs([
+                    FormLayout::tab('Event', Heroicon::OutlinedCalendarDays, [
                         TextInput::make('title')
                             ->label('Judul')
                             ->required()
@@ -41,37 +41,32 @@ class PortfolioItemForm
                         TextInput::make('location')
                             ->label('Lokasi')
                             ->maxLength(160)
+                            ->columnSpanFull()
                             ->helperText('Contoh: Bandung, Jawa Barat.'),
-                    ])
-                    ->columns(2)
-                    ->columnSpanFull(),
+                    ], 'Data ini dipakai di galeri portofolio. Kosongkan bagian yang belum diketahui.'),
 
-                Section::make('Media dan cerita')
-                    ->schema([
-                        FormFields::imageUpload('image', 'Foto utama', 'media', '16:9', 1200, 675, directory: 'portfolio', note: 'Jangan pakai foto tanpa izin klien.'),
+                    FormLayout::tab('Media dan cerita', Heroicon::OutlinedPhoto, [
+                        FormFields::imageUpload('image', 'Foto utama', 'media', '16:9', 1200, 675, directory: 'portfolio', note: 'Jangan pakai foto tanpa izin klien.')
+                            ->columnSpanFull(),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->rows(4)
                             ->columnSpanFull()
                             ->helperText('Ceritakan kebutuhan klien dan solusi yang diberikan. Jangan mengarang angka peserta atau hasil.'),
-                    ])
-                    ->columns(2)
-                    ->columnSpanFull(),
+                    ]),
 
-                Section::make('Status')
-                    ->schema([
-                        Toggle::make('is_featured')
-                            ->label('Sorot di beranda')
-                            ->default(false)
-                            ->helperText('Hanya jika portofolio ini layak tampil paling depan.'),
+                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
                         Toggle::make('is_active')
                             ->label('Tampilkan di situs')
                             ->default(false)
                             ->helperText('Biarkan nonaktif sampai foto dan izin klien siap.'),
+                        Toggle::make('is_featured')
+                            ->label('Sorot di beranda')
+                            ->default(false)
+                            ->helperText('Hanya jika portofolio ini layak tampil paling depan.'),
                         FormFields::sortOrder('Angka lebih kecil tampil lebih dulu.'),
-                    ])
-                    ->columns(3)
-                    ->columnSpanFull(),
+                    ]),
+                ]),
             ]);
     }
 }

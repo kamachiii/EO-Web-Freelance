@@ -1819,3 +1819,270 @@ body:has(.admin-dashboard) .fi-header {
     padding-top: 0.75rem;
     border-top: 1px solid var(--mr-line);
 }
+
+/* Form bertab di modal dan halaman: tab seperti pil, isi tanpa kartu bersarang. */
+
+.mr-form-tabs > .fi-tabs {
+    gap: 0.25rem;
+    margin-bottom: 1.1rem;
+    padding: 0.3rem;
+    border: 1px solid var(--mr-line);
+    border-radius: 12px;
+    background: var(--mr-mist);
+    box-shadow: none;
+    overflow-x: auto;
+}
+
+.mr-form-tabs .fi-tabs-item {
+    flex-shrink: 0;
+    gap: 0.45rem;
+    border-radius: 9px;
+    padding: 0.5rem 0.85rem;
+    color: var(--mr-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.mr-form-tabs .fi-tabs-item:hover {
+    color: var(--mr-navy);
+}
+
+.mr-form-tabs .fi-tabs-item.fi-active {
+    background: #ffffff;
+    color: var(--mr-navy);
+    box-shadow: 0 1px 2px rgba(20, 48, 91, 0.12), 0 0 0 1px var(--mr-line);
+}
+
+.mr-form-tabs .fi-tabs-item.fi-active .fi-icon {
+    color: var(--mr-signal);
+}
+
+.mr-form-tabs > .fi-sc-tabs-tab {
+    padding: 0.25rem 0.15rem 0.5rem;
+}
+
+.mr-tab-intro {
+    margin: 0 0 0.25rem;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--mr-signal);
+    color: var(--mr-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+/* Header dan footer modal lebih lega. */
+.fi-modal-header {
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--mr-line);
+}
+
+.fi-modal-heading {
+    color: var(--mr-navy);
+    font-family: var(--mr-font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.fi-modal-content {
+    padding: 1.25rem 1.5rem;
+}
+
+.fi-modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--mr-line);
+    background: #f7fafe;
+}
+
+/* Pemilih tema musiman */
+
+.season-picker {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (max-width: 34rem) {
+    .season-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.season-picker-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.6rem 0.6rem 0.75rem;
+    border: 1.5px solid var(--mr-line);
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.season-picker-card:hover {
+    border-color: #b9cde8;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -16px rgba(20, 48, 91, 0.5);
+}
+
+.season-picker-card:focus-visible {
+    outline: 3px solid rgba(245, 130, 31, 0.5);
+    outline-offset: 2px;
+}
+
+.season-picker-card.is-selected {
+    border-color: var(--mr-navy);
+    box-shadow: 0 0 0 3px rgba(20, 48, 91, 0.14);
+}
+
+.season-picker-preview {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 0.45rem;
+    border: 1px solid var(--mr-line);
+    border-radius: 9px;
+    aspect-ratio: 2 / 1;
+    background: #ffffff;
+}
+
+.season-picker-bar {
+    position: relative;
+    flex: 0 0 14%;
+}
+
+.season-picker-bar i,
+.season-picker-bar b {
+    position: absolute;
+    top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    opacity: 0.9;
+}
+
+.season-picker-bar i {
+    left: 8%;
+    width: 3px;
+    border-radius: 50%;
+}
+
+.season-picker-bar b {
+    left: 14%;
+    width: 30%;
+}
+
+.season-picker-hero {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.22rem;
+    padding: 0.5rem;
+    background: #14305b;
+}
+
+.season-picker-text {
+    display: block;
+    width: 70%;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.season-picker-text.is-short {
+    width: 45%;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.season-picker-ornaments {
+    position: absolute;
+    top: 0;
+    right: 0.5rem;
+    display: flex;
+    gap: 0.28rem;
+}
+
+.season-picker-ornaments i {
+    display: block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+}
+
+.season-picker-ornaments i:nth-child(1) { margin-top: 0.35rem; }
+.season-picker-ornaments i:nth-child(2) { margin-top: 0.85rem; }
+.season-picker-ornaments i:nth-child(3) { margin-top: 0.15rem; }
+
+.season-picker-ornaments i::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: inherit;
+}
+
+.season-picker-trim {
+    display: block;
+    flex: 0 0 2px;
+}
+
+.season-picker-preview-none {
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.8rem;
+    background: repeating-linear-gradient(135deg, #f7fafe 0 6px, #eef3fa 6px 12px);
+}
+
+.season-picker-none-line {
+    display: block;
+    width: 65%;
+    height: 5px;
+    border-radius: 3px;
+    background: #c9d5e6;
+}
+
+.season-picker-none-line.is-short {
+    width: 40%;
+}
+
+.season-picker-name {
+    padding-inline: 0.15rem;
+    color: var(--mr-navy);
+    font-family: var(--mr-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.season-picker-hint {
+    padding-inline: 0.15rem;
+    color: var(--mr-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.season-picker-check {
+    position: absolute;
+    top: 0.95rem;
+    right: 0.95rem;
+    display: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--mr-navy);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.season-picker-card.is-selected .season-picker-check {
+    display: inline-flex;
+}

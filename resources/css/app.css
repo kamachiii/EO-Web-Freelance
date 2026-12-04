@@ -511,3 +511,48 @@ html[data-season-theme] .season-hero {
 .season-track::-webkit-scrollbar {
     display: none;
 }
+
+/* Polesan musiman: cahaya hero, band sorotan bernuansa tema, kartu program beraksen. */
+html[data-season-theme] .season-hero {
+    background-image:
+        radial-gradient(60rem 28rem at 88% -10%, color-mix(in srgb, var(--season-c1) 38%, transparent), transparent 70%),
+        radial-gradient(40rem 22rem at 5% 110%, color-mix(in srgb, var(--season-gold) 14%, transparent), transparent 70%);
+}
+
+html[data-season-theme] #sorotan-musim {
+    border-block-color: color-mix(in srgb, var(--season-bar) 18%, #d3deec);
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--season-bar) 7%, #e9f0f9), #e9f0f9 70%);
+}
+
+html[data-season-theme] #sorotan-musim [data-carousel] li > a {
+    border-top-color: var(--season-bar);
+    box-shadow: 0 1px 2px rgba(20, 48, 91, 0.06), 0 18px 32px -26px rgba(20, 48, 91, 0.5);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+html[data-season-theme] #sorotan-musim [data-carousel] li > a:hover {
+    transform: translateY(-3px);
+}
+
+.season-bar a[href] {
+    padding: 0.2rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--season-gold) 70%, transparent);
+    border-radius: 999px;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--season-gold) 14%, transparent);
+    transition: background-color 150ms ease;
+}
+
+.season-bar a[href]:hover {
+    background: color-mix(in srgb, var(--season-gold) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-season-theme] #sorotan-musim [data-carousel] li > a {
+        transition: none;
+    }
+
+    html[data-season-theme] #sorotan-musim [data-carousel] li > a:hover {
+        transform: none;
+    }
+}

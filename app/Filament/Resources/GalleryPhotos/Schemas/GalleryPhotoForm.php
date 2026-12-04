@@ -3,13 +3,14 @@
 namespace App\Filament\Resources\GalleryPhotos\Schemas;
 
 use App\Filament\Support\FormFields;
+use App\Filament\Support\FormLayout;
 use App\Models\Service;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class GalleryPhotoForm
 {
@@ -17,9 +18,8 @@ class GalleryPhotoForm
     {
         return $schema
             ->components([
-                Section::make('Foto')
-                    ->description('Gunakan foto kegiatan asli klien atau foto stok berlisensi. Jangan memakai foto dari situs perusahaan lain.')
-                    ->schema([
+                FormLayout::tabs([
+                    FormLayout::tab('Foto', Heroicon::OutlinedPhoto, [
                         // Saat membuat: boleh banyak foto sekaligus, tiap foto jadi satu baris.
                         FormFields::compress(FileUpload::make('images')
                             ->label('Foto (boleh banyak sekaligus)')
@@ -50,12 +50,9 @@ class GalleryPhotoForm
                             ->visibleOn('edit')
                             ->columnSpanFull()
                             ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 10 MB. Foto otomatis dikecilkan dan dikompres.')),
-                    ])
-                    ->columnSpanFull(),
+                    ], 'Gunakan foto kegiatan asli klien atau foto stok berlisensi. Jangan memakai foto dari situs perusahaan lain.', 1),
 
-                Section::make('Keterangan dan tampilan')
-                    ->description('Saat mengunggah banyak foto, keterangan dan pilihan di bawah berlaku untuk semuanya. Bisa diubah per foto setelahnya.')
-                    ->schema([
+                    FormLayout::tab('Keterangan', Heroicon::OutlinedPencilSquare, [
                         TextInput::make('caption')
                             ->label('Keterangan singkat')
                             ->maxLength(160)
@@ -69,17 +66,20 @@ class GalleryPhotoForm
                             ->options(fn (): array => Service::query()->orderBy('sort_order')->pluck('name', 'id')->all())
                             ->native(false)
                             ->placeholder('Tidak terkait layanan tertentu')
+                            ->columnSpanFull()
                             ->helperText('Foto tampil juga di halaman layanan ini dan bisa difilter di galeri.'),
-                        FormFields::sortOrder('Angka kecil tampil lebih dulu.'),
-                        Toggle::make('is_featured')
-                            ->label('Tampilkan di beranda')
-                            ->helperText('Foto bertanda ini masuk strip dokumentasi di beranda.'),
+                    ], 'Saat mengunggah banyak foto, isian ini berlaku untuk semuanya. Bisa diubah per foto setelahnya.'),
+
+                    FormLayout::tab('Tampilan', Heroicon::OutlinedEye, [
                         Toggle::make('is_active')
                             ->label('Tampilkan di situs')
                             ->default(true),
-                    ])
-                    ->columns(2)
-                    ->columnSpanFull(),
+                        Toggle::make('is_featured')
+                            ->label('Tampilkan di beranda')
+                            ->helperText('Foto bertanda ini masuk strip dokumentasi di beranda.'),
+                        FormFields::sortOrder('Angka kecil tampil lebih dulu.'),
+                    ]),
+                ]),
             ]);
     }
 }

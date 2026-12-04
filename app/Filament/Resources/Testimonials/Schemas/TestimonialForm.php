@@ -3,12 +3,13 @@
 namespace App\Filament\Resources\Testimonials\Schemas;
 
 use App\Filament\Support\FormFields;
+use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class TestimonialForm
 {
@@ -16,9 +17,8 @@ class TestimonialForm
     {
         return $schema
             ->components([
-                Section::make('Sumber testimoni')
-                    ->description('Hanya testimoni asli dari klien yang boleh diaktifkan.')
-                    ->schema([
+                FormLayout::tabs([
+                    FormLayout::tab('Testimoni', Heroicon::OutlinedChatBubbleLeftRight, [
                         TextInput::make('name')
                             ->label('Nama')
                             ->required()
@@ -27,12 +27,6 @@ class TestimonialForm
                             ->label('Jabatan dan instansi')
                             ->maxLength(160)
                             ->helperText('Contoh: Ketua Panitia, PT Contoh Nusantara.'),
-                    ])
-                    ->columns(2)
-                    ->columnSpanFull(),
-
-                Section::make('Isi testimoni')
-                    ->schema([
                         Textarea::make('quote')
                             ->label('Kutipan')
                             ->required()
@@ -49,25 +43,22 @@ class TestimonialForm
                                 2 => '2 - Kurang',
                                 1 => '1 - Tidak puas',
                             ])
+                            ->native(false)
                             ->placeholder('Belum dinilai')
                             ->helperText('Kosongkan jika klien tidak memberi penilaian.'),
-                    ])
-                    ->columns(2)
-                    ->columnSpanFull(),
+                    ], 'Hanya testimoni asli dari klien yang boleh diaktifkan.'),
 
-                Section::make('Status')
-                    ->schema([
-                        Toggle::make('is_featured')
-                            ->label('Sorot di beranda')
-                            ->default(false),
+                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
                         Toggle::make('is_active')
                             ->label('Tampilkan di situs')
                             ->default(false)
                             ->helperText('Aktifkan hanya setelah klien menyetujui teks dan namanya.'),
+                        Toggle::make('is_featured')
+                            ->label('Sorot di beranda')
+                            ->default(false),
                         FormFields::sortOrder(),
-                    ])
-                    ->columns(3)
-                    ->columnSpanFull(),
+                    ]),
+                ]),
             ]);
     }
 }
