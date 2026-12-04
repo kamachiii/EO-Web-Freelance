@@ -2103,17 +2103,18 @@ body:has(.admin-dashboard) .fi-header {
     color: #ffffff;
 }
 
-/* Header dan footer modal tetap terlihat walau isi atau wadahnya digulir. */
-.fi-modal-header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: #ffffff;
-    border-radius: 12px 12px 0 0;
+/* Modal biasa tidak pernah lebih tinggi dari layar: wadah tidak ikut tergulir,
+   hanya isi yang bergulir, jadi header dan footer selalu di tempatnya. */
+.fi-modal:not(.fi-modal-slide-over) .fi-modal-window-ctn {
+    overflow: hidden;
 }
 
+.fi-modal-header,
 .fi-modal-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
+    flex: none;
+}
+
+.fi-modal-header {
+    background: #ffffff;
+    border-radius: 12px 12px 0 0;
 }
