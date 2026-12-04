@@ -14,12 +14,6 @@
             <span class="season-bar-dot h-2 w-2 shrink-0" aria-hidden="true"></span>
             <span class="min-w-0">{{ $season->label }}</span>
         </p>
-
-        <a href="{{ $season->contactUrl() }}"
-           class="inline-flex min-h-11 items-center gap-2 text-small font-semibold underline decoration-white/50 underline-offset-4 transition-colors duration-150 hover:decoration-white sm:min-h-0">
-            {{ $season->ctaLabel() }}
-            <span aria-hidden="true">&rarr;</span>
-        </a>
     </x-container>
 </div>
 

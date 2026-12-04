@@ -25,7 +25,7 @@ class SeasonalThemeTest extends TestCase
 
     public function test_a_themed_season_marks_the_page_and_shows_the_bar_on_every_page(): void
     {
-        $this->season(['theme' => 'natal', 'label' => 'Gathering Natal Uji', 'cta_label' => 'Rencanakan Natal']);
+        $this->season(['theme' => 'natal', 'label' => 'Gathering Natal Uji']);
 
         foreach (['/', '/layanan', '/tentang'] as $path) {
             $this->get($path)
@@ -33,8 +33,7 @@ class SeasonalThemeTest extends TestCase
                 ->assertSee('data-season-theme="natal"', false)
                 ->assertSee('data-season-intensity="halus"', false)
                 ->assertSee('data-season-bar', false)
-                ->assertSee('Gathering Natal Uji')
-                ->assertSee('Rencanakan Natal');
+                ->assertSee('Gathering Natal Uji');
         }
     }
 
