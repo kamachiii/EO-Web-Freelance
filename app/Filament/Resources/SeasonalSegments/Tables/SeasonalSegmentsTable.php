@@ -5,6 +5,7 @@ namespace App\Filament\Resources\SeasonalSegments\Tables;
 use App\Filament\Support\ResourceTable;
 use App\Filament\Support\SeasonalConflict;
 use App\Models\SeasonalSegment;
+use App\Support\SeasonTheme;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -27,6 +28,12 @@ class SeasonalSegmentsTable
                     ->description(fn (SeasonalSegment $record): string => $record->label)
                     ->searchable(['name', 'label'])
                     ->sortable(),
+                TextColumn::make('theme')
+                    ->label('Tema')
+                    ->formatStateUsing(fn (?string $state): string => SeasonTheme::label($state) ?? 'Tanpa tema')
+                    ->badge()
+                    ->color(fn (?string $state): string => SeasonTheme::isValid($state) ? 'info' : 'gray')
+                    ->toggleable(),
                 TextColumn::make('period')
                     ->label('Periode')
                     ->state(fn (SeasonalSegment $record): string => $record->periodLabel())

@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Banner;
 use App\Models\GalleryPhoto;
-use App\Models\SeasonalSegment;
 use App\Models\Service;
 use App\Models\Testimonial;
+use App\Support\CurrentSeason;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -14,19 +14,7 @@ class HomeController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $spotlight = null;
-        $isSpotlightPreview = false;
-        $previewId = $request->integer('preview');
-
-        // Pratinjau hanya untuk admin atau lingkungan lokal.
-        if ($previewId > 0 && (app()->environment('local') || $request->user()?->is_admin)) {
-            $spotlight = SeasonalSegment::find($previewId);
-            $isSpotlightPreview = $spotlight !== null;
-        }
-
-        if (! $spotlight && config('site.features.seasonal_spotlight', true)) {
-            $spotlight = SeasonalSegment::current()->first();
-        }
+        ['segment' => $spotlight, 'preview' => $isSpotlightPreview] = CurrentSeason::resolve($request);
 
         $banners = Banner::active()->get();
 

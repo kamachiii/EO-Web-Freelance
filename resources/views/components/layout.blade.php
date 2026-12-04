@@ -6,14 +6,20 @@
     'noindex' => false,
 ])
 
+@php
+    ['segment' => $currentSeason, 'preview' => $isSeasonPreview] = \App\Support\CurrentSeason::resolve();
+    $season = $currentSeason?->hasTheme() ? $currentSeason : null;
+@endphp
+
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id"
+      @if ($season) data-season-theme="{{ $season->theme }}" data-season-intensity="{{ $season->themeIntensity() }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#14305B">
 
-    @if ($noindex)
+    @if ($noindex || $isSeasonPreview)
         <meta name="robots" content="noindex, nofollow">
     @endif
 
@@ -67,6 +73,10 @@
        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-button focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy">
         Lewati ke konten
     </a>
+
+    @if ($season)
+        <x-season-bar :season="$season" />
+    @endif
 
     <x-header />
 

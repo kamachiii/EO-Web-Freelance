@@ -270,3 +270,46 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         }, 5000);
     }
 });
+
+/*
+ * Carousel program musiman: scroll-snap native. JavaScript hanya menyalakan
+ * tombol sebelumnya/berikutnya dan menyembunyikannya bila semua kartu sudah muat.
+ */
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('[data-carousel-track]');
+    const controls = carousel.querySelector('[data-carousel-controls]');
+    const prev = carousel.querySelector('[data-carousel-prev]');
+    const next = carousel.querySelector('[data-carousel-next]');
+
+    if (!track || !controls || !prev || !next) {
+        return;
+    }
+
+    const sync = () => {
+        const overflow = track.scrollWidth - track.clientWidth > 4;
+
+        controls.classList.toggle('hidden', !overflow);
+        controls.classList.toggle('flex', overflow);
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+
+    const step = (direction) => {
+        track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: 'smooth' });
+    };
+
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    track.addEventListener('scroll', () => window.requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('resize', sync);
+
+    track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            step(-1);
+        } else if (event.key === 'ArrowRight') {
+            step(1);
+        }
+    });
+
+    sync();
+});

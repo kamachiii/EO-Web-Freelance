@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SeasonTheme;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -12,6 +13,8 @@ use Illuminate\Support\Collection;
 #[Fillable([
     'name',
     'label',
+    'theme',
+    'theme_intensity',
     'period',
     'starts_at',
     'ends_at',
@@ -211,6 +214,32 @@ class SeasonalSegment extends Model
     }
 
     /**
+     * Intensitas dekorasi yang sah; nilai asing dianggap "halus".
+     */
+    public function themeIntensity(): string
+    {
+        return in_array($this->theme_intensity, [
+            SeasonTheme::INTENSITY_FULL,
+            SeasonTheme::INTENSITY_SUBTLE,
+            SeasonTheme::INTENSITY_OFF,
+        ], true) ? $this->theme_intensity : SeasonTheme::INTENSITY_SUBTLE;
+    }
+
+    /**
+     * Musim ini punya tema dekorasi yang boleh tampil.
+     */
+    public function hasTheme(): bool
+    {
+        return SeasonTheme::isValid($this->theme)
+            && $this->themeIntensity() !== SeasonTheme::INTENSITY_OFF;
+    }
+
+    public function hasFullTheme(): bool
+    {
+        return $this->hasTheme() && $this->themeIntensity() === SeasonTheme::INTENSITY_FULL;
+    }
+
+    /**
      * Tautan ke form Kontak dengan kebutuhan awal dan momen sudah terisi.
      */
     public function contactUrl(): string
@@ -237,7 +266,7 @@ class SeasonalSegment extends Model
             ->map(fn (mixed $id): int => (int) $id)
             ->filter()
             ->unique()
-            ->take(3)
+            ->take(6)
             ->values();
 
         if ($ids->isEmpty()) {

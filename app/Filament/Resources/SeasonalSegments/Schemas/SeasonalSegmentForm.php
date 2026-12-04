@@ -4,6 +4,7 @@ namespace App\Filament\Resources\SeasonalSegments\Schemas;
 
 use App\Filament\Support\FormFields;
 use App\Models\Service;
+use App\Support\SeasonTheme;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -33,6 +34,26 @@ class SeasonalSegmentForm
                             ->required()
                             ->maxLength(60)
                             ->helperText('Maksimal 60 karakter. Contoh: Musim Study Tour Sekolah. Jangan aktifkan sebelum label disetujui.'),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
+
+                Section::make('Tema tampilan')
+                    ->description('Saat musim ini berjalan, situs berganti suasana: bilah pengumuman, warna aksen, dan ornamen. Logo, judul, dan menu tidak berubah. Pratinjau: buka alamat situs mana pun dengan ?preview=ID musim saat masuk sebagai admin.')
+                    ->schema([
+                        Select::make('theme')
+                            ->label('Tema')
+                            ->options(SeasonTheme::options())
+                            ->placeholder('Tanpa tema')
+                            ->native(false)
+                            ->helperText('Kosongkan bila musim ini tidak perlu dekorasi.'),
+                        Select::make('theme_intensity')
+                            ->label('Intensitas dekorasi')
+                            ->options(SeasonTheme::intensities())
+                            ->default(SeasonTheme::INTENSITY_SUBTLE)
+                            ->required()
+                            ->native(false)
+                            ->helperText('Halus cocok untuk hampir semua musim. Penuh menambah untaian ornamen dan gerak lembut.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull(),
@@ -113,11 +134,11 @@ class SeasonalSegmentForm
                                 ->get()
                                 ->mapWithKeys(fn (Service $service): array => [$service->id => $service->name.($service->is_active ? '' : ' (nonaktif)')])
                                 ->all())
-                            ->maxItems(3)
+                            ->maxItems(6)
                             ->minItems(fn (Get $get): ?int => filled($get('featured_service_ids')) ? 2 : null)
                             ->searchable()
                             ->columnSpanFull()
-                            ->helperText('Pilih 2 sampai 3 layanan. Urutan pilihan mengikuti urutan klik. Layanan nonaktif tidak tampil di situs.'),
+                            ->helperText('Pilih 2 sampai 6 layanan. Urutan pilihan mengikuti urutan klik. Musim bertema menampilkannya sebagai carousel yang bisa digeser; tanpa tema tampil sebagai daftar bernomor. Layanan nonaktif tidak tampil di situs.'),
                     ])
                     ->columns(2)
                     ->columnSpanFull()

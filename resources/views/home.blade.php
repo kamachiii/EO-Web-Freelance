@@ -31,9 +31,13 @@
     </x-slot>
 
     {{-- Hero editorial: judul besar, foto sebagai bukti, area layanan sebagai penutup. --}}
-    <section class="flex flex-col justify-center overflow-hidden bg-navy text-white focus-light sm:min-h-[calc(100svh_-_5.3125rem)]"
+    <section class="season-hero relative flex flex-col justify-center overflow-hidden bg-navy text-white focus-light sm:min-h-[calc(100svh_-_5.3125rem)]"
              aria-labelledby="judul-hero"
              @if ($spotlight) data-seasonal-campaign="{{ \Illuminate\Support\Str::slug($spotlight->name) }}" data-seasonal-placement="hero" @endif>
+        @if ($spotlight?->hasTheme())
+            <x-season-ornament :theme="$spotlight->theme" :full="$spotlight->hasFullTheme()" />
+        @endif
+
         <x-container class="grid items-center gap-12 pb-14 pt-10 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-16">
             <div class="lg:col-span-6">
                 @if ($spotlight)

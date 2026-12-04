@@ -364,3 +364,150 @@ html.js[data-scrolled-past='true'] .back-to-top {
         transition: none;
     }
 }
+
+/*
+ * Tema musiman. Admin memilih tema di form musim; layout menandai <html> dengan
+ * data-season-theme dan data-season-intensity. Hanya warna aksen, bilah
+ * pengumuman, dan ornamen yang berganti. Tombol utama tetap oranye supaya
+ * kontras dan mudah dikenali sebagai aksi.
+ */
+html[data-season-theme='natal'] {
+    --season-bar: #7a1426;
+    --season-gold: #f2c14e;
+    --season-c1: #c8102e;
+    --season-c2: #1f7a4d;
+    --season-c3: #f2c14e;
+}
+
+html[data-season-theme='ramadan'] {
+    --season-bar: #0c4f3b;
+    --season-gold: #e8c158;
+    --season-c1: #0f7b5c;
+    --season-c2: #e8c158;
+    --season-c3: #0b4f3a;
+}
+
+html[data-season-theme='agustus'] {
+    --season-bar: #a50f27;
+    --season-gold: #ffffff;
+    --season-c1: #d2122e;
+    --season-c2: #ffffff;
+    --season-c3: #d2122e;
+}
+
+html[data-season-theme='tahun-baru'] {
+    --season-bar: #0b1d3d;
+    --season-gold: #e8c158;
+    --season-c1: #e8c158;
+    --season-c2: #ffffff;
+    --season-c3: #8fa9d6;
+}
+
+html[data-season-theme='imlek'] {
+    --season-bar: #9c0f1b;
+    --season-gold: #f2c14e;
+    --season-c1: #c8102e;
+    --season-c2: #f2c14e;
+    --season-c3: #a8101c;
+}
+
+.season-bar {
+    background-color: var(--season-bar);
+    color: #fff;
+}
+
+.season-bar-dot {
+    background-color: var(--season-gold);
+    transform: rotate(45deg);
+}
+
+/* Warna ornamen SVG dibaca dari variabel tema. */
+.s-c1 {
+    fill: var(--season-c1);
+}
+
+.s-c2 {
+    fill: var(--season-c2);
+}
+
+.s-c3 {
+    fill: var(--season-c3);
+}
+
+.s-gold {
+    fill: var(--season-gold);
+}
+
+.s-stroke {
+    stroke: var(--season-gold);
+    stroke-width: 1.5;
+}
+
+.season-strip {
+    background-color: #fff;
+    border-bottom: 1px solid #d3deec;
+}
+
+/* Gerak lembut hanya di intensitas penuh; prefers-reduced-motion mematikannya di atas. */
+.season-ornament .season-sway,
+.season-ornament .season-twinkle {
+    transform-box: fill-box;
+}
+
+.season-ornament.is-animated .season-sway {
+    transform-origin: 50% 0;
+    animation: season-sway 6s ease-in-out infinite;
+}
+
+.season-ornament.is-animated .season-sway-b {
+    animation-duration: 7.5s;
+    animation-delay: -2s;
+}
+
+.season-ornament.is-animated .season-sway-c {
+    animation-duration: 5.5s;
+    animation-delay: -4s;
+}
+
+.season-ornament.is-animated .season-twinkle {
+    transform-origin: 50% 50%;
+    animation: season-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes season-sway {
+    0%,
+    100% {
+        transform: rotate(-2.2deg);
+    }
+
+    50% {
+        transform: rotate(2.2deg);
+    }
+}
+
+@keyframes season-twinkle {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Garis aksen tema di tepi atas hero. */
+html[data-season-theme] .season-hero {
+    border-top: 4px solid var(--season-gold);
+}
+
+/* Carousel program musim: scroll-snap, tanpa scrollbar visual. */
+.season-track {
+    scrollbar-width: none;
+}
+
+.season-track::-webkit-scrollbar {
+    display: none;
+}
