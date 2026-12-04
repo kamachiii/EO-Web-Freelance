@@ -156,6 +156,8 @@ if (lightbox && typeof lightbox.showModal === 'function') {
     const image = lightbox.querySelector('[data-lightbox-image]');
     const caption = lightbox.querySelector('[data-lightbox-caption]');
     const count = lightbox.querySelector('[data-lightbox-count]');
+    const service = lightbox.querySelector('[data-lightbox-service]');
+    const pad = (number) => String(number).padStart(2, '0');
     let items = [];
     let index = 0;
     let opener = null;
@@ -167,8 +169,29 @@ if (lightbox && typeof lightbox.showModal === 'function') {
         image.src = item.dataset.full;
         image.alt = item.dataset.alt || '';
         caption.textContent = item.dataset.caption || '';
-        count.textContent = `${index + 1} / ${items.length}`;
+        count.textContent = `${pad(index + 1)} / ${pad(items.length)}`;
+        service.textContent = item.dataset.service ? ` · ${item.dataset.service}` : '';
+
+        // Muat foto tetangga lebih dulu supaya pindah foto terasa instan.
+        [index - 1, index + 1].forEach((neighbour) => {
+            const preload = items[(neighbour + items.length) % items.length];
+            if (preload && preload !== item) {
+                new Image().src = preload.dataset.full;
+            }
+        });
     };
+
+    // Geser jari ke kiri/kanan untuk pindah foto di layar sentuh.
+    let swipeStart = null;
+    lightbox.addEventListener('pointerdown', (event) => {
+        swipeStart = event.pointerType === 'touch' ? event.clientX : null;
+    });
+    lightbox.addEventListener('pointerup', (event) => {
+        if (swipeStart !== null && items.length > 1 && Math.abs(event.clientX - swipeStart) > 50) {
+            show(index + (event.clientX < swipeStart ? 1 : -1));
+        }
+        swipeStart = null;
+    });
 
     document.querySelectorAll('[data-lightbox]').forEach((button) => {
         button.addEventListener('click', () => {
@@ -176,7 +199,7 @@ if (lightbox && typeof lightbox.showModal === 'function') {
             items = [...document.querySelectorAll(`[data-lightbox="${button.dataset.lightbox}"]`)];
             show(items.indexOf(button));
             lightbox.querySelectorAll('[data-lightbox-prev], [data-lightbox-next]').forEach((control) => {
-                control.hidden = items.length < 2;
+                control.style.display = items.length < 2 ? 'none' : '';
             });
             lightbox.showModal();
         });
@@ -188,7 +211,7 @@ if (lightbox && typeof lightbox.showModal === 'function') {
 
     // Klik di area gelap menutup; klik pada foto atau tombol tidak.
     lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox) {
+        if (event.target === lightbox || event.target.hasAttribute('data-lightbox-stage')) {
             lightbox.close();
         }
     });
@@ -206,6 +229,11 @@ if (lightbox && typeof lightbox.showModal === 'function') {
         opener?.focus();
     });
 }
+
+// Filter galeri di HP: pilih layanan langsung memuat halamannya.
+document.querySelectorAll('[data-gallery-filter]').forEach((select) => {
+    select.addEventListener('change', () => select.form.submit());
+});
 
 /*
  * Slide hero: ganti foto tiap 5 detik. Berhenti saat kursor atau fokus di atasnya,

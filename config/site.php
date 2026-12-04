@@ -59,10 +59,11 @@ return [
      * Banner di database tetap menang atas nilai ini, sehingga klien bisa
      * mengganti foto hero dari dashboard di Fase 3.
      */
+    // Foto: Dwi Rizqi F, Pexels 35529785 (Jawa Barat). Lisensi Pexels, gratis komersial, tanpa wajib kredit.
     'hero_image' => [
         'desktop' => 'images/hero/hero-desktop.webp',
         'mobile' => 'images/hero/hero-mobile.webp',
-        'alt' => 'Ilustrasi peserta dalam kaos merah dan biru memberi semangat kepada rekan tim di taman.',
+        'alt' => 'Ilustrasi dua pendaki saling membantu menapaki jalur batang bambu di hutan lebat.',
         'width' => 960,
         'height' => 800,
         'mobile_width' => 900,
@@ -70,40 +71,47 @@ return [
     ],
 
     'service_images' => [
+        // Foto: Ivu Visual, Pexels 40338267 (lokasi tidak tertera di Pexels; fotografer memotret di Jawa Timur).
         'outbound-fun-games-team-building' => [
             'file' => 'images/services/outbound-fun-games-team-building.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi peserta berbagi tawa saat mengikuti permainan tim di taman.',
+            'alt' => 'Ilustrasi tiga peserta berjalan kompak di atas bakiak panjang dalam permainan tim di lapangan rumput.',
         ],
+        // Foto: Dio Hasbi Saniskoro, Pexels 3280130 (Jawa Barat).
         'capacity-building' => [
             'file' => 'images/services/capacity-building.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi peserta workshop berdiri di depan layar presentasi.',
+            'alt' => 'Ilustrasi sekelompok peserta menumpuk tangan bersama sebagai tanda kekompakan tim.',
         ],
+        // Foto: Thérésa Hedges, Pexels 6379672 (lokasi tidak tertera; tanpa orang di foto).
         'inflatable-games' => [
             'file' => 'images/services/inflatable-games.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi peserta bermain bowling dengan pin balon raksasa di lapangan rumput.',
+            'alt' => 'Ilustrasi seluncuran balon tiup berwarna biru, kuning, dan merah muda dengan menara istana.',
         ],
+        // Foto: Dwi Rizqi F, Pexels 35529784 (Jawa Barat).
         'amazing-race-treasure-hunt' => [
             'file' => 'images/services/amazing-race-treasure-hunt.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi kelompok peserta membaca peta saat menyusuri hutan.',
+            'alt' => 'Ilustrasi rombongan peserta menyeberangi jembatan besi di tengah hutan.',
         ],
+        // Foto: Nurul Sakinah Ridwan, Pexels 35875316 (Jawa Barat, Gunung Papandayan).
         'trekking-hiking' => [
             'file' => 'images/services/trekking-hiking.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi pendaki berjalan di punggung bukit menghadap pegunungan.',
+            'alt' => 'Ilustrasi rombongan pendaki berjalan di jalur batu berkabut menuju puncak gunung.',
         ],
+        // Foto: Manula Adventure, Pexels 17468708 (Yogyakarta).
         'extreme-water-adventure' => [
             'file' => 'images/services/extreme-water-adventure.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi peserta rafting mengayuh perahu kuning di sungai berjeram.',
+            'alt' => 'Ilustrasi peserta rafting mengacungkan dayung di perahu biru saat melewati jeram.',
         ],
+        // Foto: Tom Fisk, Pexels 3941292 (Banten).
         'special-program-custom-event-mice' => [
             'file' => 'images/services/special-program-custom-event-mice.webp',
             'variants' => [480, 720],
-            'alt' => 'Ilustrasi pembicara di atas panggung menghadap peserta konferensi.',
+            'alt' => 'Ilustrasi kerumunan penonton menikmati acara panggung di malam hari.',
         ],
     ],
 

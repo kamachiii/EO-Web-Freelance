@@ -250,7 +250,7 @@
                     @endif
                 </div>
 
-                <x-photo-grid :photos="$galleryPhotos" group="beranda" class="mt-10" data-reveal style="--reveal-delay: 100ms" />
+                <x-photo-grid :photos="$galleryPhotos" group="beranda" :start="2" class="mt-10" data-reveal style="--reveal-delay: 100ms" />
             </x-container>
         </x-section>
     @endif

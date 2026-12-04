@@ -18,7 +18,7 @@ class ServiceDetailController extends Controller
         return view('services.show', [
             'service' => $service,
             'galleryPhotos' => config('site.features.gallery')
-                ? $service->galleryPhotos()->active()->get()
+                ? $service->galleryPhotos()->active()->with('service')->get()
                 : collect(),
             'otherServices' => Service::active()->whereKeyNot($service->getKey())->get(),
             'seo' => [

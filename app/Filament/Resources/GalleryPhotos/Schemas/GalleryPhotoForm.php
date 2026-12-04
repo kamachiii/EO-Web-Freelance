@@ -35,7 +35,7 @@ class GalleryPhotoForm
                             ->required()
                             ->visibleOn('create')
                             ->columnSpanFull()
-                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 10 MB per foto, sampai 30 foto sekali unggah. Foto otomatis dikecilkan dan dikompres. Foto ditampilkan dengan rasio 4:3, jadi bagian tepinya bisa terpotong.')),
+                            ->helperText('Minimal 800x600 px. WebP/JPEG/PNG, maksimal 10 MB per foto, sampai 30 foto sekali unggah. Foto otomatis dikecilkan dan dikompres. Di halaman galeri foto tampil utuh; di beranda dan halaman layanan dipotong ke rasio 4:3, jadi taruh objek utama di tengah.')),
 
                         FormFields::compress(FileUpload::make('image')
                             ->label('Foto')

@@ -16,12 +16,15 @@ class GalleryController extends Controller
 
         // Hanya layanan yang punya foto aktif yang muncul sebagai filter.
         $services = Service::active()
-            ->whereHas('galleryPhotos', fn ($query) => $query->where('is_active', true))
-            ->get();
+            ->withCount(['galleryPhotos as photos_count' => fn ($query) => $query->where('is_active', true)])
+            ->get()
+            ->filter(fn (Service $service): bool => $service->photos_count > 0)
+            ->values();
 
         $current = $services->firstWhere('slug', $request->query('layanan'));
 
         $photos = GalleryPhoto::active()
+            ->with('service')
             ->when($current, fn ($query) => $query->where('service_id', $current->getKey()))
             ->get();
 

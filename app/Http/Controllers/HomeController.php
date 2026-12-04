@@ -34,7 +34,7 @@ class HomeController extends Controller
             'banner' => $banners->first(),
             'banners' => $banners,
             'galleryPhotos' => config('site.features.gallery')
-                ? GalleryPhoto::active()->where('is_featured', true)->limit(6)->get()
+                ? GalleryPhoto::active()->with('service')->where('is_featured', true)->limit(5)->get()
                 : collect(),
             'services' => Service::active()->get(),
             'spotlight' => $spotlight,
