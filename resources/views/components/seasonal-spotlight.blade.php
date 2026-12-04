@@ -55,7 +55,7 @@
                 </x-button>
             </div>
 
-            <div class="lg:col-span-12" data-reveal style="--reveal-delay: 150ms">
+            <div class="min-w-0 lg:col-span-12" data-reveal style="--reveal-delay: 150ms">
                 <x-season-programs :services="$services" />
             </div>
         @else
