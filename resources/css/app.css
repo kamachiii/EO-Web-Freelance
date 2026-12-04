@@ -534,19 +534,6 @@ html[data-season-theme] #sorotan-musim [data-carousel] li > a:hover {
     transform: translateY(-3px);
 }
 
-.season-bar a[href] {
-    padding: 0.2rem 0.85rem;
-    border: 1px solid color-mix(in srgb, var(--season-gold) 70%, transparent);
-    border-radius: 999px;
-    text-decoration: none;
-    background: color-mix(in srgb, var(--season-gold) 14%, transparent);
-    transition: background-color 150ms ease;
-}
-
-.season-bar a[href]:hover {
-    background: color-mix(in srgb, var(--season-gold) 30%, transparent);
-}
-
 @media (prefers-reduced-motion: reduce) {
     html[data-season-theme] #sorotan-musim [data-carousel] li > a {
         transition: none;
