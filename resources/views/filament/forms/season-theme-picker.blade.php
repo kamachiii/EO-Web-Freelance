@@ -1,8 +1,7 @@
 @php
     use App\Support\SeasonTheme;
 
-    $options = SeasonTheme::options();
-    $palettes = SeasonTheme::palettes();
+    $presets = SeasonTheme::all();
     $statePath = $getStatePath();
 @endphp
 
@@ -24,8 +23,8 @@
             <span class="season-picker-check" aria-hidden="true">&#10003;</span>
         </button>
 
-        @foreach ($options as $key => $label)
-            @php $p = $palettes[$key]; @endphp
+        @foreach ($presets as $key => $p)
+            @php $label = $p['name']; @endphp
             <button type="button"
                     role="radio"
                     x-on:click="state = '{{ $key }}'"

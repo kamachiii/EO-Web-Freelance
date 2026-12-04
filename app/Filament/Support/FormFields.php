@@ -74,10 +74,10 @@ final class FormFields
         });
     }
 
-    public static function slug(int $maxLength, string $helperText): TextInput
+    public static function slug(int $maxLength, string $helperText, string $name = 'slug', string $label = 'Slug URL'): TextInput
     {
-        return TextInput::make('slug')
-            ->label('Slug URL')
+        return TextInput::make($name)
+            ->label($label)
             ->required()
             ->maxLength($maxLength)
             ->alphaDash()
@@ -99,8 +99,10 @@ final class FormFields
         string $slugHelp,
         ?string $titleHelp = null,
         bool $lockSlugOnEdit = false,
+        string $slugName = 'slug',
+        string $slugLabel = 'Slug URL',
     ): array {
-        $slug = self::slug($slugMaxLength, $slugHelp);
+        $slug = self::slug($slugMaxLength, $slugHelp, $slugName, $slugLabel);
 
         if ($lockSlugOnEdit) {
             $slug->disabledOn('edit');
@@ -112,7 +114,7 @@ final class FormFields
                 ->required()
                 ->maxLength($maxLength)
                 ->live(onBlur: true)
-                ->afterStateUpdated(self::autoSlug())
+                ->afterStateUpdated(self::autoSlug($slugName))
                 ->helperText($titleHelp),
             $slug,
         ];
@@ -122,11 +124,11 @@ final class FormFields
      * Isi slug dari judul hanya saat membuat data baru, supaya slug yang
      * sudah dipakai sebagai URL tidak berubah diam-diam saat judul diedit.
      */
-    public static function autoSlug(): Closure
+    public static function autoSlug(string $slugName = 'slug'): Closure
     {
-        return function (string $operation, ?string $state, Set $set): void {
+        return function (string $operation, ?string $state, Set $set) use ($slugName): void {
             if ($operation === 'create') {
-                $set('slug', Str::slug((string) $state));
+                $set($slugName, Str::slug((string) $state));
             }
         };
     }

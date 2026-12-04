@@ -21,7 +21,7 @@
     <div class="season-strip" aria-hidden="true">
         <svg class="block h-5 w-full" focusable="false">
             <defs>
-                @includeIf('season.strips.'.$theme)
+                @includeIf('season.strips.'.\App\Support\SeasonTheme::strip($theme))
             </defs>
             <rect width="100%" height="100%" fill="url(#season-pattern)" />
         </svg>

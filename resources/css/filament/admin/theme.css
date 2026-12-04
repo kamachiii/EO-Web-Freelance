@@ -2118,3 +2118,80 @@ body:has(.admin-dashboard) .fi-header {
     background: #ffffff;
     border-radius: 12px 12px 0 0;
 }
+
+/* Pratinjau tema musim di form preset: ornamen asli situs, warna dari isian. */
+
+.s-c1 { fill: var(--season-c1); }
+.s-c2 { fill: var(--season-c2); }
+.s-c3 { fill: var(--season-c3); }
+.s-gold { fill: var(--season-gold); }
+.s-stroke { stroke: var(--season-gold); stroke-width: 1.5; fill: none; }
+
+.theme-preview {
+    overflow: hidden;
+    border: 1px solid var(--mr-line);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: var(--mr-shadow);
+}
+
+.theme-preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem;
+    background: var(--season-bar);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.theme-preview-bar i {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--season-gold);
+    transform: rotate(45deg);
+}
+
+.theme-preview-strip {
+    display: block;
+    width: 100%;
+    height: 1.25rem;
+    border-bottom: 1px solid var(--mr-line-strong);
+    background: #ffffff;
+}
+
+.theme-preview-hero {
+    position: relative;
+    min-height: 9rem;
+    padding: 1.4rem 1.25rem;
+    border-top: 3px solid var(--season-gold);
+    background-color: #14305b;
+    background-image: radial-gradient(28rem 12rem at 90% -20%, color-mix(in srgb, var(--season-c1) 38%, transparent), transparent 70%);
+}
+
+.theme-preview-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 55%;
+}
+
+.theme-preview-copy b {
+    display: block;
+    height: 0.7rem;
+    width: 70%;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.theme-preview-copy b.is-wide { width: 100%; height: 0.9rem; }
+.theme-preview-copy b.is-short { width: 45%; background: rgba(255, 255, 255, 0.4); }
+
+.theme-preview-ornament {
+    position: absolute;
+    top: 0;
+    right: 1.25rem;
+    width: 7.5rem;
+    height: auto;
+}
