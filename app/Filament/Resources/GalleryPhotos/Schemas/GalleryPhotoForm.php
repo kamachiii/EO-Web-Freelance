@@ -8,7 +8,6 @@ use App\Models\Service;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -70,15 +69,14 @@ class GalleryPhotoForm
                             ->helperText('Foto tampil juga di halaman layanan ini dan bisa difilter di galeri.'),
                     ], 'Saat mengunggah banyak foto, isian ini berlaku untuk semuanya. Bisa diubah per foto setelahnya.'),
 
-                    FormLayout::tab('Tampilan', Heroicon::OutlinedEye, [
-                        Toggle::make('is_active')
-                            ->label('Tampilkan di situs')
-                            ->default(true),
-                        Toggle::make('is_featured')
-                            ->label('Tampilkan di beranda')
-                            ->helperText('Foto bertanda ini masuk strip dokumentasi di beranda.'),
-                        FormFields::sortOrder('Angka kecil tampil lebih dulu.'),
-                    ]),
+                    FormLayout::statusTab(
+                        activeLabel: 'Tampilkan di situs',
+                        featuredLabel: 'Tampilkan di beranda',
+                        featuredHelp: 'Foto bertanda ini masuk strip dokumentasi di beranda.',
+                        sortHelp: 'Angka kecil tampil lebih dulu.',
+                        label: 'Tampilan',
+                        icon: Heroicon::OutlinedEye,
+                    ),
                 ]),
             ]);
     }

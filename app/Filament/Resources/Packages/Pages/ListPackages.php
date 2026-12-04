@@ -3,21 +3,9 @@
 namespace App\Filament\Resources\Packages\Pages;
 
 use App\Filament\Resources\Packages\PackageResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Support\Enums\Width;
+use App\Filament\Support\ListModalRecords;
 
-class ListPackages extends ListRecords
+class ListPackages extends ListModalRecords
 {
     protected static string $resource = PackageResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make()
-                ->modal()
-                ->modalWidth(Width::FiveExtraLarge)
-                ->createAnother(false),
-        ];
-    }
 }

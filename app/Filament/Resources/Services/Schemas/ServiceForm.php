@@ -7,7 +7,6 @@ use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -19,14 +18,14 @@ class ServiceForm
             ->components([
                 FormLayout::tabs([
                     FormLayout::tab('Identitas', Heroicon::OutlinedIdentification, [
-                        TextInput::make('name')
-                            ->label('Nama layanan')
-                            ->required()
-                            ->maxLength(120)
-                            ->live(onBlur: true)
-                            ->afterStateUpdated(FormFields::autoSlug()),
-                        FormFields::slug(160, 'Dipakai di /layanan/{slug}. Tidak bisa diubah setelah dibuat karena memutus URL lama dan foto bawaan.')
-                            ->disabledOn('edit'),
+                        ...FormFields::titleWithSlug(
+                            'name',
+                            'Nama layanan',
+                            120,
+                            160,
+                            'Dipakai di /layanan/{slug}. Tidak bisa diubah setelah dibuat karena memutus URL lama dan foto bawaan.',
+                            lockSlugOnEdit: true,
+                        ),
                         Textarea::make('excerpt')
                             ->label('Ringkasan')
                             ->required()
@@ -67,13 +66,7 @@ class ServiceForm
                             ->helperText('Wajib jika foto diunggah. Jelaskan isi foto, jangan mengulang nama layanan.'),
                     ], 'Opsional. Foto unggahan menggantikan foto bawaan untuk layanan ini.'),
 
-                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
-                        Toggle::make('is_active')
-                            ->label('Aktif')
-                            ->default(true)
-                            ->helperText('Layanan nonaktif tidak muncul di situs publik.'),
-                        FormFields::sortOrder(),
-                    ]),
+                    FormLayout::statusTab(activeHelp: 'Layanan nonaktif tidak muncul di situs publik.'),
                 ]),
             ]);
     }

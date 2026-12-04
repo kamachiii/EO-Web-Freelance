@@ -3,25 +3,19 @@
 namespace App\Filament\Resources\GalleryPhotos\Pages;
 
 use App\Filament\Resources\GalleryPhotos\GalleryPhotoResource;
+use App\Filament\Support\ListModalRecords;
 use App\Models\GalleryPhoto;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Support\Enums\Width;
 use Illuminate\Database\Eloquent\Model;
 
-class ListGalleryPhotos extends ListRecords
+class ListGalleryPhotos extends ListModalRecords
 {
     protected static string $resource = GalleryPhotoResource::class;
 
-    protected function getHeaderActions(): array
+    protected function createAction(): CreateAction
     {
-        return [
-            CreateAction::make()
-                ->modal()
-                ->modalWidth(Width::FiveExtraLarge)
-                ->createAnother(false)
-                ->using(fn (array $data): Model => self::createPhotos($data)),
-        ];
+        return parent::createAction()
+            ->using(fn (array $data): Model => self::createPhotos($data));
     }
 
     /**

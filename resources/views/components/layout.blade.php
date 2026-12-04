@@ -13,7 +13,7 @@
 
 <!DOCTYPE html>
 <html lang="id"
-      @if ($season) data-season-theme="{{ $season->theme }}" data-season-intensity="{{ $season->themeIntensity() }}" @endif>
+      @if ($season) data-season-theme="{{ $season->theme }}" data-season-intensity="{{ $season->themeIntensity() }}" style="{{ \App\Support\SeasonTheme::cssVariables($season->theme) }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

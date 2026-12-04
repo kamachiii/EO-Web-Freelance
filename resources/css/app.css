@@ -371,46 +371,6 @@ html.js[data-scrolled-past='true'] .back-to-top {
  * pengumuman, dan ornamen yang berganti. Tombol utama tetap oranye supaya
  * kontras dan mudah dikenali sebagai aksi.
  */
-html[data-season-theme='natal'] {
-    --season-bar: #7a1426;
-    --season-gold: #f2c14e;
-    --season-c1: #c8102e;
-    --season-c2: #1f7a4d;
-    --season-c3: #f2c14e;
-}
-
-html[data-season-theme='ramadan'] {
-    --season-bar: #0c4f3b;
-    --season-gold: #e8c158;
-    --season-c1: #0f7b5c;
-    --season-c2: #e8c158;
-    --season-c3: #0b4f3a;
-}
-
-html[data-season-theme='agustus'] {
-    --season-bar: #a50f27;
-    --season-gold: #ffffff;
-    --season-c1: #d2122e;
-    --season-c2: #ffffff;
-    --season-c3: #d2122e;
-}
-
-html[data-season-theme='tahun-baru'] {
-    --season-bar: #0b1d3d;
-    --season-gold: #e8c158;
-    --season-c1: #e8c158;
-    --season-c2: #ffffff;
-    --season-c3: #8fa9d6;
-}
-
-html[data-season-theme='imlek'] {
-    --season-bar: #9c0f1b;
-    --season-gold: #f2c14e;
-    --season-c1: #c8102e;
-    --season-c2: #f2c14e;
-    --season-c3: #a8101c;
-}
-
 .season-bar {
     background-color: var(--season-bar);
     color: #fff;

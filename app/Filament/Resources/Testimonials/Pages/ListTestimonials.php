@@ -3,21 +3,9 @@
 namespace App\Filament\Resources\Testimonials\Pages;
 
 use App\Filament\Resources\Testimonials\TestimonialResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Support\Enums\Width;
+use App\Filament\Support\ListModalRecords;
 
-class ListTestimonials extends ListRecords
+class ListTestimonials extends ListModalRecords
 {
     protected static string $resource = TestimonialResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make()
-                ->modal()
-                ->modalWidth(Width::FiveExtraLarge)
-                ->createAnother(false),
-        ];
-    }
 }

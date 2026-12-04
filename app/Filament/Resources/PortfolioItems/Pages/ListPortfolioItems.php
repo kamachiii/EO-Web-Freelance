@@ -3,21 +3,9 @@
 namespace App\Filament\Resources\PortfolioItems\Pages;
 
 use App\Filament\Resources\PortfolioItems\PortfolioItemResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Support\Enums\Width;
+use App\Filament\Support\ListModalRecords;
 
-class ListPortfolioItems extends ListRecords
+class ListPortfolioItems extends ListModalRecords
 {
     protected static string $resource = PortfolioItemResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make()
-                ->modal()
-                ->modalWidth(Width::FiveExtraLarge)
-                ->createAnother(false),
-        ];
-    }
 }

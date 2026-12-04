@@ -7,7 +7,6 @@ use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -19,14 +18,14 @@ class PortfolioItemForm
             ->components([
                 FormLayout::tabs([
                     FormLayout::tab('Event', Heroicon::OutlinedCalendarDays, [
-                        TextInput::make('title')
-                            ->label('Judul')
-                            ->required()
-                            ->maxLength(160)
-                            ->live(onBlur: true)
-                            ->afterStateUpdated(FormFields::autoSlug())
-                            ->helperText('Contoh: Gathering Tahunan Perusahaan.'),
-                        FormFields::slug(180, 'Dipakai di /portofolio/{slug}. Ubah hanya jika perlu.'),
+                        ...FormFields::titleWithSlug(
+                            'title',
+                            'Judul',
+                            160,
+                            180,
+                            'Dipakai di /portofolio/{slug}. Ubah hanya jika perlu.',
+                            'Contoh: Gathering Tahunan Perusahaan.',
+                        ),
                         TextInput::make('client_name')
                             ->label('Nama klien')
                             ->maxLength(160)
@@ -55,17 +54,14 @@ class PortfolioItemForm
                             ->helperText('Ceritakan kebutuhan klien dan solusi yang diberikan. Jangan mengarang angka peserta atau hasil.'),
                     ]),
 
-                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
-                        Toggle::make('is_active')
-                            ->label('Tampilkan di situs')
-                            ->default(false)
-                            ->helperText('Biarkan nonaktif sampai foto dan izin klien siap.'),
-                        Toggle::make('is_featured')
-                            ->label('Sorot di beranda')
-                            ->default(false)
-                            ->helperText('Hanya jika portofolio ini layak tampil paling depan.'),
-                        FormFields::sortOrder('Angka lebih kecil tampil lebih dulu.'),
-                    ]),
+                    FormLayout::statusTab(
+                        activeDefault: false,
+                        activeHelp: 'Biarkan nonaktif sampai foto dan izin klien siap.',
+                        activeLabel: 'Tampilkan di situs',
+                        featuredLabel: 'Sorot di beranda',
+                        featuredHelp: 'Hanya jika portofolio ini layak tampil paling depan.',
+                        sortHelp: 'Angka lebih kecil tampil lebih dulu.',
+                    ),
                 ]),
             ]);
     }

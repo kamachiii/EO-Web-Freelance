@@ -3,21 +3,9 @@
 namespace App\Filament\Resources\SocialLinks\Pages;
 
 use App\Filament\Resources\SocialLinks\SocialLinkResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Support\Enums\Width;
+use App\Filament\Support\ListModalRecords;
 
-class ListSocialLinks extends ListRecords
+class ListSocialLinks extends ListModalRecords
 {
     protected static string $resource = SocialLinkResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make()
-                ->modal()
-                ->modalWidth(Width::FiveExtraLarge)
-                ->createAnother(false),
-        ];
-    }
 }

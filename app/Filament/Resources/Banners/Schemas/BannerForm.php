@@ -6,7 +6,6 @@ use App\Filament\Support\FormFields;
 use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -43,13 +42,7 @@ class BannerForm
                             ->helperText('Menggantikan sub-headline bawaan di hero. Kosongkan untuk memakai teks bawaan.'),
                     ], 'Kosongkan teks jika ingin memakai teks bawaan situs.'),
 
-                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
-                        Toggle::make('is_active')
-                            ->label('Aktif')
-                            ->default(true)
-                            ->helperText('Banner aktif yang berfoto bergantian di beranda (maksimal 6, sesuai urutan). Teks dan label hero memakai banner dengan urutan terkecil.'),
-                        FormFields::sortOrder(),
-                    ]),
+                    FormLayout::statusTab(activeHelp: 'Banner aktif yang berfoto bergantian di beranda (maksimal 6, sesuai urutan). Teks dan label hero memakai banner dengan urutan terkecil.'),
                 ]),
             ]);
     }

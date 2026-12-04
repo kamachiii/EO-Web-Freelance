@@ -7,7 +7,6 @@ use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -19,13 +18,7 @@ class PackageForm
             ->components([
                 FormLayout::tabs([
                     FormLayout::tab('Identitas', Heroicon::OutlinedIdentification, [
-                        TextInput::make('name')
-                            ->label('Nama paket')
-                            ->required()
-                            ->maxLength(120)
-                            ->live(onBlur: true)
-                            ->afterStateUpdated(FormFields::autoSlug()),
-                        FormFields::slug(160, 'Dipakai di /paket/{slug}.'),
+                        ...FormFields::titleWithSlug('name', 'Nama paket', 120, 160, 'Dipakai di /paket/{slug}.'),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->rows(3)
@@ -46,16 +39,12 @@ class PackageForm
                             ->columnSpanFull(),
                     ], null, 1),
 
-                    FormLayout::tab('Status', Heroicon::OutlinedCog6Tooth, [
-                        Toggle::make('is_active')
-                            ->label('Tampilkan di situs')
-                            ->default(false)
-                            ->helperText('Paket nonaktif tetap tersimpan tapi tidak tampil di situs.'),
-                        Toggle::make('is_featured')
-                            ->label('Sorot di beranda')
-                            ->default(false),
-                        FormFields::sortOrder(),
-                    ]),
+                    FormLayout::statusTab(
+                        activeDefault: false,
+                        activeHelp: 'Paket nonaktif tetap tersimpan tapi tidak tampil di situs.',
+                        activeLabel: 'Tampilkan di situs',
+                        featuredLabel: 'Sorot di beranda',
+                    ),
                 ]),
             ]);
     }

@@ -7,7 +7,6 @@ use App\Filament\Support\FormLayout;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -20,13 +19,7 @@ class PostForm
             ->components([
                 FormLayout::tabs([
                     FormLayout::tab('Judul', Heroicon::OutlinedIdentification, [
-                        TextInput::make('title')
-                            ->label('Judul artikel')
-                            ->required()
-                            ->maxLength(180)
-                            ->live(onBlur: true)
-                            ->afterStateUpdated(FormFields::autoSlug()),
-                        FormFields::slug(200, 'Dipakai di /artikel/{slug}.'),
+                        ...FormFields::titleWithSlug('title', 'Judul artikel', 180, 200, 'Dipakai di /artikel/{slug}.'),
                         Textarea::make('excerpt')
                             ->label('Ringkasan')
                             ->rows(2)

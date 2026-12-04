@@ -86,6 +86,39 @@ final class FormFields
     }
 
     /**
+     * Judul dengan slug otomatis: pasangan isian yang dipakai berulang.
+     * Slug terkunci saat ubah bila $lockSlugOnEdit, karena sudah jadi URL.
+     *
+     * @return array<int, TextInput>
+     */
+    public static function titleWithSlug(
+        string $name,
+        string $label,
+        int $maxLength,
+        int $slugMaxLength,
+        string $slugHelp,
+        ?string $titleHelp = null,
+        bool $lockSlugOnEdit = false,
+    ): array {
+        $slug = self::slug($slugMaxLength, $slugHelp);
+
+        if ($lockSlugOnEdit) {
+            $slug->disabledOn('edit');
+        }
+
+        return [
+            TextInput::make($name)
+                ->label($label)
+                ->required()
+                ->maxLength($maxLength)
+                ->live(onBlur: true)
+                ->afterStateUpdated(self::autoSlug())
+                ->helperText($titleHelp),
+            $slug,
+        ];
+    }
+
+    /**
      * Isi slug dari judul hanya saat membuat data baru, supaya slug yang
      * sudah dipakai sebagai URL tidak berubah diam-diam saat judul diedit.
      */

@@ -69,6 +69,24 @@ final class SeasonTheme
         ];
     }
 
+    /**
+     * Nilai atribut style untuk <html>: palet tema jadi variabel --season-*
+     * yang dibaca app.css. Palet hanya hidup di palettes() di atas.
+     */
+    public static function cssVariables(?string $theme): string
+    {
+        $palette = self::palettes()[$theme] ?? null;
+
+        if ($palette === null) {
+            return '';
+        }
+
+        return collect($palette)
+            ->except('hint')
+            ->map(fn (string $value, string $key): string => '--season-'.$key.':'.$value)
+            ->implode(';');
+    }
+
     public static function isValid(?string $theme): bool
     {
         return $theme !== null && array_key_exists($theme, self::options());

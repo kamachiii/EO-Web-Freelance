@@ -14,6 +14,9 @@ use Filament\Support\Enums\Width;
  */
 final class ResourceTable
 {
+    /** Lebar modal buat dan ubah di semua resource. */
+    public const MODAL_WIDTH = Width::FiveExtraLarge;
+
     /**
      * @return array<int, EditAction|DeleteAction>
      */
@@ -28,7 +31,7 @@ final class ResourceTable
         return [
             EditAction::make()
                 ->modal()
-                ->modalWidth(Width::FiveExtraLarge),
+                ->modalWidth(self::MODAL_WIDTH),
             $delete,
         ];
     }
