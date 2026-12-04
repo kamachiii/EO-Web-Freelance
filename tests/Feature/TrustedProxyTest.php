@@ -16,7 +16,7 @@ class TrustedProxyTest extends TestCase
         $this->withHeaders(['X-Forwarded-Proto' => 'https', 'X-Forwarded-Host' => 'situs.example'])
             ->get('/')
             ->assertOk()
-            ->assertSee('https://situs.example/images/hero/hero-desktop-720.webp', false)
+            ->assertSee('https://situs.example/images/hero/hero-desktop-720.webp?v=', false)
             ->assertDontSee('http://situs.example/', false);
     }
 

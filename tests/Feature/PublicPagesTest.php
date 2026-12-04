@@ -182,8 +182,8 @@ class PublicPagesTest extends TestCase
     {
         $bundled = HeroImage::resolve(null);
 
-        $this->assertStringContainsString('hero-mobile-720.webp 720w', $bundled['mobile_srcset']);
-        $this->assertStringEndsWith('images/hero/hero-desktop.webp', $bundled['desktop']);
+        $this->assertMatchesRegularExpression('#hero-mobile-720\.webp\?v=\d+ 720w#', $bundled['mobile_srcset']);
+        $this->assertMatchesRegularExpression('#images/hero/hero-desktop\.webp\?v=\d+$#', $bundled['desktop']);
 
         $banner = new Banner(['image_desktop' => 'unggahan.webp', 'image_alt' => 'Alt khusus']);
         $custom = HeroImage::resolve($banner);

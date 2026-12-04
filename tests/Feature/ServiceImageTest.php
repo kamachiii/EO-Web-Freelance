@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Service;
+use App\Support\Versioned;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -36,7 +37,7 @@ class ServiceImageTest extends TestCase
         ]);
 
         $this->assertSame(
-            asset('images/services/outbound-fun-games-team-building.webp'),
+            Versioned::asset('images/services/outbound-fun-games-team-building.webp'),
             $service->imageUrl(),
         );
         $this->assertSame(
@@ -69,9 +70,9 @@ class ServiceImageTest extends TestCase
         ]);
 
         $this->assertSame(
-            asset('images/services/outbound-fun-games-team-building-480.webp').' 480w, '
-                .asset('images/services/outbound-fun-games-team-building-720.webp').' 720w, '
-                .asset('images/services/outbound-fun-games-team-building.webp').' 800w',
+            Versioned::asset('images/services/outbound-fun-games-team-building-480.webp').' 480w, '
+                .Versioned::asset('images/services/outbound-fun-games-team-building-720.webp').' 720w, '
+                .Versioned::asset('images/services/outbound-fun-games-team-building.webp').' 800w',
             $service->imageSrcset(),
         );
     }

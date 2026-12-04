@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\DeletesReplacedFiles;
+use App\Support\Versioned;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -39,13 +40,13 @@ class Service extends Model
     {
         if ($this->image_path) {
             return str_starts_with($this->image_path, 'images/')
-                ? asset($this->image_path)
+                ? Versioned::asset($this->image_path)
                 : Storage::disk('media')->url($this->image_path);
         }
 
         $fallback = config('site.service_images.'.$this->slug.'.file');
 
-        return $fallback ? asset($fallback) : null;
+        return $fallback ? Versioned::asset($fallback) : null;
     }
 
     /**
@@ -71,10 +72,10 @@ class Service extends Model
         $candidates = [];
 
         foreach ($widths as $width) {
-            $candidates[] = asset(substr($file, 0, -5)."-{$width}.webp").' '.$width.'w';
+            $candidates[] = Versioned::asset(substr($file, 0, -5)."-{$width}.webp").' '.$width.'w';
         }
 
-        $candidates[] = asset($file).' 800w';
+        $candidates[] = Versioned::asset($file).' 800w';
 
         return implode(', ', $candidates);
     }

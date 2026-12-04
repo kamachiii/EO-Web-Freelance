@@ -20,15 +20,15 @@ final class HeroImage
         $mobileFile = $banner?->image_mobile;
         $isCustom = $desktopFile || $mobileFile;
 
-        $desktop = $desktopFile ? asset('images/hero/'.$desktopFile) : asset($hero['desktop']);
+        $desktop = $desktopFile ? asset('images/hero/'.$desktopFile) : Versioned::asset($hero['desktop']);
 
         return [
             'desktop' => $desktop,
             'mobile' => $mobileFile
                 ? asset('images/hero/'.$mobileFile)
-                : ($desktopFile ? $desktop : asset($hero['mobile'])),
-            'desktop_srcset' => $isCustom ? null : asset('images/hero/hero-desktop-720.webp').' 720w, '.asset($hero['desktop']).' 960w',
-            'mobile_srcset' => $isCustom ? null : asset('images/hero/hero-mobile-720.webp').' 720w, '.asset($hero['mobile']).' 900w',
+                : ($desktopFile ? $desktop : Versioned::asset($hero['mobile'])),
+            'desktop_srcset' => $isCustom ? null : Versioned::asset('images/hero/hero-desktop-720.webp').' 720w, '.Versioned::asset($hero['desktop']).' 960w',
+            'mobile_srcset' => $isCustom ? null : Versioned::asset('images/hero/hero-mobile-720.webp').' 720w, '.Versioned::asset($hero['mobile']).' 900w',
             'alt' => $banner?->image_alt ?: $hero['alt'],
             'mobile_width' => $mobileFile ? 1050 : ($desktopFile ? 1200 : $hero['mobile_width']),
             'mobile_height' => $mobileFile ? 600 : ($desktopFile ? 1000 : $hero['mobile_height']),
