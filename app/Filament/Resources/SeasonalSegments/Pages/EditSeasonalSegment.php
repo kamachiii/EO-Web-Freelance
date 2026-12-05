@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\SeasonalSegments\Pages;
 
 use App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource;
+use App\Filament\Support\ResourceTable;
 use App\Filament\Support\SeasonalConflict;
 use App\Models\SeasonalSegment;
 use Filament\Actions\DeleteAction;
@@ -15,7 +16,7 @@ class EditSeasonalSegment extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            ResourceTable::headerMenu([DeleteAction::make()]),
         ];
     }
 

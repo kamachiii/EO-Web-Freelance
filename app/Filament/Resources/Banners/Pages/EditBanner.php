@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Banners\Pages;
 
 use App\Filament\Resources\Banners\BannerResource;
+use App\Filament\Support\ResourceTable;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -13,7 +14,7 @@ class EditBanner extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            ResourceTable::headerMenu([DeleteAction::make()]),
         ];
     }
 }

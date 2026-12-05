@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\PortfolioItems\Pages;
 
 use App\Filament\Resources\PortfolioItems\PortfolioItemResource;
+use App\Filament\Support\ResourceTable;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -13,7 +14,7 @@ class EditPortfolioItem extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            ResourceTable::headerMenu([DeleteAction::make()]),
         ];
     }
 }

@@ -62,6 +62,20 @@ final class ResourceTable
     }
 
     /**
+     * Menu titik tiga untuk header halaman: aksi sekunder dan destruktif.
+     * Aksi utama (Buat, Simpan) tetap terbuka di luar menu.
+     *
+     * @param  array<int, Action>  $actions
+     */
+    public static function headerMenu(array $actions): ActionGroup
+    {
+        return ActionGroup::make($actions)
+            ->icon(Heroicon::OutlinedEllipsisVertical)
+            ->tooltip('Aksi lainnya')
+            ->color('gray');
+    }
+
+    /**
      * @return array<int, BulkActionGroup>
      */
     public static function toolbarActions(): array

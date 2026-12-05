@@ -5,6 +5,7 @@ namespace App\Filament\Resources\SeasonalSegments\Pages;
 use App\Filament\Pages\SeasonalCalendar;
 use App\Filament\Resources\SeasonalSegments\SeasonalSegmentResource;
 use App\Filament\Support\ListModalRecords;
+use App\Filament\Support\ResourceTable;
 use App\Filament\Support\SeasonalConflict;
 use App\Models\SeasonalSegment;
 use Filament\Actions\Action;
@@ -17,12 +18,13 @@ class ListSeasonalSegments extends ListModalRecords
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('calendar')
-                ->label('Kalender')
-                ->icon('heroicon-o-calendar-days')
-                ->color('gray')
-                ->url(SeasonalCalendar::getUrl()),
             $this->createAction(),
+            ResourceTable::headerMenu([
+                Action::make('calendar')
+                    ->label('Kalender')
+                    ->icon('heroicon-o-calendar-days')
+                    ->url(SeasonalCalendar::getUrl()),
+            ]),
         ];
     }
 
