@@ -7,10 +7,8 @@ use App\Filament\Support\SeasonalConflict;
 use App\Models\SeasonalSegment;
 use App\Support\SeasonTheme;
 use Filament\Actions\Action;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
-use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -67,41 +65,39 @@ class SeasonalSegmentsTable
             ->reorderable('sort_order')
             ->stackedOnMobile()
             ->recordUrl(null)
-            ->recordActions([
-                Action::make('duplicate')
-                    ->label('Duplikat')
-                    ->icon(Heroicon::OutlinedDocumentDuplicate)
-                    ->requiresConfirmation()
-                    ->modalHeading('Duplikat musim')
-                    ->modalDescription('Salinan dibuat nonaktif tanpa tanggal. Atur tanggal baru sebelum diaktifkan.')
-                    ->action(function (SeasonalSegment $record): void {
-                        $copy = $record->replicate();
-                        $copy->name = Str::limit($record->name.' (salinan)', 120, '');
-                        $copy->label = Str::limit($record->label.' (salinan)', 60, '');
-                        $copy->starts_at = null;
-                        $copy->ends_at = null;
-                        $copy->period = null;
-                        $copy->is_active = false;
-                        $copy->sort_order = (int) SeasonalSegment::query()->max('sort_order') + 1;
-                        $copy->save();
+            ->recordActions(ResourceTable::recordActions(
+                extra: [
+                    Action::make('duplicate')
+                        ->label('Duplikat')
+                        ->icon(Heroicon::OutlinedDocumentDuplicate)
+                        ->requiresConfirmation()
+                        ->modalHeading('Duplikat musim')
+                        ->modalDescription('Salinan dibuat nonaktif tanpa tanggal. Atur tanggal baru sebelum diaktifkan.')
+                        ->action(function (SeasonalSegment $record): void {
+                            $copy = $record->replicate();
+                            $copy->name = Str::limit($record->name.' (salinan)', 120, '');
+                            $copy->label = Str::limit($record->label.' (salinan)', 60, '');
+                            $copy->starts_at = null;
+                            $copy->ends_at = null;
+                            $copy->period = null;
+                            $copy->is_active = false;
+                            $copy->sort_order = (int) SeasonalSegment::query()->max('sort_order') + 1;
+                            $copy->save();
 
-                        Notification::make()
-                            ->success()
-                            ->title('Musim diduplikat')
-                            ->body('Salinan nonaktif sudah dibuat. Lengkapi tanggal dan kontennya.')
-                            ->send();
-                    }),
-                Action::make('preview')
-                    ->label('Pratinjau')
-                    ->icon(Heroicon::OutlinedEye)
-                    ->url(fn (SeasonalSegment $record): string => route('home', ['preview' => $record->id]))
-                    ->openUrlInNewTab(),
-                EditAction::make()
-                    ->modal()
-                    ->modalWidth(Width::FiveExtraLarge)
-                    ->after(fn (SeasonalSegment $record) => SeasonalConflict::notify($record)),
-                DeleteAction::make(),
-            ])
+                            Notification::make()
+                                ->success()
+                                ->title('Musim diduplikat')
+                                ->body('Salinan nonaktif sudah dibuat. Lengkapi tanggal dan kontennya.')
+                                ->send();
+                        }),
+                    Action::make('preview')
+                        ->label('Pratinjau')
+                        ->icon(Heroicon::OutlinedEye)
+                        ->url(fn (SeasonalSegment $record): string => route('home', ['preview' => $record->id]))
+                        ->openUrlInNewTab(),
+                ],
+                configureEdit: fn (EditAction $edit) => $edit->after(fn (SeasonalSegment $record) => SeasonalConflict::notify($record)),
+            ))
             ->toolbarActions(ResourceTable::toolbarActions())
             ->emptyStateHeading('Belum ada musim')
             ->emptyStateDescription('Tambahkan musim pertama, lalu atur rentang tanggalnya lewat kalender.')

@@ -16,22 +16,6 @@ class ThemePresetsTable
 {
     public static function configure(Table $table): Table
     {
-        [$edit, $delete] = ResourceTable::recordActions();
-
-        $delete->before(function (DeleteAction $action, ThemePreset $record): void {
-            if ($record->usageCount() === 0) {
-                return;
-            }
-
-            Notification::make()
-                ->danger()
-                ->title('Tema masih dipakai')
-                ->body('Ganti tema pada musim yang memakainya sebelum menghapus tema ini.')
-                ->send();
-
-            $action->cancel();
-        });
-
         return $table
             ->columns([
                 TextColumn::make('name')
@@ -56,7 +40,21 @@ class ThemePresetsTable
             ->reorderable('sort_order')
             ->stackedOnMobile()
             ->recordUrl(null)
-            ->recordActions([$edit, $delete])
+            ->recordActions(ResourceTable::recordActions(
+                configureDelete: fn (DeleteAction $delete) => $delete->before(function (DeleteAction $action, ThemePreset $record): void {
+                    if ($record->usageCount() === 0) {
+                        return;
+                    }
+
+                    Notification::make()
+                        ->danger()
+                        ->title('Tema masih dipakai')
+                        ->body('Ganti tema pada musim yang memakainya sebelum menghapus tema ini.')
+                        ->send();
+
+                    $action->cancel();
+                }),
+            ))
             ->emptyStateHeading('Belum ada tema')
             ->emptyStateDescription('Klik "Buat Tema musim" untuk menambah tema dengan warna sendiri.')
             ->emptyStateIcon(Heroicon::OutlinedSwatch);
